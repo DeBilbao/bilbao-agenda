@@ -1,5 +1,6 @@
 // Estado de la interfaz, reflejado en la URL (SPECS §5.3):
-//   ?lang=eu&vista=finde&cat=musica,teatro-danza&gratis=1&idioma=eu&distrito=Deusto&q=jazz#/evento/123
+//   ?lang=eu&vista=finde&cat=musica,teatro-danza&gratis=1&idioma=eu&distrito=Deusto&q=jazz&modo=mapa&perm=1#/evento/123
+// modo=mapa: mapa en lugar de lista (móvil y tablet). perm=1: el mapa incluye «Siempre disponible».
 // Las vistas y la ficha añaden una entrada al historial; los filtros y la búsqueda la sustituyen.
 
 export const VIEWS = ['hoy', 'manana', 'finde', 'siempre'];
@@ -21,6 +22,8 @@ export function readState(location = window.location) {
     idiomas: splitList(params.get('idioma')),
     distritos: splitList(params.get('distrito')),
     q: params.get('q') || '',
+    modo: params.get('modo') === 'mapa' ? 'mapa' : 'lista',
+    perm: params.get('perm') === '1',
     evento: match ? match[1] : null,
     ahora: params.get('ahora'),
   };
@@ -35,6 +38,8 @@ export function stateToUrl(state) {
   if (state.idiomas.length) params.set('idioma', state.idiomas.join(','));
   if (state.distritos.length) params.set('distrito', state.distritos.join(','));
   if (state.q.trim()) params.set('q', state.q.trim());
+  if (state.modo === 'mapa') params.set('modo', 'mapa');
+  if (state.perm) params.set('perm', '1');
   if (state.ahora) params.set('ahora', state.ahora);
   const query = params.toString().replace(/%2C/g, ',');
   const hash = state.evento ? `#/evento/${state.evento}` : '';

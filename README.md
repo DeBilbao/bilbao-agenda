@@ -2,7 +2,7 @@
 
 Web estática y bilingüe (castellano / euskera) para consultar la agenda municipal de Bilbao de forma cómoda en móvil, tablet y ordenador.
 
-> **Estado:** fase 2 (frontend básico). Ver las fases en [`SPECS.md`](SPECS.md) §7.
+> **Estado:** fase 3 (mapa). Ver las fases en [`SPECS.md`](SPECS.md) §7.
 
 - **Misión y requisitos:** [`SPECS.md`](SPECS.md)
 - **Instrucciones para agentes de IA:** [`AGENTS.md`](AGENTS.md) (y [`CLAUDE.md`](CLAUDE.md) para Claude Code)
@@ -38,3 +38,10 @@ python3 -m http.server 8000 -d site   # → http://localhost:8000
 - Los textos de la interfaz están en `site/i18n/es.json` y `site/i18n/eu.json`. Las traducciones al euskera marcadas con `"_revisar": true` tiene que revisarlas un hablante.
 - El estado va en la URL: `?lang=eu&vista=finde&cat=musica&gratis=1&q=jazz#/evento/<id>`.
 - Para probar con las fixtures a una hora concreta: `?ahora=2026-12-10T19:45`.
+- El mapa usa Leaflet 1.9.4, copiado en `site/vendor/leaflet/`, y teselas de OpenStreetMap.
+
+## Lugares y geocodificación
+
+- `data/lugares.json` se cura a mano. Para añadir un lugar, verifica sus coordenadas en OpenStreetMap, anota el elemento en `osm` y pon como `alias` el texto exacto del feed (lugar o dirección, en ES y EU).
+- `data/geocache.json` lo genera el pipeline: no lo edites.
+- El log de cada ejecución lista los lugares sin coordenadas, que son los candidatos a curar.

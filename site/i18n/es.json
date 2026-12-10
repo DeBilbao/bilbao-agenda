@@ -94,6 +94,17 @@
   "detail.range": "Del {desde} al {hasta}",
   "detail.opensNew": "(se abre en otra pestaña)",
 
+  "view.label": "Mostrar como",
+  "view.list": "Lista",
+  "view.map": "Mapa",
+  "map.label": "Mapa de eventos",
+  "map.noLocation": "Sin ubicación en el mapa",
+  "map.missing.one": "1 evento no tiene ubicación en el mapa.",
+  "map.missing.other": "{n} eventos no tienen ubicación en el mapa.",
+  "map.showList": "Ver la lista",
+  "map.includePermanent": "Incluir lo que está siempre disponible",
+  "map.attribution": "© colaboradores de OpenStreetMap",
+
   "footer.data": "Datos:",
   "footer.source": "Ayuntamiento de Bilbao — Open Data",
   "footer.license": "CC BY 3.0 ES",

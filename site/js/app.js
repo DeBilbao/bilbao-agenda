@@ -1,9 +1,9 @@
 // Punto de entrada: carga datos e idioma, conecta eventos y pinta.
 
-import { detectLang, loadLang, t, LANGS } from './i18n.js';
+import { detectLang, loadLang, t, plural, LANGS } from './i18n.js';
 import { madridNow, madridParts, formatLong, formatShort } from './dates.js';
 import { readState, writeState, clearFilters, VIEWS } from './state.js';
-import { prepareEvents, buildView, categoryCounts, districts } from './filters.js';
+import { prepareEvents, buildView, categoryCounts, districts, viewCandidates, matches } from './filters.js';
 import {
   renderList, renderError, renderResults, renderFilterPanel, renderQuickFilters, syncFilterControls,
 } from './render.js';
@@ -26,13 +26,24 @@ const els = {
   filtersBadge: $('#filters-badge'),
   detail: $('#detail'),
   detailBody: $('#detail-body'),
+  mapPanel: $('#map-panel'),
+  map: $('#map'),
+  mapNote: $('#map-note'),
+  mapPerm: $('#map-perm'),
+  mapPermInput: $('[data-map-perm]'),
 };
+
+// A partir de 1024 px, lista y mapa a la vez (SPECS §5.2).
+const splitLayout = window.matchMedia('(min-width: 64em)');
 
 let state = readState();
 let data = null;
 let events = [];
 let detailPushed = false;
 let lastDetailId = null;
+let mapItems = [];
+let mapCtl = null;
+let mapLoading = null;
 
 // ---------- Textos estáticos ----------
 
@@ -72,7 +83,7 @@ function renderTabs() {
 }
 
 function viewKey(s) {
-  return JSON.stringify([s.vista, s.cats, s.gratis, s.idiomas, s.distritos, s.q, s.ahora]);
+  return JSON.stringify([s.vista, s.cats, s.gratis, s.idiomas, s.distritos, s.q, s.ahora, s.modo, s.perm]);
 }
 
 function activeFilterCount() {
@@ -94,6 +105,65 @@ function render() {
   els.sheetShow.textContent = t(view.total === 1 ? 'filters.show.one' : 'filters.show.other', { n: view.total });
   if (els.search.value !== state.q && document.activeElement !== els.search) els.search.value = state.q;
   els.searchClear.hidden = !els.search.value;
+  mapItems = mapEvents(view, now.date);
+  syncMap();
+}
+
+// ---------- Mapa ----------
+
+// Lo mismo que la lista y, si se pide, también «Siempre disponible».
+function mapEvents(view, today) {
+  const items = new Map();
+  for (const section of view.sections) for (const e of section.items) items.set(e.id, e);
+  if (state.perm && state.vista !== 'siempre') {
+    for (const e of viewCandidates(events, 'siempre', today)) if (matches(e, state)) items.set(e.id, e);
+  }
+  return [...items.values()];
+}
+
+function highlightCards(ids) {
+  for (const card of els.list.querySelectorAll('.card--hl')) card.classList.remove('card--hl');
+  for (const id of ids) els.list.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.classList.add('card--hl');
+}
+
+function ensureMap() {
+  if (!mapLoading) {
+    mapLoading = import('./map.js')
+      .then((module) => module.createMainMap(els.map, { onHighlight: highlightCards }))
+      .then((ctl) => { mapCtl = ctl; return ctl; })
+      .catch((error) => {
+        console.error(error);
+        mapLoading = null;
+        els.mapNote.textContent = t('error.load');
+        return null;
+      });
+  }
+  return mapLoading;
+}
+
+function syncMap() {
+  const split = splitLayout.matches;
+  const mapMode = !split && state.modo === 'mapa';
+  const showMap = split || mapMode;
+  document.body.classList.toggle('is-map-mode', mapMode);
+  els.mapPanel.hidden = !showMap;
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    if (button.closest('.view-toggle')) button.setAttribute('aria-pressed', String(button.dataset.mode === (mapMode ? 'mapa' : 'lista')));
+  }
+  if (!showMap || !data) return;
+
+  els.mapPerm.hidden = state.vista === 'siempre';
+  els.mapPermInput.checked = state.perm;
+  const missing = mapItems.filter((e) => !e.coords).length;
+  els.mapNote.replaceChildren(missing ? plural('map.missing', missing) : '');
+  if (missing && mapMode) {
+    els.mapNote.append(' ', h('button', { class: 'link-button link-button--inline', type: 'button', 'data-mode': 'lista' }, t('map.showList')));
+  }
+  ensureMap().then((ctl) => {
+    if (!ctl) return;
+    ctl.invalidate();
+    ctl.update(mapItems.filter((e) => e.coords));
+  });
 }
 
 function renderFilterUIs() {
@@ -167,6 +237,7 @@ async function setLang(lang) {
   writeState(state);
   renderStaticTexts();
   if (data) renderFilterUIs();
+  mapCtl?.relabel();
   render();
   if (els.detail.open) syncDetail();
 }
@@ -203,6 +274,9 @@ function bindEvents() {
     } else if (target.dataset.view) {
       event.preventDefault();
       goToView(target.dataset.view);
+    } else if (target.dataset.mode) {
+      update({ modo: target.dataset.mode }, { push: true });
+      if (target.dataset.mode === 'lista' && !target.closest('.view-toggle')) els.list.focus();
     } else if (target.dataset.lang) {
       setLang(target.dataset.lang);
     } else if (target.dataset.action === 'clear-filters') {
@@ -225,7 +299,16 @@ function bindEvents() {
 
   document.addEventListener('change', (event) => {
     if (event.target.matches('input[data-filter]')) onFilterChange(event.target);
+    if (event.target.matches('[data-map-perm]')) update({ perm: event.target.checked });
   });
+
+  // Lista ↔ mapa: resaltar el marcador de la tarjeta bajo el ratón o con el foco.
+  const cardId = (event) => event.target.closest?.('.card')?.dataset.id || null;
+  els.list.addEventListener('pointerover', (event) => mapCtl?.highlight(cardId(event)));
+  els.list.addEventListener('pointerleave', () => mapCtl?.highlight(null));
+  els.list.addEventListener('focusin', (event) => mapCtl?.highlight(cardId(event)));
+  els.list.addEventListener('focusout', () => mapCtl?.highlight(null));
+  splitLayout.addEventListener('change', syncMap);
 
   els.search.addEventListener('input', onSearchInput);
   els.search.closest('form').addEventListener('submit', (event) => {
@@ -259,6 +342,7 @@ function bindEvents() {
       await loadLang(lang);
       renderStaticTexts();
       if (data) renderFilterUIs();
+      mapCtl?.relabel();
     }
     // Si solo cambia la ficha abierta, la lista no se repinta (así no se pierde el foco).
     if (langChanged || viewKey(prev) !== viewKey(state)) render();

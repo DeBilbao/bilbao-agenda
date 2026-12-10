@@ -29,12 +29,16 @@ export function badges(event, day) {
 
 function placeLine(event) {
   const parts = [pick(event.lugar), event.distrito].filter(Boolean);
-  if (!parts.length) return null;
-  return h('p', { class: 'card__place' }, icon('i-pin', 'icon icon--sm'), h('span', {}, parts.join(' · ')));
+  const noMap = event.coords ? null : h('span', { class: 'card__nomap' }, t('map.noLocation'));
+  if (!parts.length) {
+    return h('p', { class: 'card__place' }, icon('i-pin-off', 'icon icon--sm'), noMap);
+  }
+  return h('p', { class: 'card__place' }, icon(event.coords ? 'i-pin' : 'i-pin-off', 'icon icon--sm'),
+    h('span', {}, parts.join(' · '), noMap ? [' · ', noMap] : null));
 }
 
 function card(event, day) {
-  return h('li', { class: 'card', 'data-cat': event.categoria },
+  return h('li', { class: 'card', 'data-cat': event.categoria, 'data-id': event.id },
     cardTime(event, day),
     h('div', { class: 'card__body' },
       h('p', { class: 'card__cat' }, icon(`cat-${event.categoria}`, 'icon icon--sm'), t(`cat.${event.categoria}`)),

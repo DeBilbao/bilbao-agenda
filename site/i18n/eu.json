@@ -94,6 +94,17 @@
   "detail.range": "{desde} – {hasta}",
   "detail.opensNew": "(beste fitxa batean irekitzen da)",
 
+  "view.label": {"texto": "Erakutsi honela", "_revisar": true},
+  "view.list": "Zerrenda",
+  "view.map": "Mapa",
+  "map.label": "Ekitaldien mapa",
+  "map.noLocation": {"texto": "Mapan kokatu gabe", "_revisar": true},
+  "map.missing.one": {"texto": "Ekitaldi bat ez dago mapan kokatuta.", "_revisar": true},
+  "map.missing.other": {"texto": "{n} ekitaldi ez daude mapan kokatuta.", "_revisar": true},
+  "map.showList": "Ikusi zerrenda",
+  "map.includePermanent": {"texto": "Sartu beti eskura dagoena ere", "_revisar": true},
+  "map.attribution": {"texto": "© OpenStreetMap-eko laguntzaileak", "_revisar": true},
+
   "footer.data": "Datuak:",
   "footer.source": "Bilboko Udala — Open Data",
   "footer.license": "CC BY 3.0 ES",

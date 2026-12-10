@@ -6,6 +6,17 @@ import { t, pick, getLang } from './i18n.js';
 import { formatLong, formatShort, capitalize } from './dates.js';
 import { badges } from './render.js';
 
+// El minimapa se carga aparte para no traer Leaflet si no hace falta.
+async function miniMap(container, event) {
+  try {
+    const { renderMiniMap } = await import('./map.js');
+    await renderMiniMap(container, event);
+  } catch (error) {
+    console.warn(error);
+    container.remove();
+  }
+}
+
 function externalLink(href, label, iconName, className = 'button button--ghost') {
   return h('a', { class: className, href, target: '_blank', rel: 'noopener noreferrer' },
     icon(iconName, 'icon icon--sm'), h('span', {}, label), h('span', { class: 'sr-only' }, ` ${t('detail.opensNew')}`));
@@ -75,6 +86,7 @@ export function renderDetail(container, event) {
   // Única inserción de HTML: descripcion_html llega saneado del pipeline (SPECS §6).
   if (descriptionEl) descriptionEl.innerHTML = description;
   const organiza = pick(event.organiza);
+  const mapBox = event.coords ? h('div', { class: 'detail__map', 'aria-hidden': 'true' }) : null;
 
   container.append(
     h('header', { class: 'detail__header' },
@@ -87,10 +99,12 @@ export function renderDetail(container, event) {
         row(t('detail.when'), dates(event)),
         row(t('detail.schedule'), event.hora_texto || h('span', { class: 'muted' }, t('time.variable'))),
         row(t('detail.where'), place(event))),
+      mapBox,
       actions(event),
       descriptionEl ? h('section', { class: 'detail__section' }, h('h3', { class: 'detail__heading' }, t('detail.description')), descriptionEl) : null,
       organiza ? h('section', { class: 'detail__section' }, h('h3', { class: 'detail__heading' }, t('detail.organizer')), h('p', {}, organiza)) : null,
       links(event),
     ),
   );
+  if (mapBox) miniMap(mapBox, event);
 }

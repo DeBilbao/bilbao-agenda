@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Agenda Bilbao — Qué hacer hoy en Bilbao</title>
   <meta name="description" content="Agenda cultural de Bilbao: qué hacer hoy, mañana y el fin de semana. Datos abiertos del Ayuntamiento. Web no oficial.">
   <meta name="color-scheme" content="light dark">
@@ -89,7 +89,19 @@
       </div>
 
       <p id="status" class="status"></p>
-      <div id="results" class="results"></div>
+      <div class="results-bar">
+        <div id="results" class="results"></div>
+        <div class="view-toggle" role="group" data-i18n-aria="view.label">
+          <button class="view-toggle__button" type="button" data-mode="lista" aria-pressed="true">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-list"/></svg>
+            <span data-i18n="view.list"></span>
+          </button>
+          <button class="view-toggle__button" type="button" data-mode="mapa" aria-pressed="false">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-map"/></svg>
+            <span data-i18n="view.map"></span>
+          </button>
+        </div>
+      </div>
 
       <div id="list" class="list" aria-busy="true" tabindex="-1">
         <div class="skeleton" aria-hidden="true"></div>
@@ -104,6 +116,17 @@
         <p class="empty" lang="eu">Web honek JavaScript behar du agenda erakusteko.</p>
       </noscript>
     </main>
+
+    <section id="map-panel" class="map-panel" data-i18n-aria="map.label" hidden>
+      <div class="map-panel__bar">
+        <p id="map-note" class="map-panel__note"></p>
+        <label id="map-perm" class="map-panel__perm">
+          <input type="checkbox" data-map-perm>
+          <span data-i18n="map.includePermanent"></span>
+        </label>
+      </div>
+      <div id="map" class="map"></div>
+    </section>
   </div>
 
   <footer class="footer">
