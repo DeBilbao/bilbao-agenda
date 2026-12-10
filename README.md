@@ -4,7 +4,7 @@ Web estática y bilingüe (castellano / euskera) para consultar la agenda munici
 
 > **Estado:** fase 5 (publicación). Ver las fases en [`SPECS.md`](SPECS.md) §7.
 >
-> **Web:** <https://debilbao.github.io/bilbao-agenda-claude/>
+> **Web:** <https://debilbao.github.io/bilbao-agenda/>
 
 - **Misión y requisitos:** [`SPECS.md`](SPECS.md)
 - **Instrucciones para agentes de IA:** [`AGENTS.md`](AGENTS.md) (y [`CLAUDE.md`](CLAUDE.md) para Claude Code)
@@ -76,7 +76,7 @@ El workflow [`.github/workflows/update.yml`](.github/workflows/update.yml) pasa 
 
 ### Guía paso a paso
 
-1. **Repositorio.** Este repo ya existe en GitHub (`DeBilbao/bilbao-agenda-claude`). Si partes de cero, crea un repositorio **público** (Pages gratis necesita repo público en cuentas gratuitas) y sube el código a `main`.
+1. **Repositorio.** Este repo ya existe en GitHub (`DeBilbao/bilbao-agenda`). Si partes de cero, crea un repositorio **público** (Pages gratis necesita repo público en cuentas gratuitas) y sube el código a `main`.
 2. **Activar Pages.** En GitHub: **Settings → Pages → Build and deployment → Source: «GitHub Actions»**. No hay que elegir rama.
 3. **Permisos de Actions.** En **Settings → Actions → General**, comprueba que Actions está permitido. El workflow declara sus propios permisos (`pages: write` e `id-token: write` para publicar).
 4. **Primera ejecución.** Ve a **Actions → «Publicar» → Run workflow** (rama `main`). Tarda un par de minutos. Al terminar, el job `deploy` muestra la URL de la web.
