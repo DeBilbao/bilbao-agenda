@@ -302,7 +302,7 @@ function syncThemeControls() {
     button.setAttribute('aria-pressed', String(dark));
   }
   for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-    if (document.documentElement.dataset.theme) meta.setAttribute('content', dark ? '#121716' : '#0e5e63');
+    if (document.documentElement.dataset.theme) meta.setAttribute('content', dark ? '#161212' : '#c0141b');
   }
 }
 

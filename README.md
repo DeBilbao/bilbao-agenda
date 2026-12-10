@@ -42,6 +42,8 @@ python3 -m http.server 8000 -d site   # → http://localhost:8000
 - Para probar con las fixtures a una hora concreta: `?ahora=2026-12-10T19:45`.
 - Es una PWA: funciona sin conexión tras la primera visita. Si cambias la lista de ficheros de la app, sube `VERSION` en `site/sw.js`.
 - El mapa usa Leaflet 1.9.4, copiado en `site/vendor/leaflet/`, y teselas de OpenStreetMap.
+- Los títulos usan la tipografía Big Shoulders Display (SIL Open Font License 1.1), alojada en `site/fonts/` junto a su licencia: no se carga nada de Google Fonts.
+- Identidad visual «botxera»: rojo La Salve, el logo del botxo y el skyline de la ría son dibujos propios, sin escudos ni marcas de terceros.
 
 ## Lugares y geocodificación
 
