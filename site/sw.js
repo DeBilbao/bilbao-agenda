@@ -6,7 +6,7 @@
 // - Teselas de OSM y otros orígenes: no pasan por aquí.
 // Sube VERSION al cambiar la lista SHELL.
 
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL_CACHE = `agenda-shell-${VERSION}`;
 const DATA_CACHE = 'agenda-data';
 const DATA_PATH = 'data/agenda.json';
@@ -30,6 +30,7 @@ const SHELL = [
   'i18n/es.json',
   'i18n/eu.json',
   'icons/sprite.svg',
+  'fonts/big-shoulders-display-800-latin.woff2',
   'icons/favicon.svg',
   'icons/icon-192.png',
 ];

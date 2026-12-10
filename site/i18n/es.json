@@ -1,5 +1,6 @@
 {
   "app.name": "Agenda Bilbao",
+  "app.tagline": "Qué hacer hoy en el botxo",
   "app.title": "Agenda Bilbao — Qué hacer hoy en Bilbao",
   "app.description": "Agenda cultural de Bilbao: qué hacer hoy, mañana y el fin de semana. Datos abiertos del Ayuntamiento. Web no oficial.",
   "app.skip": "Saltar a la lista de eventos",

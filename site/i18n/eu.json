@@ -1,5 +1,6 @@
 {
   "app.name": "Bilboko Agenda",
+  "app.tagline": {"texto": "Zer egin gaur botxoan", "_revisar": true},
   "app.title": "Bilboko Agenda — Zer egin gaur Bilbon",
   "app.description": "Bilboko kultur agenda: zer egin gaur, bihar eta asteburuan. Udalaren datu irekiak. Web ez-ofiziala.",
   "app.skip": "Joan ekitaldien zerrendara",
