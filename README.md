@@ -49,23 +49,36 @@ python3 -m http.server 8000 -d site   # → http://localhost:8000
 - `data/geocache.json` lo genera el pipeline: no lo edites.
 - El log de cada ejecución lista los lugares sin coordenadas, que son los candidatos a curar.
 
+## Actualizar la agenda (modo manual)
+
+El servidor del Ayuntamiento **bloquea las IPs de GitHub Actions** (HTTP 403 en todo el dominio, sea cual sea el User-Agent), así que, de momento, los datos se descargan desde un ordenador:
+
+```bash
+scripts/actualizar.sh            # o doble clic en scripts/actualizar.command (macOS)
+scripts/actualizar.sh --forzar   # regenera aunque ya se haya hecho hoy
+```
+
+El script, desde `main`:
+1. Hace `git pull`.
+2. Si `agenda.json` ya se generó hoy (hora de Madrid), no hace nada. Así, el primero que lo ejecuta actualiza la agenda para todos.
+3. Si no, pasa los tests, descarga los feeds (una petición por feed), regenera los datos, hace commit y push.
+4. El push a `main` lanza el workflow, que publica la web en un par de minutos.
+
+El Ayuntamiento actualiza la agenda a lo largo de la mañana. Si se ejecuta muy temprano, puede que falten eventos: más tarde se puede repetir con `--forzar`.
+
+Si el feed falla, el script no toca los datos y la web sigue con los anteriores.
+
 ## Publicación en GitHub Pages
 
-El workflow [`.github/workflows/update.yml`](.github/workflows/update.yml) hace todo solo:
-
-- **Cuándo:** todos los días a las 4:30 y a las 10:30 UTC, al hacer push a `main` y a mano.
-- **Qué hace:** pasa los tests, descarga los feeds y genera `site/data/agenda.json`, guarda en el repo los datos y la caché de geocodificación si han cambiado, y publica `site/` en Pages.
-- **Si el feed del Ayuntamiento falla:** no se sobrescriben los datos, la web sigue publicada con los últimos datos buenos y el workflow sale en rojo para avisar.
+El workflow [`.github/workflows/update.yml`](.github/workflows/update.yml) pasa los tests y publica `site/` en Pages en cada push a `main` (también se puede lanzar a mano). La versión con descarga programada dos veces al día está en el historial (commit `15a0991`), por si el Ayuntamiento permite el acceso en el futuro.
 
 ### Guía paso a paso
 
 1. **Repositorio.** Este repo ya existe en GitHub (`DeBilbao/bilbao-agenda-claude`). Si partes de cero, crea un repositorio **público** (Pages gratis necesita repo público en cuentas gratuitas) y sube el código a `main`.
 2. **Activar Pages.** En GitHub: **Settings → Pages → Build and deployment → Source: «GitHub Actions»**. No hay que elegir rama.
-3. **Permisos de Actions.** En **Settings → Actions → General**, comprueba que Actions está permitido. El workflow declara sus propios permisos (`contents: write` para guardar los datos y `pages: write` + `id-token: write` para publicar). Si tu organización limita los permisos del `GITHUB_TOKEN`, en **Workflow permissions** elige «Read and write permissions».
-4. **Primera ejecución.** Ve a **Actions → «Actualizar y publicar» → Run workflow** (rama `main`). Tarda un par de minutos. Al terminar, el job `deploy` muestra la URL de la web.
-5. **Comprobar.** Abre la URL y mira el resumen del job `build`: número de eventos, eventos sin pareja en euskera, lugares sin coordenadas y categorías desconocidas.
-
-A partir de ahí, la web se actualiza sola dos veces al día.
+3. **Permisos de Actions.** En **Settings → Actions → General**, comprueba que Actions está permitido. El workflow declara sus propios permisos (`pages: write` e `id-token: write` para publicar).
+4. **Primera ejecución.** Ve a **Actions → «Publicar» → Run workflow** (rama `main`). Tarda un par de minutos. Al terminar, el job `deploy` muestra la URL de la web.
+5. **Datos.** Ejecuta `scripts/actualizar.sh` cada día (ver arriba). Su salida resume el número de eventos, los eventos sin pareja en euskera, los lugares sin coordenadas y las categorías desconocidas.
 
 ### Dominio propio (opcional)
 
@@ -73,7 +86,3 @@ A partir de ahí, la web se actualiza sola dos veces al día.
 2. En tu proveedor de DNS, crea un registro `CNAME` de ese subdominio apuntando a `debilbao.github.io` (para un dominio raíz, usa los registros `A`/`AAAA` que indica la [documentación de GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
 3. Cuando GitHub verifique el dominio, activa **Enforce HTTPS**.
 4. Cambia la URL pública en `site/index.html` (los `hreflang`, `og:url` y `og:image`, marcados con un comentario).
-
-### Si el cron deja de ejecutarse
-
-GitHub desactiva los workflows programados de los repos públicos tras 60 días sin actividad. El commit diario de datos lo evita, pero si alguna vez ocurre: **Actions → «Actualizar y publicar» → Enable workflow** y lánzalo a mano.
