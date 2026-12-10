@@ -1,0 +1,210 @@
+"""Prueba de extremo a extremo con las muestras reales del 10-12-2026 (SPECS §8)."""
+
+import contextlib
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import build_data  # noqa: E402
+from geocode import postcode_of  # noqa: E402,F401
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+ES = str(FIXTURES / "AgendaMunicipal.xml")
+EU = str(FIXTURES / "AgendaMunicipal_eu.xml")
+JSON_ES = str(FIXTURES / "EventosInfoBilbao.json")
+JSON_EU = str(FIXTURES / "EventosInfoBilbao_eu.json")
+
+
+def run(*args: str) -> int:
+    with contextlib.redirect_stderr(io.StringIO()):
+        return build_data.main(list(args))
+
+
+class BuildFixturesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name) / "agenda.json"
+        code = run("--es", ES, "--eu", EU, "--json", JSON_ES, "--json-eu", JSON_EU,
+                   "--out", str(cls.out), "--offline", "--today", "2026-12-10",
+                   "--geocache", str(Path(cls.tmp.name) / "geocache.json"))
+        assert code == 0, code
+        cls.agenda = json.loads(cls.out.read_text(encoding="utf-8"))
+        cls.events = cls.agenda["eventos"]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def find(self, text: str) -> dict:
+        matches = [e for e in self.events if text in e["titulo"]["es"]]
+        self.assertEqual(len(matches), 1, text)
+        return matches[0]
+
+    def test_schema_is_valid(self):
+        self.assertEqual(build_data.validate_agenda(self.agenda), [])
+        self.assertEqual(self.agenda["fecha_feed"], "2026-12-10")
+        self.assertEqual(self.agenda["fuente"]["licencia"], "CC BY 3.0 ES")
+
+    def test_29_events_without_duplicates_and_known_categories(self):
+        self.assertEqual(len(self.events), 29)
+        self.assertEqual(len({e["id"] for e in self.events}), 29)
+        self.assertNotIn("otros", {e["categoria"] for e in self.events})
+        for event in self.events:
+            self.assertRegex(event["inicio"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertRegex(event["fin"], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_postal_addresses_are_on_the_map(self):
+        # SPECS §8: todos los eventos con dirección postal válida salen en el mapa.
+        with_postcode = [e for e in self.events if e["direccion"] and postcode_of(e["direccion"]["es"])]
+        self.assertGreater(len(with_postcode), 10)
+        for event in with_postcode:
+            self.assertIsNotNone(event["coords"], event["direccion"]["es"])
+
+    def test_curated_place_sets_coords_and_district(self):
+        museum = self.find("Ra Asensi")
+        self.assertEqual(museum["coords"], [43.25803, -2.92185])
+        self.assertEqual(museum["distrito"], "Ibaiondo")
+
+    def test_unverified_places_stay_without_coords(self):
+        jazz = self.find("Jazz kontzertua")
+        self.assertIsNone(jazz["coords"])
+        self.assertEqual(jazz["distrito"], "Ibaiondo")  # el del feed se conserva
+
+    def test_carryover_bug_not_reproduced(self):
+        ra_asensi = self.find("Ra Asensi")
+        self.assertIsNone(ra_asensi["descripcion_html"])
+        self.assertEqual(ra_asensi["enlaces"], {"es": [], "eu": []})
+        alkar = self.find("ALKAR")
+        self.assertNotIn("Gabongune", json.dumps(alkar, ensure_ascii=False))
+
+    def test_glued_title_fixed(self):
+        event = self.find("Etzakit")
+        self.assertEqual(event["titulo"]["es"], "Kontzertua. Etzakit.")
+        self.assertEqual(event["lugar"]["es"], "Kafe Antzokia")
+        self.assertIn("Christmas Tribute", self.find("Bublé")["titulo"]["es"])
+
+    def test_broken_url_repaired(self):
+        text = self.out.read_text(encoding="utf-8")
+        self.assertNotIn("bilbao.eushttp", text)
+        gabongune = self.find("Gabongune")
+        urls = [link["url"] for link in gabongune["enlaces"]["es"]]
+        self.assertIn("http://www.bilbao.net/cs/Satellite?cid=1279172709971&language=es&pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal", urls)
+
+    def test_rich_observations_recovered_from_json(self):
+        gabongune = self.find("Gabongune")
+        self.assertIn("<ul><li><strong>Por internet:</strong>", gabongune["descripcion_html"]["es"])
+        self.assertEqual(gabongune["enlaces"]["es"][0]["texto"], "Realizar inscripción on-line")
+        self.assertEqual(gabongune["enlaces"]["eu"][0]["texto"], "On line izena ematea")
+
+    def test_permanent_events(self):
+        permanent = [e for e in self.events if e["permanente"]]
+        self.assertEqual(len(permanent), 10)  # 8 de todo el año + 2 exposiciones
+        for event in self.events:
+            if event["inicio"] == "2026-01-01" and event["fin"] == "2026-12-31":
+                self.assertTrue(event["permanente"], event["titulo"]["es"])
+        self.assertFalse(self.find("Mormon")["permanente"])  # 27 días: no es permanente
+
+    def test_bilingual_fields(self):
+        caminantes = self.find("Red de Caminantes")
+        self.assertEqual(caminantes["titulo"]["eu"], "Abenduko ibiltarien sarea")
+        self.assertEqual(caminantes["organiza"]["eu"], "Osasun eta Kontsumo Saila")
+        self.assertTrue(caminantes["ficha_url"]["eu"].count("language=eu"))
+        self.assertEqual(caminantes["id_eu"], "1279251758712")
+        kafe = self.find("Etzakit")
+        self.assertEqual(kafe["direccion"]["eu"], "Kalea Done Bikendi 2 48001 Bilbao")
+
+    def test_hours_and_legend(self):
+        caminantes = self.find("Red de Caminantes")
+        self.assertEqual((caminantes["hora_inicio"], caminantes["hora_fin"]), ("11:00", "13:00"))
+        self.assertTrue(caminantes["gratuito"])
+        self.assertEqual(caminantes["idioma"], "bilingue")
+        self.assertIsNone(caminantes["distrito"])  # «Bilbao» no es un distrito
+        buble = self.find("Bublé")
+        self.assertEqual(buble["horas_dia"], {"2026-12-10": ["20:30"], "2026-12-11": ["19:30", "20:30"]})
+        mormon = self.find("Mormon")
+        self.assertIsNone(mormon["hora_texto"])
+
+    def test_events_with_single_time_sorted_first(self):
+        hours = [e["hora_inicio"] or "99:99" for e in self.events if not e["permanente"]]
+        self.assertEqual(hours, sorted(hours))
+
+    def test_output_is_deterministic(self):
+        out2 = Path(self.tmp.name) / "agenda2.json"
+        run("--es", ES, "--eu", EU, "--json", JSON_ES, "--json-eu", JSON_EU,
+            "--out", str(out2), "--offline", "--today", "2026-12-10")
+        first = json.loads(self.out.read_text(encoding="utf-8"))
+        second = json.loads(out2.read_text(encoding="utf-8"))
+        first.pop("generado"), second.pop("generado")
+        self.assertEqual(first, second)
+
+
+class SafeguardsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.out = self.dir / "agenda.json"
+        self.out.write_text('{"previo": true}', encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def assert_untouched(self):
+        self.assertEqual(self.out.read_text(encoding="utf-8"), '{"previo": true}')
+
+    def test_missing_es_feed_keeps_previous_file(self):
+        code = run("--es", str(self.dir / "no-existe.xml"), "--eu", EU, "--json", "", "--json-eu", "",
+                   "--out", str(self.out), "--today", "2026-12-10")
+        self.assertEqual(code, 1)
+        self.assert_untouched()
+
+    def test_empty_es_feed_keeps_previous_file(self):
+        empty = self.dir / "vacio.xml"
+        empty.write_text("\r\n\r\n<?xml version='1.0' encoding='UTF-8'?><eventos></eventos>", encoding="utf-8")
+        code = run("--es", str(empty), "--eu", EU, "--json", "", "--json-eu", "",
+                   "--out", str(self.out), "--today", "2026-12-10")
+        self.assertEqual(code, 1)
+        self.assert_untouched()
+
+    def test_broken_es_feed_keeps_previous_file(self):
+        broken = self.dir / "roto.xml"
+        broken.write_text("<html>Error 503</htm", encoding="utf-8")
+        code = run("--es", str(broken), "--out", str(self.out), "--json", "", "--json-eu", "",
+                   "--eu", "", "--today", "2026-12-10")
+        self.assertEqual(code, 1)
+        self.assert_untouched()
+
+    def test_eu_and_json_failures_still_publish_with_spanish_texts(self):
+        missing = str(self.dir / "no-existe")
+        code = run("--es", ES, "--eu", missing, "--json", missing, "--json-eu", missing,
+                   "--out", str(self.out), "--offline", "--today", "2026-12-10")
+        self.assertEqual(code, 0)
+        agenda = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(len(agenda["eventos"]), 29)
+        for event in agenda["eventos"]:
+            self.assertEqual(event["titulo"]["es"], event["titulo"]["eu"])
+            self.assertIsNone(event["id_eu"])
+
+    def test_expired_events_are_dropped(self):
+        code = run("--es", ES, "--eu", EU, "--json", "", "--json-eu", "",
+                   "--out", str(self.out), "--offline", "--today", "2026-12-11")
+        self.assertEqual(code, 0)
+        agenda = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertTrue(all(e["fin"] >= "2026-12-11" for e in agenda["eventos"]))
+        self.assertLess(len(agenda["eventos"]), 29)
+
+    def test_leading_blank_lines_before_xml_declaration(self):
+        padded = self.dir / "padded.xml"
+        padded.write_bytes(b"\r\n\r\n  " + (FIXTURES / "AgendaMunicipal.xml").read_bytes())
+        code = run("--es", str(padded), "--eu", "", "--json", "", "--json-eu", "",
+                   "--out", str(self.out), "--offline", "--today", "2026-12-10")
+        self.assertEqual(code, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

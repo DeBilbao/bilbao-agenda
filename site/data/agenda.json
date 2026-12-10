@@ -1,0 +1,1348 @@
+{
+ "version": 1,
+ "generado": "2026-12-10T20:22:11+01:00",
+ "fecha_feed": "2026-12-10",
+ "fuente": {
+  "nombre": "Ayuntamiento de Bilbao — Open Data",
+  "url": "https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural",
+  "licencia": "CC BY 3.0 ES"
+ },
+ "eventos": [
+  {
+   "id": "1279251758024",
+   "id_eu": "1279251758712",
+   "categoria": "programas",
+   "titulo": {
+    "es": "Red de Caminantes de diciembre",
+    "eu": "Abenduko ibiltarien sarea"
+   },
+   "lugar": null,
+   "direccion": null,
+   "distrito": null,
+   "coords": null,
+   "inicio": "2026-12-01",
+   "fin": "2026-12-30",
+   "permanente": false,
+   "hora_texto": "11:00-13:00",
+   "hora_inicio": "11:00",
+   "hora_fin": "13:00",
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "bilingue",
+   "descripcion_html": {
+    "es": "<p>La <strong>Red de Caminantes</strong> es un programa de promoción de la salud que se ofrece de una manera abierta a todos los bilbaínos y bilbaínas a partir de 18 años que deseen incorporar hábitos más saludables a su vida cotidiana.</p><p>Los caminantes serán guiados por un monitor/dinamizador que ajustará el ritmo y la intensidad de la marcha a la capacidad física de los participantes cada día.</p><p>Los/as ciudadanos/as que deseen participar no necesitan inscribirse. Tan sólo tendrán que personarse en la fecha y lugar indicados en el calendario mensual.</p>",
+    "eu": "<p><strong>Ibiltarien Sarea</strong>, bizitza osasuntsu bizi nahi duten 18 urtetik gorako bilbotarrentzako osasun sustapeneko programa bat da.</p><p>Begirale batek,ibiltarien gaitasunaren arabera, ibilaldiaren erritmoa eta intentsitatea markatuko du, bere laguntza eskainiz ibilaldi osoan.</p><p>Ez da beharrezkoa aldez aurretik izena ematea, egutegian agertzen den leku eta orduan egotearekin nahikoa da.</p>"
+   },
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": {
+    "es": "Área de Salud y Consumo",
+    "eu": "Osasun eta Kontsumo Saila"
+   },
+   "programa_url": "http://www.bilbao.net/cs/Satellite?blobcol=urldata&blobheader=application%2Fpdf&blobheadername1=Content-disposition&blobheadername2=pragma&blobheadervalue1=attachment%3B+filename%3Dred_caminantes_diciembre2026.pdf&blobheadervalue2=public&blobkey=id&blobtable=MungoBlobs&blobwhere=1274422218238&ssbinary=true",
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251758024&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251758712&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251690507",
+   "id_eu": "1279251690752",
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Tres Señoras irakurketa taldea / Club de lectura. “Las edades de Lulú (A. Grandes)”. Bego R. Orbezua.",
+    "eu": "Tres Señoras irakurketa taldea / Club de lectura. “Las edades de Lulú (A. Grandes)”. Bego R. Orbezua."
+   },
+   "lugar": {
+    "es": "Librería Naubis",
+    "eu": "Librería Naubis"
+   },
+   "direccion": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.2503,
+    -2.9126
+   ],
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "17:00",
+   "hora_inicio": "17:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251690507&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251690752&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251687336",
+   "id_eu": "1279251687548",
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Guggenheim Bilbao. Solasaldia / Conversación. Erlea Maneros Zabala. / Hausnarketa partekatuak / Reflexiones compartidas. “Dan Flavin”. Luz Maguregui Urquiza.",
+    "eu": "Guggenheim Bilbao. Solasaldia / Conversación. Erlea Maneros Zabala. / Hausnarketa partekatuak / Reflexiones compartidas. “Dan Flavin”. Luz Maguregui Urquiza."
+   },
+   "lugar": {
+    "es": "Museo Guggenheim Bilbao",
+    "eu": "Museo Guggenheim Bilbao"
+   },
+   "direccion": {
+    "es": "Avenida Abandoibarra 2 48009 Bilbao",
+    "eu": "Etorbidea Abandoibarra 2 48009 Bilbao"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.26843,
+    -2.93406
+   ],
+   "inicio": "2026-12-09",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "18:00",
+   "hora_inicio": "18:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251687336&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251687548&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251687933",
+   "id_eu": "1279251688253",
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Bilbao Museoa. Arte Ederrak / Bellas Artes. Hitzaldia / Conferencia. “De Grecia a Goya. Artistas, coleccionistas y nuevas miradas”. José Luis Merino. / Mikroipuinak - Partaidetzazko bisitak / Microrrelatos. Visitas participativas.",
+    "eu": "Bilbao Museoa. Arte Ederrak / Bellas Artes. Hitzaldia / Conferencia. “De Grecia a Goya. Artistas, coleccionistas y nuevas miradas”. José Luis Merino. / Mikroipuinak - Partaidetzazko bisitak / Microrrelatos. Visitas participativas."
+   },
+   "lugar": {
+    "es": "Museo de Bellas Artes de Bilbao",
+    "eu": "Museo de Bellas Artes de Bilbao"
+   },
+   "direccion": {
+    "es": "Plaza Museo 2 48009 Bilbao",
+    "eu": "Plaza Museo 2 48009 Bilbao"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.26546,
+    -2.9381
+   ],
+   "inicio": "2026-12-09",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "18:30/18:00",
+   "hora_inicio": "18:30",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251687933&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251688253&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251696299",
+   "id_eu": "1279251697014",
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Altamira. Udaltegia / Centro municipal. Antzerkia / Teatro. Bilboko Zirkuitua. “Megalomanía”. La Companyia del BAC.",
+    "eu": "Altamira. Udaltegia / Centro municipal. Antzerkia / Teatro. Bilboko Zirkuitua. “Megalomanía”. La Companyia del BAC."
+   },
+   "lugar": {
+    "es": "Centro Municipal de Altamira",
+    "eu": "Centro Municipal de Altamira"
+   },
+   "direccion": {
+    "es": "Barrio Altamira 39 48002 Bilbao",
+    "eu": "Auzoa Altamira 39 48002 Bilbao"
+   },
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.26137,
+    -2.96283
+   ],
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251696299&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251697014&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251688748",
+   "id_eu": "1279251689053",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Konbo kontzertua / Concierto de combos. Bilbao Musika. Bilboko Udal Musika Eskola. Ikasleak eta irakasleak / Escuela de Música Municipal de Bilbao. Profesorado y alumnado. / Kantu modernoa / Canto moderno. Bilbao Musika. Bilboko Udal Musika Eskola. Ikasleak eta irakasleak / Escuela de Música Municipal de Bilbao. Profesorado y alumnado.",
+    "eu": "Konbo kontzertua / Concierto de combos. Bilbao Musika. Bilboko Udal Musika Eskola. Ikasleak eta irakasleak / Escuela de Música Municipal de Bilbao. Profesorado y alumnado. / Kantu modernoa / Canto moderno. Bilbao Musika. Bilboko Udal Musika Eskola. Ikasleak eta irakasleak / Escuela de Música Municipal de Bilbao. Profesorado y alumnado."
+   },
+   "lugar": {
+    "es": "Bilborock",
+    "eu": "Bilborock"
+   },
+   "direccion": {
+    "es": "Muelle Merced de la 1 48003 Bilbao",
+    "eu": "Kaia Mesedeetako 1 48003 Bilbao"
+   },
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25715,
+    -2.9276
+   ],
+   "inicio": "2026-12-09",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251688748&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251689053&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251697591",
+   "id_eu": "1279251698286",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Kontzertu korala. Gabonetako abesbatza kontzertuak / Conciertos corales de Navidad. Andre Berri Abesbatza + Pagasarri Abesbatza.",
+    "eu": "Kontzertu korala. Gabonetako abesbatza kontzertuak / Conciertos corales de Navidad. Andre Berri Abesbatza + Pagasarri Abesbatza."
+   },
+   "lugar": {
+    "es": "Txurdinaga. Birjinetxe parrokia",
+    "eu": "Txurdinaga. Birjinetxe parrokia"
+   },
+   "direccion": null,
+   "distrito": "Otxarkoaga - Txurdinaga",
+   "coords": null,
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251697591&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251698286&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251698649",
+   "id_eu": "1279251698903",
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Liburuaren aurkezpena / Presentación del libro. Blas de Otero Fundazioa.",
+    "eu": "Liburuaren aurkezpena / Presentación del libro. Blas de Otero Fundazioa."
+   },
+   "lugar": {
+    "es": "Bidebarrieta Kulturgunea",
+    "eu": "Bidebarrieta Kulturgunea"
+   },
+   "direccion": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25872,
+    -2.92496
+   ],
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251698649&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251698903&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251689422",
+   "id_eu": "1279251689688",
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Musika eta antzerkia / Música y teatro. Viola Serra. / Zirika! Liburuaren aurkezpena. “Matxe-matxe”. Mikel Etxaburu + Idoia Ugalde.",
+    "eu": "Musika eta antzerkia / Música y teatro. Viola Serra. / Zirika! Liburuaren aurkezpena. “Matxe-matxe”. Mikel Etxaburu + Idoia Ugalde."
+   },
+   "lugar": {
+    "es": "Zirika!",
+    "eu": "Zirika!"
+   },
+   "direccion": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25638,
+    -2.92234
+   ],
+   "inicio": "2026-12-09",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251689422&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251689688&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251711652",
+   "id_eu": "1279251711775",
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Zuzeneko podcasta, elkarrizketak, musika / Podcast en directo, entrevistas y música. URBANBATfest. “Colmenas, sardinas en lata, bloques cebra y otras formas de VIVIR EN SERIE”. Carmen Imbernón + Bloque Cebra + DJ Amsia.",
+    "eu": "Zuzeneko podcasta, elkarrizketak, musika / Podcast en directo, entrevistas y música. URBANBATfest. “Colmenas, sardinas en lata, bloques cebra y otras formas de VIVIR EN SERIE”. Carmen Imbernón + Bloque Cebra + DJ Amsia."
+   },
+   "lugar": {
+    "es": "IED Kunsthal. Ribera de Deusto, 17",
+    "eu": "IED Kunsthal. Ribera de Deusto, 17"
+   },
+   "direccion": {
+    "es": "IED Kunsthal. Ribera de Deusto, 17",
+    "eu": "IED Kunsthal. Ribera de Deusto, 17"
+   },
+   "distrito": "Deusto",
+   "coords": [
+    43.26577,
+    -2.95661
+   ],
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251711652&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251711775&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251711976",
+   "id_eu": "1279251713164",
+   "categoria": "teatro-danza",
+   "titulo": {
+    "es": "Antzerkia / Teatro. “Compasión”. Gabriela Arranz. Zuz. / Dir.: Moisés Mato. / Antzerkia / Teatro. “Bajo nieve”. Zuz. / Dir.: Silvia Larrauri. / Antzerkia / Teatro. “Nork in dak?”. Zuz. / Dir.: Saioa Lara.",
+    "eu": "Antzerkia / Teatro. “Compasión”. Gabriela Arranz. Zuz. / Dir.: Moisés Mato. / Antzerkia / Teatro. “Bajo nieve”. Zuz. / Dir.: Silvia Larrauri. / Antzerkia / Teatro. “Nork in dak?”. Zuz. / Dir.: Saioa Lara."
+   },
+   "lugar": null,
+   "direccion": null,
+   "distrito": null,
+   "coords": null,
+   "inicio": "2026-12-10",
+   "fin": "2026-12-12",
+   "permanente": false,
+   "hora_texto": "19:30",
+   "hora_inicio": "19:30",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251711976&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251713164&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251714928",
+   "id_eu": "1279251715254",
+   "categoria": "musica",
+   "titulo": {
+    "es": "“Jam session”. Inprobisazioa. Bilbao Musika. Bilboko Udal Musika Eskola. Ikasleak eta irakasleak / Escuela de Música Municipal de Bilbao. Profesorado y alumnado.",
+    "eu": "“Jam session”. Inprobisazioa. Bilbao Musika. Bilboko Udal Musika Eskola. Ikasleak eta irakasleak / Escuela de Música Municipal de Bilbao. Profesorado y alumnado."
+   },
+   "lugar": {
+    "es": "Hika Ateneo",
+    "eu": "Hika Ateneo"
+   },
+   "direccion": null,
+   "distrito": "Ibaiondo",
+   "coords": null,
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "19:30",
+   "hora_inicio": "19:30",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251714928&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251715254&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251715493",
+   "id_eu": "1279251716335",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Jazz kontzertua. Bilbaina Jazz Club. BJC. Víctor de Diego quartet. / Jazz kontzertua. Bilbaina Jazz Club. BJC. Thalatha. / Jazz kontzertua. Bilbaina Jazz Club. BJC. Edu Cabello quartet.",
+    "eu": "Jazz kontzertua. Bilbaina Jazz Club. BJC. Víctor de Diego quartet. / Jazz kontzertua. Bilbaina Jazz Club. BJC. Thalatha. / Jazz kontzertua. Bilbaina Jazz Club. BJC. Edu Cabello quartet."
+   },
+   "lugar": {
+    "es": "Jazzon Aretoa",
+    "eu": "Jazzon Aretoa"
+   },
+   "direccion": null,
+   "distrito": "Ibaiondo",
+   "coords": null,
+   "inicio": "2026-12-10",
+   "fin": "2026-12-12",
+   "permanente": false,
+   "hora_texto": "20:00/19:00",
+   "hora_inicio": "20:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251715493&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251716335&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251717965",
+   "id_eu": "1279251718346",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Kontzertua. Merino.",
+    "eu": "Kontzertua. Merino."
+   },
+   "lugar": {
+    "es": "Cotton Club Bilbao",
+    "eu": "Cotton Club Bilbao"
+   },
+   "direccion": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25981,
+    -2.94052
+   ],
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "20:00",
+   "hora_inicio": "20:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251717965&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251718346&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251718639",
+   "id_eu": "1279251718879",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Kontzertua. Álex Fernández. / Kontzertua. “Bublé Christmas Tribute”. Red Velvet Big Band. / Umorezko ikuskizuna / Espectáculo de humor. “Aquí hay match”. Chares y TReresa.",
+    "eu": "Kontzertua. Álex Fernández. / Kontzertua. “Bublé Christmas Tribute”. Red Velvet Big Band. / Umorezko ikuskizuna / Espectáculo de humor. “Aquí hay match”. Chares y TReresa."
+   },
+   "lugar": null,
+   "direccion": null,
+   "distrito": null,
+   "coords": null,
+   "inicio": "2026-12-10",
+   "fin": "2026-12-11",
+   "permanente": false,
+   "hora_texto": "Día 10, 20:30. Día 11, 19:30/20:30",
+   "hora_inicio": "20:30",
+   "hora_fin": null,
+   "horas_dia": {
+    "2026-12-10": [
+     "20:30"
+    ],
+    "2026-12-11": [
+     "19:30",
+     "20:30"
+    ]
+   },
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251718639&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251718879&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251721325",
+   "id_eu": "1279251721850",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Kontzertua. Hard GZ.",
+    "eu": "Kontzertua. Hard GZ."
+   },
+   "lugar": {
+    "es": "Santana 27",
+    "eu": "Santana 27"
+   },
+   "direccion": {
+    "es": "Calle Telleria 27 48004 Bilbao",
+    "eu": "Kalea Telleria 27 48004 Bilbao"
+   },
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "21:00",
+   "hora_inicio": "21:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251721325&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251721850&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251720559",
+   "id_eu": "1279251720973",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Kontzertua. Etzakit.",
+    "eu": "Kontzertua. Etzakit."
+   },
+   "lugar": {
+    "es": "Kafe Antzokia",
+    "eu": "Kafe Antzokia"
+   },
+   "direccion": {
+    "es": "Calle San Vicente 2 48001 Bilbao",
+    "eu": "Kalea Done Bikendi 2 48001 Bilbao"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
+   "inicio": "2026-12-10",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": "21:30",
+   "hora_inicio": "21:30",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251720559&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251720973&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251715732",
+   "id_eu": "1279251718849",
+   "categoria": "infantiles",
+   "titulo": {
+    "es": "Gabongune y Gabonkide 2026 (nacidas/os entre 2015-2023). Inscripción on-line en plazas vacantes (a partir de las 09:00 horas)",
+    "eu": "Gabongune eta Gabonkide 2026 (2015etik 2023ra arte jaiotakoentzat). Plaza hutsetan on-line izena (9:00etatik aurrera)"
+   },
+   "lugar": null,
+   "direccion": null,
+   "distrito": null,
+   "coords": null,
+   "inicio": "2026-12-01",
+   "fin": "2026-12-10",
+   "permanente": false,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "bilingue",
+   "descripcion_html": {
+    "es": "<p>El Área de Juventud y Deporte del Ayuntamiento de Bilbao, a través del Servicio de Infancia, ha abierto del 1 al 10 de diciembre, el plazo de inscripción en vacantes en el programa <strong>\"Gabongune y Gabonkide\"</strong>.</p><p>Existen 2 vías para realizar la inscripción:</p><ul><li><strong>Por internet:</strong> www.bilbao.eus</li><li><strong>Por teléfono:</strong> Teléfono de Información municipal 010 / 944 010 010 (lunes a domingo 8:00-20:00h).</li></ul><ul><li><a href=\"https://www.bilbao.eus/aytoonline/jsp/gabongune/fgabongune_pins_qi.jsp?idioma=c\" target=\"_blank\" rel=\"noopener noreferrer\">Realizar inscripción on-line</a></li></ul><ul><li><a href=\"http://www.bilbao.net/cs/Satellite?cid=1279172709971&amp;language=es&amp;pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal\" target=\"_blank\" rel=\"noopener noreferrer\">Información completa del programa</a>.</li></ul>",
+    "eu": "<p>Bilboko Udaleko Gazteria eta Kirol sailak, haurtzaro zerbitzuaren bitartez, <strong>\"Gabongune eta Gabonkide\"</strong> aisia programetan parte hartzeko plaza hutsetan izena ematea inskripzio epea zabaldu du abenduaren 1etik 10ra arte. Programa hori etxeko txikienentzat berrikuntzez beteta dator.</p><p>2 bide daude inskripzioa egiteko:</p><ul><li><strong>Interneten:</strong> www.bilbao.eus</li><li><strong>Telefonoz:</strong> 010 / 944 010 010 (8:00-20:00).</li></ul><ul><li><a href=\"https://www.bilbao.eus/aytoonline/jsp/gabongune/fgabongune_pins_qi.jsp?idioma=e\" target=\"_blank\" rel=\"noopener noreferrer\">On line izena ematea</a></li></ul><ul><li><a href=\"http://www.bilbao.net/cs/Satellite?cid=1279172709971&amp;language=eu&amp;pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal\" target=\"_blank\" rel=\"noopener noreferrer\">Programari buruzko informazio gehiago</a>.</li></ul>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "https://www.bilbao.eus/aytoonline/jsp/gabongune/fgabongune_pins_qi.jsp?idioma=c",
+      "texto": "Realizar inscripción on-line"
+     },
+     {
+      "url": "http://www.bilbao.net/cs/Satellite?cid=1279172709971&language=es&pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal",
+      "texto": "Información completa del programa"
+     }
+    ],
+    "eu": [
+     {
+      "url": "https://www.bilbao.eus/aytoonline/jsp/gabongune/fgabongune_pins_qi.jsp?idioma=e",
+      "texto": "On line izena ematea"
+     },
+     {
+      "url": "http://www.bilbao.net/cs/Satellite?cid=1279172709971&language=eu&pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal",
+      "texto": "Programari buruzko informazio gehiago"
+     }
+    ]
+   },
+   "telefonos": [
+    "944010010",
+    "010"
+   ],
+   "organiza": {
+    "es": "Área de Juventud y Deporte",
+    "eu": "Gazteria eta Kirol Saila"
+   },
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251715732&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251718849&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279251644160",
+   "id_eu": "1279251644398",
+   "categoria": "musica",
+   "titulo": {
+    "es": "Musikala. “The book of Mormon”. Zuz. / Dir.: David Serrano + Joan Miquel Pérez.",
+    "eu": "Musikala. “The book of Mormon”. Zuz. / Dir.: David Serrano + Joan Miquel Pérez."
+   },
+   "lugar": {
+    "es": "Teatro Arriaga",
+    "eu": "Teatro Arriaga"
+   },
+   "direccion": {
+    "es": "Plaza Arriaga 1 48005 Bilbao",
+    "eu": "Plaza Arriaga 1 48005 Bilbao"
+   },
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25947,
+    -2.92501
+   ],
+   "inicio": "2026-12-03",
+   "fin": "2026-12-30",
+   "permanente": false,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": {
+    "es": "<p><a href=\"https://www.teatroarriaga.eus/programacion/the-book-of-mormon/\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.teatroarriaga.eus/programacion/the-book-of-mormon/</a></p>",
+    "eu": "<p><a href=\"https://www.teatroarriaga.eus/programacion/the-book-of-mormon/\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.teatroarriaga.eus/programacion/the-book-of-mormon/</a></p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/",
+      "texto": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/"
+     }
+    ],
+    "eu": [
+     {
+      "url": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/",
+      "texto": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/"
+     }
+    ]
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251644160&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251644398&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246021590",
+   "id_eu": "1279246022168",
+   "categoria": "cursos-talleres",
+   "titulo": {
+    "es": "Gabarra Athletic. Bisita gidatuak / Visitas guiadas.",
+    "eu": "Gabarra Athletic. Bisita gidatuak."
+   },
+   "lugar": {
+    "es": "Itsasmuseum Bilbao",
+    "eu": "Itsasmuseum Bilbao"
+   },
+   "direccion": {
+    "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
+    "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": "11:30",
+   "hora_inicio": "11:30",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "bilingue",
+   "descripcion_html": {
+    "es": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
+    "eu": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ]
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246021590&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246022168&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246024448",
+   "id_eu": "1279246024789",
+   "categoria": "cursos-talleres",
+   "titulo": {
+    "es": "ERAIN, erriberako aroztegia / Carpintería de ribera. Bisita gidatuak / Visitas guiadas.",
+    "eu": "ERAIN, erriberako aroztegia. Bisita gidatuak."
+   },
+   "lugar": {
+    "es": "Itsasmuseum Bilbao",
+    "eu": "Itsasmuseum Bilbao"
+   },
+   "direccion": {
+    "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
+    "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": "17:00. Larunbatetan / Sábados: 11:30",
+   "hora_inicio": "17:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "bilingue",
+   "descripcion_html": {
+    "es": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
+    "eu": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ]
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246024448&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246024789&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246096311",
+   "id_eu": "1279246097045",
+   "categoria": "cursos-talleres",
+   "titulo": {
+    "es": "EL ESPÍRITU DE LA ALHÓNDIGA. TAILERRAK / TALLERES. ALEA elkartea. Literatura sorkuntza eta irakurketa kluba / Creación literaria y club de lectura.",
+    "eu": "EL ESPÍRITU DE LA ALHÓNDIGA. TAILERRAK. ALEA elkartea. Literatura sorkuntza eta irakurketa kluba."
+   },
+   "lugar": {
+    "es": "ALEA Elkartea",
+    "eu": "ALEA Elkartea"
+   },
+   "direccion": null,
+   "distrito": "Abando",
+   "coords": null,
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": "18:00. Astelehenetik ostegunera / De lunes a jueves",
+   "hora_inicio": "18:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": {
+    "es": "<p><a href=\"http://www.elespiritudelaalhondiga.es\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.elespiritudelaalhondiga.es</a></p>",
+    "eu": "<p><a href=\"http://www.elespiritudelaalhondiga.es\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.elespiritudelaalhondiga.es</a></p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.elespiritudelaalhondiga.es",
+      "texto": "http://www.elespiritudelaalhondiga.es"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.elespiritudelaalhondiga.es",
+      "texto": "http://www.elespiritudelaalhondiga.es"
+     }
+    ]
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246096311&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246097045&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246060227",
+   "id_eu": "1279246060420",
+   "categoria": "cursos-talleres",
+   "titulo": {
+    "es": "Ikuskizuna / Espectáculo. Carola garabia / Grúa Carola. Argi eta soinu ikuskizuna / Espectáculo de luz y de sonido.",
+    "eu": "Ikuskizuna. Carola garabia. Argi eta soinu ikuskizuna."
+   },
+   "lugar": {
+    "es": "Itsasmuseum Bilbao",
+    "eu": "Itsasmuseum Bilbao"
+   },
+   "direccion": {
+    "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
+    "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": "21:00. Ostiral eta larunbatetan / Los viernes y sábados.",
+   "hora_inicio": "21:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "eu",
+   "descripcion_html": {
+    "es": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
+    "eu": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ]
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246060227&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246060420&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246059050",
+   "id_eu": "1279246059239",
+   "categoria": "cursos-talleres",
+   "titulo": {
+    "es": "\"Scape Room\". Isasmuseum Bilbao. Bilbao 1803 Scape Room.",
+    "eu": "\"Scape Room\". Isasmuseum Bilbao. Bilbao 1803 Scape Room."
+   },
+   "lugar": {
+    "es": "Itsasmuseum Bilbao",
+    "eu": "Itsasmuseum Bilbao"
+   },
+   "direccion": {
+    "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
+    "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "eu",
+   "descripcion_html": {
+    "es": "<p>Ostiraletan, larunbatetan eta igandeetan / Viernes, sábado y domingos</p><p>94 608 55 00 -- <a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
+    "eu": "<p>Ostiraletan, larunbatetan eta igandeetan / Viernes, sábado y domingos</p><p>94 608 55 00 -- <a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.itsasmuseum.eus",
+      "texto": "http://www.itsasmuseum.eus"
+     }
+    ]
+   },
+   "telefonos": [
+    "946085500"
+   ],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246059050&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246059239&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279249496547",
+   "id_eu": "1279249497271",
+   "categoria": "exposiciones",
+   "titulo": {
+    "es": "ALKAR CONTEMPORARY. Elena Aitzkoa + Juan Muñoz + Anselm Kiefer... ”On Being human”.",
+    "eu": "ALKAR CONTEMPORARY. Elena Aitzkoa + Juan Muñoz + Anselm Kiefer... ”On Being human”."
+   },
+   "lugar": {
+    "es": "Alameda Mazarredo, 33",
+    "eu": "Alameda Mazarredo, 33"
+   },
+   "direccion": {
+    "es": "Alameda Mazarredo, 33",
+    "eu": "Alameda Mazarredo, 33"
+   },
+   "distrito": "Abando",
+   "coords": [
+    43.26695,
+    -2.93066
+   ],
+   "inicio": "2026-06-16",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": {
+    "es": "<p><a href=\"http://www.alkarcontemporary.com\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.alkarcontemporary.com</a></p>",
+    "eu": "<p><a href=\"http://www.alkarcontemporary.com\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.alkarcontemporary.com</a></p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.alkarcontemporary.com",
+      "texto": "http://www.alkarcontemporary.com"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.alkarcontemporary.com",
+      "texto": "http://www.alkarcontemporary.com"
+     }
+    ]
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249496547&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249497271&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246054046",
+   "id_eu": "1279246054194",
+   "categoria": "cursos-talleres",
+   "titulo": {
+    "es": "Artxandako Funikularra / Funicular de Artxanda.",
+    "eu": "Artxandako Funikularra."
+   },
+   "lugar": {
+    "es": "Artxandako Funikularra / Funicular de Artxanda",
+    "eu": "Artxandako Funikularra"
+   },
+   "direccion": null,
+   "distrito": "Uribarri",
+   "coords": [
+    43.26856,
+    -2.92624
+   ],
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "eu",
+   "descripcion_html": {
+    "es": "<p>Primer sábado del mes en castellano, 10:00.</p><p>Euskarazko taldeekin adostuko da data eta ordua.</p><p>Informazioa + Erreserbak: 94 401 00 10 / 010</p>",
+    "eu": "<p>Primer sábado del mes en castellano, 10:00.</p><p>Euskarazko taldeekin adostuko da data eta ordua.</p><p>Informazioa + Erreserbak: 94 401 00 10 / 010</p>"
+   },
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [
+    "944010010",
+    "010"
+   ],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054046&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054194&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246094197",
+   "id_eu": "1279246094434",
+   "categoria": "cursos-talleres",
+   "titulo": {
+    "es": "Bisita gidatuak / Visitas guiadas. Euskararen Interpretazio Zentroa.",
+    "eu": "Bisita gidatuak. Euskararen Interpretazio Zentroa."
+   },
+   "lugar": {
+    "es": "Euskararen Etxea",
+    "eu": "Euskararen Etxea"
+   },
+   "direccion": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.27834,
+    -2.96046
+   ],
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "eu",
+   "descripcion_html": {
+    "es": "<p>- Euskeraz: astelehenetan, ostegunetan eta larunbatetan.<br>- En castellano: martes, miércoles y sábados.</p><p><a href=\"http://www.euskararenetxea.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.euskararenetxea.eus</a> -- 94 402 80 81</p>",
+    "eu": "<p>- Euskeraz: astelehenetan, ostegunetan eta larunbatetan.<br>- En castellano: martes, miércoles y sábados.</p><p><a href=\"http://www.euskararenetxea.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.euskararenetxea.eus</a> -- 94 402 80 81</p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.euskararenetxea.eus",
+      "texto": "http://www.euskararenetxea.eus"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.euskararenetxea.eus",
+      "texto": "http://www.euskararenetxea.eus"
+     }
+    ]
+   },
+   "telefonos": [
+    "944028081"
+   ],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246094197&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246094434&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279249493112",
+   "id_eu": "1279249493505",
+   "categoria": "exposiciones",
+   "titulo": {
+    "es": "EUSKAL MUSEOA. Ra Asensi. ”Uhinak / Ondas”.",
+    "eu": "EUSKAL MUSEOA. Ra Asensi. ”Uhinak”."
+   },
+   "lugar": {
+    "es": "Museo Vasco",
+    "eu": "Museo Vasco"
+   },
+   "direccion": {
+    "es": "Plaza Unamuno Miguel 4 48006 Bilbao",
+    "eu": "Plaza Unamuno Miguel 4 48006 Bilbao"
+   },
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25803,
+    -2.92185
+   ],
+   "inicio": "2026-07-09",
+   "fin": "2026-12-28",
+   "permanente": true,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "descripcion_html": null,
+   "enlaces": {
+    "es": [],
+    "eu": []
+   },
+   "telefonos": [],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249493112&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249493505&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  },
+  {
+   "id": "1279246054416",
+   "id_eu": "1279246054578",
+   "categoria": "infantiles",
+   "titulo": {
+    "es": "Udaletxerako bisita gidatuak / Visitas guiadas al Ayuntamiento.",
+    "eu": "Udaletxerako bisita gidatuak."
+   },
+   "lugar": {
+    "es": "Bilboko Udala / Ayuntamiento de Bilbao",
+    "eu": "Bilboko Udal"
+   },
+   "direccion": null,
+   "distrito": "Uribarri",
+   "coords": [
+    43.26421,
+    -2.92348
+   ],
+   "inicio": "2026-01-01",
+   "fin": "2026-12-31",
+   "permanente": true,
+   "hora_texto": null,
+   "hora_inicio": null,
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": true,
+   "idioma": "eu",
+   "descripcion_html": {
+    "es": "<p>Erreserbak / Reservas:</p><p><a href=\"http://www.bilbao.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.bilbao.eus</a></p><p>944204354</p>",
+    "eu": "<p>Erreserbak:</p><p><a href=\"http://www.bilbao.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.bilbao.eus</a></p><p>944204354</p>"
+   },
+   "enlaces": {
+    "es": [
+     {
+      "url": "http://www.bilbao.eus",
+      "texto": "http://www.bilbao.eus"
+     }
+    ],
+    "eu": [
+     {
+      "url": "http://www.bilbao.eus",
+      "texto": "http://www.bilbao.eus"
+     }
+    ]
+   },
+   "telefonos": [
+    "944204354"
+   ],
+   "organiza": null,
+   "programa_url": null,
+   "ficha_url": {
+    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054416&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054578&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+   }
+  }
+ ]
+}

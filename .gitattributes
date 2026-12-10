@@ -10,3 +10,6 @@ pipeline/tests/fixtures/** -text
 *.jpg binary
 *.ico binary
 *.woff2 binary
+
+# Dependencias copiadas tal cual (Leaflet): sin normalizar saltos de línea
+site/vendor/** -text

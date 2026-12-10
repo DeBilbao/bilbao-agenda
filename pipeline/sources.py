@@ -1,0 +1,97 @@
+"""Lectura de los feeds del Ayuntamiento, desde una URL o un fichero local (SPECS §2, §4.2)."""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+USER_AGENT = "AgendaBilbao/1.0 (+https://github.com/DeBilbao/bilbao-agenda-claude)"
+TIMEOUT_S = 30
+RETRY_WAITS_S = (5, 15)  # una petición + 2 reintentos
+
+XML_FIELDS = (
+    "tipo", "titulo", "direccion", "lugar", "organiza", "fechaDesde", "fechaHasta",
+    "hora", "programa", "id", "observaciones", "info", "parametros",
+)
+
+
+class SourceError(Exception):
+    """El feed no se ha podido descargar o interpretar."""
+
+
+def read_source(location: str, *, sleep=time.sleep) -> bytes:
+    """Lee una URL (con reintentos) o un fichero local y devuelve los bytes."""
+    if not re.match(r"^https?://", location, re.IGNORECASE):
+        try:
+            return Path(location).read_bytes()
+        except OSError as exc:
+            raise SourceError(f"No se puede leer {location}: {exc}") from exc
+
+    request = urllib.request.Request(location, headers={"User-Agent": USER_AGENT})
+    last_error: Exception | None = None
+    for attempt in range(len(RETRY_WAITS_S) + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT_S) as response:
+                return response.read()
+        except Exception as exc:  # noqa: BLE001 — cualquier fallo de red cuenta como intento
+            last_error = exc
+            if attempt < len(RETRY_WAITS_S):
+                sleep(RETRY_WAITS_S[attempt])
+    raise SourceError(f"No se puede descargar {location}: {last_error}")
+
+
+def _decode(raw: bytes) -> str:
+    text = raw.decode("utf-8", errors="replace")
+    # El feed puede traer BOM o líneas en blanco antes de <?xml
+    return text.lstrip("﻿ \t\r\n")
+
+
+_CONTROL_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def parse_xml_events(raw: bytes) -> list[dict]:
+    """Convierte el XML del feed en una lista de diccionarios planos."""
+    text = _decode(raw)
+    try:
+        root = ET.fromstring(text.encode("utf-8"))
+    except ET.ParseError:
+        try:
+            root = ET.fromstring(_CONTROL_CHARS_RE.sub(" ", text).encode("utf-8"))
+        except ET.ParseError as exc:
+            raise SourceError(f"XML no válido: {exc}") from exc
+
+    events = []
+    for node in root.iter("evento"):
+        event = {field: (node.findtext(field) or "") for field in XML_FIELDS}
+        event["leyenda_tipo"] = node.findtext("leyenda/tipo") or ""
+        event["leyenda_idioma"] = node.findtext("leyenda/idioma") or ""
+        event["distritos"] = [d.text or "" for d in node.iter("distrito")]
+        events.append(event)
+    return events
+
+
+def parse_json_extras(raw: bytes) -> dict[str, dict[str, str]]:
+    """Título y observaciones del JSON, por id.
+
+    No se usan directamente: el JSON tiene un error de «arrastre» en las
+    observaciones. Solo sirven para recuperar el formato (saltos de línea del
+    título, HTML de las observaciones) cuando su texto coincide con el del XML.
+    """
+    try:
+        data = json.loads(_decode(raw), strict=False)
+    except json.JSONDecodeError as exc:
+        raise SourceError(f"JSON no válido: {exc}") from exc
+    if not isinstance(data, list):
+        raise SourceError("JSON inesperado: no es una lista")
+    extras: dict[str, dict[str, str]] = {}
+    for item in data:
+        if isinstance(item, dict) and item.get("id"):
+            extras[str(item["id"])] = {
+                "titulo": item.get("titulo") if isinstance(item.get("titulo"), str) else "",
+                "observaciones": item.get("observaciones") if isinstance(item.get("observaciones"), str) else "",
+            }
+    return extras

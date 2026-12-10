@@ -1,0 +1,172 @@
+// Pintado de la lista, las tarjetas, los filtros y los estados (SPECS §5.2–5.4, §5.7).
+
+import { h, icon, clear } from './dom.js';
+import { t, plural, pick } from './i18n.js';
+import { formatLong, formatUntil, capitalize } from './dates.js';
+import { CATEGORIES, EVENT_LANGS, dayTimes } from './filters.js';
+import { stateToUrl, hasFilters } from './state.js';
+
+// ---------- Tarjeta ----------
+
+function cardTime(event, day) {
+  const { times, exact } = dayTimes(event, day);
+  if (!times.length) {
+    return h('p', { class: 'card__time card__time--variable' }, t('time.variable'));
+  }
+  const main = event.hora_fin && !event.horas_dia
+    ? [h('span', {}, `${times[0]}–${event.hora_fin}`)]
+    : times.map((time) => h('span', {}, time));
+  return h('p', { class: 'card__time' }, h('time', {}, main), exact ? null : h('span', { class: 'card__time-note' }, event.hora_texto));
+}
+
+export function badges(event, day) {
+  const items = [];
+  if (event.gratuito === true) items.push(h('li', { class: 'badge badge--free' }, t('badge.free')));
+  if (event.idioma) items.push(h('li', { class: 'badge' }, t(`idioma.${event.idioma}`)));
+  if (day && !event.permanente && event.fin > day) items.push(h('li', { class: 'badge badge--until' }, formatUntil(event.fin)));
+  return items.length ? h('ul', { class: 'badges' }, items) : null;
+}
+
+function placeLine(event) {
+  const parts = [pick(event.lugar), event.distrito].filter(Boolean);
+  const noMap = event.coords ? null : h('span', { class: 'card__nomap' }, t('map.noLocation'));
+  if (!parts.length) {
+    return h('p', { class: 'card__place' }, icon('i-pin-off', 'icon icon--sm'), noMap);
+  }
+  return h('p', { class: 'card__place' }, icon(event.coords ? 'i-pin' : 'i-pin-off', 'icon icon--sm'),
+    h('span', {}, parts.join(' · '), noMap ? [' · ', noMap] : null));
+}
+
+function card(event, day) {
+  return h('li', { class: 'card', 'data-cat': event.categoria, 'data-id': event.id },
+    cardTime(event, day),
+    h('div', { class: 'card__body' },
+      h('p', { class: 'card__cat' }, icon(`cat-${event.categoria}`, 'icon icon--sm'), t(`cat.${event.categoria}`)),
+      h('h3', { class: 'card__title' },
+        h('a', { class: 'card__link', href: `#/evento/${event.id}`, 'data-event': event.id }, pick(event.titulo))),
+      placeLine(event),
+      badges(event, day),
+    ),
+  );
+}
+
+// ---------- Lista ----------
+
+function sectionTitle(section) {
+  if (section.dayTitle) return capitalize(formatLong(section.dayTitle));
+  return t(section.titleKey);
+}
+
+function renderSection(section) {
+  const list = h('ul', { class: 'cards', role: 'list' }, section.items.map((e) => card(e, section.day)));
+  if (section.collapsed) {
+    return h('details', { class: 'section section--started' },
+      h('summary', { class: 'section__summary' },
+        h('h2', { class: 'section__title' }, `${sectionTitle(section)} (${section.items.length})`),
+        icon('i-chevron', 'icon section__chevron')),
+      list);
+  }
+  return h('section', { class: 'section', 'aria-label': sectionTitle(section) },
+    h('h2', { class: 'section__title' }, sectionTitle(section)), list);
+}
+
+function siempreLink(state) {
+  return h('a', { class: 'note__link', href: stateToUrl({ ...state, vista: 'siempre', evento: null }), 'data-view': 'siempre' }, t('note.goSiempre'));
+}
+
+function note(state) {
+  if (state.vista === 'manana' || state.vista === 'finde') {
+    return h('aside', { class: 'note' }, icon('i-info', 'icon note__icon'), h('div', {}, h('p', {}, t('note.limited')), siempreLink(state)));
+  }
+  if (state.vista === 'siempre') {
+    return h('p', { class: 'note note--plain' }, t('note.siempre'));
+  }
+  return null;
+}
+
+function emptyState(state) {
+  if (hasFilters(state)) {
+    return h('div', { class: 'empty' },
+      h('p', {}, t('empty.filters')),
+      h('button', { class: 'button', type: 'button', 'data-action': 'clear-filters' }, t('empty.filters.action')));
+  }
+  return h('div', { class: 'empty' }, h('p', {}, t(state.vista === 'hoy' ? 'empty.today' : 'empty.day')));
+}
+
+export function renderList(container, view, state) {
+  clear(container);
+  container.removeAttribute('aria-busy');
+  container.append(...[note(state)].filter(Boolean));
+  if (!view.total) {
+    container.append(emptyState(state));
+    return;
+  }
+  container.append(...view.sections.map(renderSection));
+}
+
+export function renderError(container, onRetry) {
+  clear(container);
+  container.removeAttribute('aria-busy');
+  container.append(h('div', { class: 'empty empty--error', role: 'alert' },
+    h('p', {}, t('error.load')),
+    h('button', { class: 'button', type: 'button', onclick: onRetry }, t('error.retry'))));
+}
+
+// ---------- Barra de resultados y estado de los datos ----------
+
+export function renderResults(el, total, state) {
+  clear(el);
+  el.append(h('p', { class: 'results__count', 'aria-live': 'polite' }, plural('results', total)));
+  if (hasFilters(state)) {
+    el.append(h('button', { class: 'link-button', type: 'button', 'data-action': 'clear-filters' }, t('filters.clear')));
+  }
+}
+
+// ---------- Filtros ----------
+
+function chip({ name, value, label, iconName, cat, count }) {
+  return h('label', { class: 'chip', 'data-cat': cat },
+    h('input', { class: 'chip__input', type: 'checkbox', 'data-filter': name, value }),
+    iconName ? icon(iconName, 'icon icon--sm') : null,
+    h('span', {}, label),
+    count !== undefined ? h('span', { class: 'chip__count', 'data-count': value }) : null);
+}
+
+function group(legend, chips) {
+  return h('fieldset', { class: 'filter-group' }, h('legend', { class: 'filter-group__legend' }, legend), h('div', { class: 'chips chips--wrap' }, chips));
+}
+
+// Panel completo (barra lateral en escritorio y hoja inferior en móvil).
+export function renderFilterPanel(container, districtList) {
+  clear(container);
+  container.append(
+    group(t('filters.category'), CATEGORIES.map((c) => chip({ name: 'cat', value: c, cat: c, label: t(`cat.${c}`), iconName: `cat-${c}`, count: true }))),
+    group(t('filters.price'), [chip({ name: 'gratis', value: '1', label: t('filters.free') })]),
+    group(t('filters.language'), EVENT_LANGS.map((l) => chip({ name: 'idioma', value: l, label: t(`idioma.${l}`) }))),
+    districtList.length ? group(t('filters.district'), districtList.map((d) => chip({ name: 'distrito', value: d, label: d }))) : null,
+  );
+}
+
+// Fila de chips rápida (móvil y tablet).
+export function renderQuickFilters(container) {
+  clear(container);
+  container.append(
+    chip({ name: 'gratis', value: '1', label: t('filters.free') }),
+    ...CATEGORIES.map((c) => chip({ name: 'cat', value: c, cat: c, label: t(`cat.${c}`), iconName: `cat-${c}`, count: true })),
+  );
+}
+
+// Sincroniza todos los controles de filtro con el estado sin repintarlos.
+export function syncFilterControls(root, state, counts) {
+  const selected = { cat: state.cats, idioma: state.idiomas, distrito: state.distritos, gratis: state.gratis ? ['1'] : [] };
+  for (const input of root.querySelectorAll('input[data-filter]')) {
+    input.checked = selected[input.dataset.filter].includes(input.value);
+  }
+  for (const span of root.querySelectorAll('[data-count]')) {
+    const n = counts[span.dataset.count] ?? 0;
+    span.textContent = n;
+    const label = span.closest('.chip');
+    // Las categorías vacías se ocultan de la fila rápida, salvo si están seleccionadas.
+    label.classList.toggle('chip--empty', n === 0 && !label.querySelector('input').checked);
+  }
+}

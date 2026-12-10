@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Agenda Bilbao — Qué hacer hoy en Bilbao</title>
+  <meta name="description" content="Agenda cultural de Bilbao: qué hacer hoy, mañana y el fin de semana. Datos abiertos del Ayuntamiento. Web no oficial.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0e5e63" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121716" media="(prefers-color-scheme: dark)">
+  <!-- URL pública: si se usa un dominio propio, cámbiala aquí (ver README) -->
+  <link rel="alternate" hreflang="es" href="https://debilbao.github.io/bilbao-agenda-claude/?lang=es">
+  <link rel="alternate" hreflang="eu" href="https://debilbao.github.io/bilbao-agenda-claude/?lang=eu">
+  <link rel="alternate" hreflang="x-default" href="https://debilbao.github.io/bilbao-agenda-claude/">
+  <meta property="og:url" content="https://debilbao.github.io/bilbao-agenda-claude/">
+  <meta property="og:image" content="https://debilbao.github.io/bilbao-agenda-claude/icons/icon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Agenda Bilbao">
+  <meta property="og:description" content="Qué hacer hoy, mañana y el fin de semana en Bilbao. Zer egin gaur, bihar eta asteburuan Bilbon.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="eu_ES">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script src="js/theme-init.js"></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="preload" href="data/agenda.json" as="fetch" crossorigin="anonymous">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#list" data-i18n="app.skip"></a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="./" data-view="hoy">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8"/>
+          <path d="M4 21c3-3 6-3 9 0s6 3 9 0 5-3 6-2"/>
+          <path d="M9 8v6M16 6v8M23 9v5"/>
+        </svg>
+        <span class="brand__name" data-i18n="app.name"></span>
+      </a>
+
+      <nav id="tabs" class="tabs" data-i18n-aria="tabs.label">
+        <a class="tab" data-view="hoy" href="./">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-hoy"/></svg>
+          <span class="tab__long" data-i18n="tab.hoy"></span><span class="tab__short" aria-hidden="true" data-i18n="tab.hoy.short"></span>
+        </a>
+        <a class="tab" data-view="manana" href="./?vista=manana">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-manana"/></svg>
+          <span class="tab__long" data-i18n="tab.manana"></span><span class="tab__short" aria-hidden="true" data-i18n="tab.manana.short"></span>
+        </a>
+        <a class="tab" data-view="finde" href="./?vista=finde">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-finde"/></svg>
+          <span class="tab__long" data-i18n="tab.finde"></span><span class="tab__short" aria-hidden="true" data-i18n="tab.finde.short"></span>
+        </a>
+        <a class="tab" data-view="siempre" href="./?vista=siempre">
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-siempre"/></svg>
+          <span class="tab__long" data-i18n="tab.siempre"></span><span class="tab__short" aria-hidden="true" data-i18n="tab.siempre.short"></span>
+        </a>
+      </nav>
+
+      <button class="icon-button theme-toggle" type="button" data-action="toggle-theme" data-i18n-aria="theme.dark" aria-pressed="false">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-moon"/></svg>
+      </button>
+
+      <div class="lang" role="group" data-i18n-aria="lang.label">
+        <button class="lang__button" type="button" data-lang="es" lang="es" aria-label="ES · Castellano" aria-pressed="false">ES</button>
+        <button class="lang__button" type="button" data-lang="eu" lang="eu" aria-label="EU · Euskara" aria-pressed="false">EU</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-labelledby="sidebar-title">
+      <h2 id="sidebar-title" class="sidebar__title" data-i18n="filters.title"></h2>
+      <div id="filter-panel" class="filter-panel"></div>
+    </aside>
+
+    <main class="main" id="main">
+      <div class="toolbar">
+        <form class="search" role="search" action="./">
+          <label class="sr-only" for="search" data-i18n="search.label"></label>
+          <svg class="icon search__icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-search"/></svg>
+          <input class="search__input" id="search" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" data-i18n-placeholder="search.placeholder">
+          <button id="search-clear" class="icon-button search__clear" type="button" data-action="clear-search" data-i18n-aria="search.clear" hidden>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-close"/></svg>
+          </button>
+        </form>
+        <div class="quickbar">
+          <div id="quick-filters" class="chips chips--scroll" role="group" data-i18n-aria="filters.label"></div>
+          <button class="filters-button" type="button" data-action="open-filters" aria-haspopup="dialog">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-filter"/></svg>
+            <span data-i18n="filters.open"></span>
+            <span id="filters-badge" class="count-badge" hidden></span>
+          </button>
+        </div>
+      </div>
+
+      <p id="status" class="status"></p>
+      <div class="results-bar">
+        <div id="results" class="results"></div>
+        <div class="view-toggle" role="group" data-i18n-aria="view.label">
+          <button class="view-toggle__button" type="button" data-mode="lista" aria-pressed="true">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-list"/></svg>
+            <span data-i18n="view.list"></span>
+          </button>
+          <button class="view-toggle__button" type="button" data-mode="mapa" aria-pressed="false">
+            <svg class="icon icon--sm" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-map"/></svg>
+            <span data-i18n="view.map"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="list" class="list" aria-busy="true" tabindex="-1">
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+        <div class="skeleton" aria-hidden="true"></div>
+      </div>
+      <noscript>
+        <p class="empty" lang="es">Esta web necesita JavaScript para mostrar la agenda.</p>
+        <p class="empty" lang="eu">Web honek JavaScript behar du agenda erakusteko.</p>
+      </noscript>
+    </main>
+
+    <section id="map-panel" class="map-panel" data-i18n-aria="map.label" hidden>
+      <div class="map-panel__bar">
+        <p id="map-note" class="map-panel__note"></p>
+        <label id="map-perm" class="map-panel__perm">
+          <input type="checkbox" data-map-perm>
+          <span data-i18n="map.includePermanent"></span>
+        </label>
+      </div>
+      <div id="map" class="map"></div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>
+      <span data-i18n="footer.data"></span>
+      <a href="https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural" rel="noopener" data-i18n="footer.source"></a>
+      (<a href="https://creativecommons.org/licenses/by/3.0/es/" rel="license noopener" data-i18n="footer.license"></a>).
+      <span data-i18n="footer.unofficial"></span>
+    </p>
+  </footer>
+
+  <dialog id="detail" class="detail" aria-labelledby="detail-title">
+    <div id="detail-body" class="detail__body"></div>
+  </dialog>
+
+  <dialog id="filters-sheet" class="sheet" aria-labelledby="filters-sheet-title">
+    <header class="sheet__header">
+      <h2 id="filters-sheet-title" class="sheet__title" data-i18n="filters.title"></h2>
+      <button class="icon-button" type="button" data-action="close-filters" data-i18n-aria="filters.close">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="icons/sprite.svg#i-close"/></svg>
+      </button>
+    </header>
+    <div id="filters-sheet-panel" class="sheet__body filter-panel"></div>
+    <footer class="sheet__footer">
+      <button class="link-button" type="button" data-action="clear-filters" data-i18n="filters.clear"></button>
+      <button id="filters-show" class="button" type="button" data-action="close-filters"></button>
+    </footer>
+  </dialog>
+</body>
+</html>
