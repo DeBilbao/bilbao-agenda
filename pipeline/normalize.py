@@ -1,0 +1,400 @@
+"""Funciones puras de normalización de los campos del feed municipal (SPECS §3)."""
+
+from __future__ import annotations
+
+import html
+import re
+import unicodedata
+from datetime import date, datetime
+from html.parser import HTMLParser
+
+# --- Categorías (SPECS §3.4) -------------------------------------------------
+
+CATEGORIES: dict[str, tuple[str, str]] = {
+    "musica": ("Música", "Musika"),
+    "teatro-danza": ("Teatro y Danza", "Antzerkia eta Dantza"),
+    "exposiciones": ("Exposiciones", "Erakusketak"),
+    "infantiles": ("Infantiles", "Haurrentzako Ekitaldiak"),
+    "cursos-talleres": ("Cursos, Becas, Talleres", "Ikastaroak, Bekak, Tailerrak"),
+    "conferencias": ("Jornada, Conferencia, Congreso", "Jardunaldia, Hitzaldia eta Kongresua"),
+    "programas": ("Programas", "Programak"),
+}
+FALLBACK_CATEGORY = "otros"
+
+
+def fold(text: str) -> str:
+    """Minúsculas sin acentos ni espacios repetidos, para comparar textos."""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"\s+", " ", text).strip().casefold()
+
+
+_CATEGORY_LOOKUP = {fold(label): slug for slug, labels in CATEGORIES.items() for label in labels}
+
+
+def category_slug(tipo: str | None) -> str | None:
+    """Devuelve el slug de la categoría o None si el valor no es conocido."""
+    if not tipo:
+        return None
+    return _CATEGORY_LOOKUP.get(fold(tipo))
+
+
+# --- Texto genérico ----------------------------------------------------------
+
+def clean_text(value: str | None) -> str | None:
+    """Decodifica entidades, colapsa espacios y convierte cadenas vacías en None."""
+    if value is None:
+        return None
+    value = html.unescape(value).replace("\xa0", " ")
+    value = re.sub(r"\s+", " ", value).strip()
+    return value or None
+
+
+# --- Fechas ------------------------------------------------------------------
+
+_DATE_PATTERNS = (
+    (re.compile(r"^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$"), ("d", "m", "y")),
+    (re.compile(r"^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T]\d{1,2}:\d{2}(?::\d{2})?)?$"), ("y", "m", "d")),
+)
+
+
+def parse_date(value: str | None) -> date | None:
+    """Acepta DD-MM-AAAA, DD/MM/AAAA, AAAA-MM-DD y AAAA-MM-DD HH:MM:SS.
+
+    La hora de los timestamps se ignora: es la hora de alta en el gestor de
+    contenidos, no la del evento. Devuelve None si el valor no es válido
+    (por ejemplo, las fechas corruptas del feed EU, como «2-01-6--20»).
+    """
+    if not value:
+        return None
+    value = value.strip()
+    for pattern, order in _DATE_PATTERNS:
+        match = pattern.match(value)
+        if match:
+            parts = dict(zip(order, map(int, match.groups())))
+            try:
+                return date(parts["y"], parts["m"], parts["d"])
+            except ValueError:
+                return None
+    return None
+
+
+# --- Horas -------------------------------------------------------------------
+
+_TIME_RE = re.compile(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)(?!\d)")
+_RANGE_RE = re.compile(r"(?<!\d)([01]?\d|2[0-3]):([0-5]\d)\s*-\s*([01]?\d|2[0-3]):([0-5]\d)(?!\d)")
+_DAY_RE = re.compile(r"(?:D[ií]a|Eguna)\s+(\d{1,2})\s*,\s*([^.]*)", re.IGNORECASE)
+
+
+def _fmt(h: str, m: str) -> str:
+    return f"{int(h):02d}:{m}"
+
+
+def parse_hours(text: str | None) -> tuple[str | None, str | None]:
+    """Devuelve (hora_inicio, hora_fin) a partir del texto libre de `hora`.
+
+    hora_inicio es la primera HH:MM. hora_fin solo se da si el texto empieza
+    con un rango HH:MM-HH:MM.
+    """
+    if not text:
+        return None, None
+    first = _TIME_RE.search(text)
+    if not first:
+        return None, None
+    start = _fmt(*first.groups())
+    rng = _RANGE_RE.search(text)
+    end = None
+    if rng and rng.start() == first.start():
+        end = _fmt(rng.group(3), rng.group(4))
+    return start, end
+
+
+def parse_day_hours(text: str | None, start: date, end: date) -> dict[str, list[str]] | None:
+    """Interpreta el patrón «Día 10, 20:30. Día 11, 19:30/20:30».
+
+    Devuelve {"AAAA-MM-DD": ["HH:MM", ...]} con los días del rango del evento,
+    o None si el texto no sigue ese patrón.
+    """
+    if not text:
+        return None
+    result: dict[str, list[str]] = {}
+    for day_str, chunk in _DAY_RE.findall(text):
+        times = [_fmt(h, m) for h, m in _TIME_RE.findall(chunk)]
+        if not times:
+            continue
+        day_num = int(day_str)
+        for offset in range((end - start).days + 1):
+            current = date.fromordinal(start.toordinal() + offset)
+            if current.day == day_num:
+                result[current.isoformat()] = times
+                break
+    return result or None
+
+
+# --- Títulos (SPECS §3.3) ----------------------------------------------------
+
+def title_from_json(xml_title: str | None, json_title: str | None) -> str | None:
+    """Usa el título del JSON (con sus saltos de línea convertidos en espacios)
+    solo si es el mismo texto que el del XML salvo espacios en blanco."""
+    if not xml_title or not json_title:
+        return xml_title
+    squash = lambda s: re.sub(r"\s+", "", html.unescape(s))  # noqa: E731
+    if squash(xml_title) != squash(json_title):
+        return xml_title
+    return re.sub(r"\s*[\r\n]+\s*", " ", json_title)
+
+
+# No se incluye «”»: el feed lo usa también como comilla de apertura (”Uhinak”)
+_GLUED_SENTENCE_RE = re.compile(r"([.!?])(?=[A-ZÁÉÍÓÚÑÜ“\"])")
+# Solo barras con espacio a algún lado: «nacidas/os» se respeta
+_SLASH_RE = re.compile(r"\s+/\s*|\s*/\s+")
+
+
+def clean_title(title: str | None, place: str | None = None) -> str | None:
+    """Limpia el título y quita el prefijo del lugar si va al principio."""
+    title = clean_text(title)
+    if not title:
+        return None
+    title = _GLUED_SENTENCE_RE.sub(r"\1 ", title)
+    title = _SLASH_RE.sub(" / ", title)
+    title = re.sub(r"(\s*/)+\s*$", "", title)  # barras colgando al final
+    title = re.sub(r"\s+", " ", title).strip()
+    place = clean_text(place)
+    if place:
+        prefix = re.match(re.escape(place) + r"[.:!]?\s+", title, re.IGNORECASE)
+        if prefix:
+            rest = title[prefix.end():].strip()
+            if len(rest) >= 3:
+                title = rest
+    return title
+
+
+# --- Lugar, dirección, distrito, leyenda ------------------------------------
+
+def clean_address(address: str | None) -> str | None:
+    """Solo se considera dirección si contiene algún número (portal o CP)."""
+    address = clean_text(address)
+    if not address or not re.search(r"\d", address):
+        return None
+    return address
+
+
+def clean_district(district: str | None) -> str | None:
+    district = clean_text(district)
+    if not district or fold(district) == "bilbao":
+        return None
+    return district
+
+
+def parse_free(legend_type: str | None) -> bool | None:
+    value = fold(legend_type or "")
+    if "gratuito" in value or "doako" in value:
+        return True
+    if "pago" in value or "ordaindu" in value:
+        return False
+    return None
+
+
+def parse_language(legend_language: str | None) -> str | None:
+    value = fold(legend_language or "")
+    if not value:
+        return None
+    if "biling" in value or "elebidun" in value:
+        return "bilingue"
+    if "euskera" in value or "euskarazko" in value:
+        return "eu"
+    if "castellano" in value or "gaztelania" in value:
+        return "es"
+    return None
+
+
+# --- HTML de las descripciones (SPECS §3.5) ----------------------------------
+
+_ALLOWED_TAGS = {"p", "ul", "ol", "li", "br", "strong", "em", "a"}
+_VOID_TAGS = {"br", "img", "hr", "input", "meta", "link", "wbr", "area", "col", "source", "embed"}
+_ALLOWED_SCHEMES = ("http://", "https://", "tel:", "mailto:")
+_DROP_CONTENT_TAGS = {"script", "style"}
+
+
+def repair_url(url: str | None) -> str | None:
+    """Repara URLs pegadas como «https://www.bilbao.eushttp://…» y filtra esquemas."""
+    if not url:
+        return None
+    url = html.unescape(url).strip()
+    starts = [m.start() for m in re.finditer(r"https?://", url)]
+    if len(starts) > 1:
+        url = url[starts[-1]:]
+    if not url.lower().startswith(_ALLOWED_SCHEMES):
+        return None
+    return url
+
+
+class _Sanitizer(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.out: list[str] = []
+        self.stack: list[str | None] = []  # etiqueta emitida (o None si se descartó)
+        self.drop_depth = 0
+        self.links: list[dict[str, str]] = []
+        self._link_text: list[str] | None = None
+        self._link_url: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in _DROP_CONTENT_TAGS:
+            self.drop_depth += 1
+            return
+        if self.drop_depth:
+            return
+        attr = dict(attrs)
+        if tag == "span" and "negrita" in (attr.get("class") or ""):
+            tag = "strong"
+        if tag == "b":
+            tag = "strong"
+        if tag == "i":
+            tag = "em"
+        if tag in _VOID_TAGS:
+            if tag == "br":
+                self.out.append("<br>")
+            return
+        if tag not in _ALLOWED_TAGS:
+            self.stack.append(None)
+            return
+        if tag == "a":
+            url = repair_url(attr.get("href"))
+            if not url:
+                self.stack.append(None)
+                return
+            self.out.append(f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">')
+            self._link_url, self._link_text = url, []
+        else:
+            self.out.append(f"<{tag}>")
+        self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "br" and not self.drop_depth:
+            self.out.append("<br>")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in _DROP_CONTENT_TAGS:
+            self.drop_depth = max(0, self.drop_depth - 1)
+            return
+        if self.drop_depth or tag in _VOID_TAGS or not self.stack:
+            return
+        emitted = self.stack.pop()
+        if emitted:
+            self.out.append(f"</{emitted}>")
+            if emitted == "a" and self._link_url is not None:
+                text = clean_text("".join(self._link_text or [])) or self._link_url
+                self.links.append({"url": self._link_url, "texto": text})
+                self._link_url, self._link_text = None, None
+
+    def handle_data(self, data: str) -> None:
+        if self.drop_depth:
+            return
+        if self._link_text is not None:
+            self._link_text.append(data)
+        self.out.append(html.escape(data, quote=False))
+
+    def result(self) -> str:
+        while self.stack:
+            emitted = self.stack.pop()
+            if emitted:
+                self.out.append(f"</{emitted}>")
+        return "".join(self.out)
+
+
+def sanitize_html(raw: str | None) -> tuple[str | None, list[dict[str, str]]]:
+    """Sanea el HTML del feed. Devuelve (html_limpio | None, enlaces)."""
+    if not raw or not raw.strip():
+        return None, []
+    raw = raw.replace('\\"', '"').replace("\\'", "'")
+    parser = _Sanitizer()
+    parser.feed(raw)
+    parser.close()
+    out = parser.result()
+    out = out.replace("\xa0", " ")
+    out = re.sub(r"[ \t\r\n]+", " ", out)
+    out = re.sub(r"\s*(</?(?:p|ul|ol|li)>)\s*", r"\1", out)
+    # Párrafos y elementos vacíos (también los que solo tienen <br> o espacios)
+    empty = re.compile(r"<(p|li|strong|em)>(?:\s|<br>)*</\1>")
+    while empty.search(out):
+        out = empty.sub("", out)
+    out = re.sub(r"<(ul|ol)></\1>", "", out).strip()
+    if not re.sub(r"<[^>]+>", "", out).strip():
+        return None, parser.links
+    return _wrap_loose_text(out), parser.links
+
+
+_BLOCK_RE = re.compile(r"(<(p|ul|ol)>.*?</\2>)", re.DOTALL)
+
+
+def _wrap_loose_text(fragment: str) -> str:
+    """Envuelve en <p> el texto suelto que queda fuera de párrafos y listas."""
+    out = []
+    for piece in _BLOCK_RE.split(fragment):
+        if piece in ("p", "ul", "ol"):
+            continue  # grupos capturados por la expresión regular
+        if piece.startswith(("<p>", "<ul>", "<ol>")):
+            out.append(piece)
+        else:
+            text = re.sub(r"^(?:\s|<br>)+|(?:\s|<br>)+$", "", piece)
+            if text:
+                out.append(f"<p>{text}</p>")
+    return "".join(out)
+
+
+def _squash(text: str) -> str:
+    """Texto sin etiquetas, sin entidades y sin ningún espacio, para comparar."""
+    text = html.unescape(re.sub(r"<[^>]+>", "", text.replace('\\"', '"')))
+    return re.sub(r"\s+", "", text.replace("\xa0", " "))
+
+
+def observations_html(xml_text: str | None, json_html: str | None) -> str | None:
+    """Observaciones en HTML.
+
+    El XML trae las observaciones sin etiquetas (párrafos pegados, enlaces
+    perdidos). El JSON las trae en HTML, pero con el error de arrastre. Se usa
+    el HTML del JSON solo si su texto coincide exactamente con el del XML; si
+    no, el texto del XML se divide en párrafos.
+    """
+    if not xml_text or not xml_text.strip():
+        return None
+    if json_html and _squash(json_html) == _squash(xml_text):
+        return json_html
+    return plain_to_html(xml_text)
+
+
+_PARAGRAPH_BREAK_RE = re.compile(r"(?<=[.!?:])(?=(?:- |-)?[A-ZÁÉÍÓÚÑÜ¿¡“\"])|(?<=\.)(?=-)")
+
+
+def plain_to_html(text: str) -> str:
+    """Convierte texto plano con frases pegadas («10:00.Euskarazko») en párrafos."""
+    text = text.replace("\xa0", " ")
+    parts = [p.strip() for p in _PARAGRAPH_BREAK_RE.split(text)]
+    paragraphs = [p for p in parts if p]
+    return "".join(f"<p>{html.escape(p, quote=False)}</p>" for p in paragraphs)
+
+
+def html_to_text(fragment: str | None) -> str:
+    if not fragment:
+        return ""
+    return clean_text(re.sub(r"<[^>]+>", " ", fragment)) or ""
+
+
+# --- Teléfonos ----------------------------------------------------------------
+
+_PHONE_RE = re.compile(r"(?<![\d=])(?:\+34[\s.]?)?([69](?:[\s.]?\d){8})(?![\d])")
+_SHORT_RE = re.compile(r"(?<![\d.])\b010\b(?![\d.])")
+
+
+def extract_phones(text: str) -> list[str]:
+    """Teléfonos españoles de 9 cifras y el 010 municipal, sin duplicados."""
+    phones: list[str] = []
+    for match in _PHONE_RE.finditer(text):
+        digits = re.sub(r"\D", "", match.group(1))
+        if digits not in phones:
+            phones.append(digits)
+    remaining = _PHONE_RE.sub(" ", text)
+    if _SHORT_RE.search(remaining) and "010" not in phones:
+        phones.append("010")
+    return phones
