@@ -2,7 +2,9 @@
 
 Web estática y bilingüe (castellano / euskera) para consultar la agenda municipal de Bilbao de forma cómoda en móvil, tablet y ordenador.
 
-> **Estado:** fase 4 (extras de UX). Ver las fases en [`SPECS.md`](SPECS.md) §7.
+> **Estado:** fase 5 (publicación). Ver las fases en [`SPECS.md`](SPECS.md) §7.
+>
+> **Web:** <https://debilbao.github.io/bilbao-agenda-claude/>
 
 - **Misión y requisitos:** [`SPECS.md`](SPECS.md)
 - **Instrucciones para agentes de IA:** [`AGENTS.md`](AGENTS.md) (y [`CLAUDE.md`](CLAUDE.md) para Claude Code)
@@ -46,3 +48,32 @@ python3 -m http.server 8000 -d site   # → http://localhost:8000
 - `data/lugares.json` se cura a mano. Para añadir un lugar, verifica sus coordenadas en OpenStreetMap, anota el elemento en `osm` y pon como `alias` el texto exacto del feed (lugar o dirección, en ES y EU).
 - `data/geocache.json` lo genera el pipeline: no lo edites.
 - El log de cada ejecución lista los lugares sin coordenadas, que son los candidatos a curar.
+
+## Publicación en GitHub Pages
+
+El workflow [`.github/workflows/update.yml`](.github/workflows/update.yml) hace todo solo:
+
+- **Cuándo:** todos los días a las 4:30 y a las 10:30 UTC, al hacer push a `main` y a mano.
+- **Qué hace:** pasa los tests, descarga los feeds y genera `site/data/agenda.json`, guarda en el repo los datos y la caché de geocodificación si han cambiado, y publica `site/` en Pages.
+- **Si el feed del Ayuntamiento falla:** no se sobrescriben los datos, la web sigue publicada con los últimos datos buenos y el workflow sale en rojo para avisar.
+
+### Guía paso a paso
+
+1. **Repositorio.** Este repo ya existe en GitHub (`DeBilbao/bilbao-agenda-claude`). Si partes de cero, crea un repositorio **público** (Pages gratis necesita repo público en cuentas gratuitas) y sube el código a `main`.
+2. **Activar Pages.** En GitHub: **Settings → Pages → Build and deployment → Source: «GitHub Actions»**. No hay que elegir rama.
+3. **Permisos de Actions.** En **Settings → Actions → General**, comprueba que Actions está permitido. El workflow declara sus propios permisos (`contents: write` para guardar los datos y `pages: write` + `id-token: write` para publicar). Si tu organización limita los permisos del `GITHUB_TOKEN`, en **Workflow permissions** elige «Read and write permissions».
+4. **Primera ejecución.** Ve a **Actions → «Actualizar y publicar» → Run workflow** (rama `main`). Tarda un par de minutos. Al terminar, el job `deploy` muestra la URL de la web.
+5. **Comprobar.** Abre la URL y mira el resumen del job `build`: número de eventos, eventos sin pareja en euskera, lugares sin coordenadas y categorías desconocidas.
+
+A partir de ahí, la web se actualiza sola dos veces al día.
+
+### Dominio propio (opcional)
+
+1. En **Settings → Pages → Custom domain**, escribe tu dominio (por ejemplo, `agenda.example.org`) y guarda.
+2. En tu proveedor de DNS, crea un registro `CNAME` de ese subdominio apuntando a `debilbao.github.io` (para un dominio raíz, usa los registros `A`/`AAAA` que indica la [documentación de GitHub](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
+3. Cuando GitHub verifique el dominio, activa **Enforce HTTPS**.
+4. Cambia la URL pública en `site/index.html` (los `hreflang`, `og:url` y `og:image`, marcados con un comentario).
+
+### Si el cron deja de ejecutarse
+
+GitHub desactiva los workflows programados de los repos públicos tras 60 días sin actividad. El commit diario de datos lo evita, pero si alguna vez ocurre: **Actions → «Actualizar y publicar» → Enable workflow** y lánzalo a mano.
