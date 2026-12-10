@@ -25,7 +25,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 DATA=site/data/agenda.json
 CACHE=data/geocache.json
-SITE_URL="https://debilbao.github.io/bilbao-agenda-claude/"
+SITE_URL="https://debilbao.github.io/bilbao-agenda/"
 
 say() { printf '\n▶ %s\n' "$*"; }
 fail() { printf '\n✖ %s\n' "$*" >&2; exit 1; }
