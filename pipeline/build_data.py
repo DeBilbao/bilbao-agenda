@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from geocode import Geocoder, in_bilbao  # noqa: E402
 from match import match_events  # noqa: E402
 from normalize import (  # noqa: E402
     FALLBACK_CATEGORY,
@@ -57,6 +58,10 @@ DEFAULT_SOURCES = {
     "json": f"{FEED_BASE}?c=Page&cid=1272990237857&pageid=1272990237857&idioma=es&pagename=Bilbaonet/Page/BIO_ListadoEventosAppInfoBilbao&todos=si",
     "json_eu": f"{FEED_BASE}?c=Page&cid=1272990237857&pageid=1272990237857&idioma=eu&pagename=Bilbaonet/Page/BIO_ListadoEventosAppInfoBilbao&todos=si",
 }
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_PLACES = REPO_ROOT / "data" / "lugares.json"
+DEFAULT_GEOCACHE = REPO_ROOT / "data" / "geocache.json"
+
 SOURCE_INFO = {
     "nombre": "Ayuntamiento de Bilbao — Open Data",
     "url": "https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural",
@@ -75,6 +80,9 @@ class Report:
     invalid_dates: list[str] = field(default_factory=list)
     expired: int = 0
     duplicates: int = 0
+    with_coords: int = 0
+    without_coords: list[str] = field(default_factory=list)
+    nominatim_requests: int = 0
     warnings: list[str] = field(default_factory=list)
 
     def lines(self) -> list[str]:
@@ -85,7 +93,10 @@ class Report:
             f"- Duplicados descartados: {self.duplicates}",
             f"- Terminados descartados: {self.expired}",
             f"- Con fechas no válidas (descartados): {len(self.invalid_dates)}",
+            f"- Con coordenadas: {self.with_coords} · peticiones a Nominatim: {self.nominatim_requests}",
         ]
+        if self.without_coords:
+            out.append(f"- Lugares sin coordenadas ({len(self.without_coords)}): {'; '.join(self.without_coords)}")
         if self.unknown_categories:
             out.append(f"- Categorías desconocidas: {', '.join(sorted(self.unknown_categories))}")
         out += [f"- ⚠️ {w}" for w in self.warnings]
@@ -149,7 +160,7 @@ def build_event(es: dict, eu: dict | None, extras_es: dict, extras_eu: dict, rep
         "lugar": _bilingual(place_es, place_eu),
         "direccion": _bilingual(clean_address(es["direccion"]), clean_address(eu.get("direccion"))),
         "distrito": district,
-        "coords": None,  # fase 3: geocodificación
+        "coords": None,  # lo rellena geocode.Geocoder
         "inicio": start.isoformat(),
         "fin": end.isoformat(),
         "permanente": (end - start).days > PERMANENT_MIN_DAYS,
@@ -180,6 +191,7 @@ def build_agenda(
     today: date,
     now: datetime,
     report: Report,
+    geocoder: Geocoder | None = None,
 ) -> dict:
     report.total_es = len(es_events)
     pairs = match_events(es_events, eu_events) if eu_events else [None] * len(es_events)
@@ -205,10 +217,16 @@ def build_agenda(
             report.duplicates += 1
             continue
         seen.add(key)
+        if geocoder:
+            event["coords"], event["distrito"] = geocoder.locate(event)
         events.append(event)
 
     events.sort(key=_sort_key)
     report.published = len(events)
+    report.with_coords = sum(1 for e in events if e["coords"])
+    if geocoder:
+        report.without_coords = list(geocoder.unresolved)
+        report.nominatim_requests = geocoder.requests
     return {
         "version": SCHEMA_VERSION,
         "generado": now.isoformat(timespec="seconds"),
@@ -250,6 +268,12 @@ def validate_agenda(agenda: dict) -> list[str]:
                 date.fromisoformat(event.get(name, ""))
             except ValueError:
                 errors.append(f"{eid}: «{name}» no es AAAA-MM-DD")
+        coords = event.get("coords")
+        if coords is not None and not (
+            isinstance(coords, list) and len(coords) == 2 and all(isinstance(c, (int, float)) for c in coords)
+            and in_bilbao(*coords)
+        ):
+            errors.append(f"{eid}: «coords» debe ser null o [lat, lon] dentro de Bilbao")
         if event.get("idioma") not in ("es", "eu", "bilingue", None):
             errors.append(f"{eid}: idioma no válido")
         if event.get("gratuito") not in (True, False, None):
@@ -289,7 +313,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", default=DEFAULT_SOURCES["json"], help="JSON ES, solo para recuperar formato ('' para omitir)")
     parser.add_argument("--json-eu", default=DEFAULT_SOURCES["json_eu"], help="JSON EU, solo para recuperar formato ('' para omitir)")
     parser.add_argument("--out", default="site/data/agenda.json", help="fichero de salida")
-    parser.add_argument("--offline", action="store_true", help="sin peticiones de geocodificación (fase 3)")
+    parser.add_argument("--offline", action="store_true", help="sin peticiones a Nominatim: solo lugares.json y la caché")
+    parser.add_argument("--lugares", type=Path, default=DEFAULT_PLACES, help="lugares curados (JSON)")
+    parser.add_argument("--geocache", type=Path, default=DEFAULT_GEOCACHE, help="caché de Nominatim (JSON)")
     parser.add_argument("--today", type=date.fromisoformat, help="fecha de referencia AAAA-MM-DD (Europe/Madrid por defecto)")
     args = parser.parse_args(argv)
 
@@ -312,7 +338,13 @@ def main(argv: list[str] | None = None) -> int:
     extras_es = _load_optional(args.json, parse_json_extras, "JSON ES", report) or {}
     extras_eu = _load_optional(args.json_eu, parse_json_extras, "JSON EU", report) or {}
 
-    agenda = build_agenda(es_events, eu_events, extras_es, extras_eu, today, now, report)
+    try:
+        geocoder = Geocoder.from_files(args.lugares, args.geocache, offline=args.offline, today=today.isoformat())
+    except (OSError, ValueError) as exc:
+        report.warnings.append(f"Geocodificación desactivada: {exc}")
+        geocoder = None
+
+    agenda = build_agenda(es_events, eu_events, extras_es, extras_eu, today, now, report, geocoder)
     errors = validate_agenda(agenda)
     if errors or not agenda["eventos"]:
         report.warnings += errors or ["Ningún evento válido tras normalizar"]
@@ -324,6 +356,8 @@ def main(argv: list[str] | None = None) -> int:
     tmp = out.with_suffix(out.suffix + ".tmp")
     tmp.write_text(json.dumps(agenda, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     tmp.replace(out)
+    if geocoder:
+        geocoder.save_cache(args.geocache)
     _write_summary(report, ok=True)
     return 0
 

@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import build_data  # noqa: E402
+from geocode import postcode_of  # noqa: E402,F401
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 ES = str(FIXTURES / "AgendaMunicipal.xml")
@@ -30,7 +31,8 @@ class BuildFixturesTest(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.tmp.name) / "agenda.json"
         code = run("--es", ES, "--eu", EU, "--json", JSON_ES, "--json-eu", JSON_EU,
-                   "--out", str(cls.out), "--offline", "--today", "2026-12-10")
+                   "--out", str(cls.out), "--offline", "--today", "2026-12-10",
+                   "--geocache", str(Path(cls.tmp.name) / "geocache.json"))
         assert code == 0, code
         cls.agenda = json.loads(cls.out.read_text(encoding="utf-8"))
         cls.events = cls.agenda["eventos"]
@@ -56,6 +58,23 @@ class BuildFixturesTest(unittest.TestCase):
         for event in self.events:
             self.assertRegex(event["inicio"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertRegex(event["fin"], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_postal_addresses_are_on_the_map(self):
+        # SPECS §8: todos los eventos con dirección postal válida salen en el mapa.
+        with_postcode = [e for e in self.events if e["direccion"] and postcode_of(e["direccion"]["es"])]
+        self.assertGreater(len(with_postcode), 10)
+        for event in with_postcode:
+            self.assertIsNotNone(event["coords"], event["direccion"]["es"])
+
+    def test_curated_place_sets_coords_and_district(self):
+        museum = self.find("Ra Asensi")
+        self.assertEqual(museum["coords"], [43.25803, -2.92185])
+        self.assertEqual(museum["distrito"], "Ibaiondo")
+
+    def test_unverified_places_stay_without_coords(self):
+        jazz = self.find("Jazz kontzertua")
+        self.assertIsNone(jazz["coords"])
+        self.assertEqual(jazz["distrito"], "Ibaiondo")  # el del feed se conserva
 
     def test_carryover_bug_not_reproduced(self):
         ra_asensi = self.find("Ra Asensi")

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generado": "2026-12-10T19:37:14+01:00",
+ "generado": "2026-12-10T20:22:11+01:00",
  "fecha_feed": "2026-12-10",
  "fuente": {
   "nombre": "Ayuntamiento de Bilbao — Open Data",
@@ -62,7 +62,10 @@
    },
    "direccion": null,
    "distrito": "Begoña",
-   "coords": null,
+   "coords": [
+    43.2503,
+    -2.9126
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-10",
    "permanente": false,
@@ -101,8 +104,11 @@
     "es": "Avenida Abandoibarra 2 48009 Bilbao",
     "eu": "Etorbidea Abandoibarra 2 48009 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26843,
+    -2.93406
+   ],
    "inicio": "2026-12-09",
    "fin": "2026-12-10",
    "permanente": false,
@@ -141,8 +147,11 @@
     "es": "Plaza Museo 2 48009 Bilbao",
     "eu": "Plaza Museo 2 48009 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26546,
+    -2.9381
+   ],
    "inicio": "2026-12-09",
    "fin": "2026-12-10",
    "permanente": false,
@@ -181,8 +190,11 @@
     "es": "Barrio Altamira 39 48002 Bilbao",
     "eu": "Auzoa Altamira 39 48002 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.26137,
+    -2.96283
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-10",
    "permanente": false,
@@ -221,8 +233,11 @@
     "es": "Muelle Merced de la 1 48003 Bilbao",
     "eu": "Kaia Mesedeetako 1 48003 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25715,
+    -2.9276
+   ],
    "inicio": "2026-12-09",
    "fin": "2026-12-10",
    "permanente": false,
@@ -296,7 +311,10 @@
    },
    "direccion": null,
    "distrito": "Ibaiondo",
-   "coords": null,
+   "coords": [
+    43.25872,
+    -2.92496
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-10",
    "permanente": false,
@@ -333,7 +351,10 @@
    },
    "direccion": null,
    "distrito": "Ibaiondo",
-   "coords": null,
+   "coords": [
+    43.25638,
+    -2.92234
+   ],
    "inicio": "2026-12-09",
    "fin": "2026-12-10",
    "permanente": false,
@@ -373,7 +394,10 @@
     "eu": "IED Kunsthal. Ribera de Deusto, 17"
    },
    "distrito": "Deusto",
-   "coords": null,
+   "coords": [
+    43.26577,
+    -2.95661
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-10",
    "permanente": false,
@@ -518,7 +542,10 @@
    },
    "direccion": null,
    "distrito": "Abando",
-   "coords": null,
+   "coords": [
+    43.25981,
+    -2.94052
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-10",
    "permanente": false,
@@ -599,8 +626,11 @@
     "es": "Calle Telleria 27 48004 Bilbao",
     "eu": "Kalea Telleria 27 48004 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-10",
    "permanente": false,
@@ -639,8 +669,11 @@
     "es": "Calle San Vicente 2 48001 Bilbao",
     "eu": "Kalea Done Bikendi 2 48001 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-10",
    "permanente": false,
@@ -740,8 +773,11 @@
     "es": "Plaza Arriaga 1 48005 Bilbao",
     "eu": "Plaza Arriaga 1 48005 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25947,
+    -2.92501
+   ],
    "inicio": "2026-12-03",
    "fin": "2026-12-30",
    "permanente": false,
@@ -793,8 +829,11 @@
     "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
     "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,
@@ -846,8 +885,11 @@
     "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
     "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,
@@ -949,8 +991,11 @@
     "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
     "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,
@@ -1002,8 +1047,11 @@
     "es": "Muelle Sota Ramon de la 1 48011 Bilbao",
     "eu": "Kaia Sota Ramon de la 1 48011 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,
@@ -1058,7 +1106,10 @@
     "eu": "Alameda Mazarredo, 33"
    },
    "distrito": "Abando",
-   "coords": null,
+   "coords": [
+    43.26695,
+    -2.93066
+   ],
    "inicio": "2026-06-16",
    "fin": "2026-12-31",
    "permanente": true,
@@ -1108,7 +1159,10 @@
    },
    "direccion": null,
    "distrito": "Uribarri",
-   "coords": null,
+   "coords": [
+    43.26856,
+    -2.92624
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,
@@ -1151,7 +1205,10 @@
    },
    "direccion": null,
    "distrito": "Deusto",
-   "coords": null,
+   "coords": [
+    43.27834,
+    -2.96046
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,
@@ -1205,8 +1262,11 @@
     "es": "Plaza Unamuno Miguel 4 48006 Bilbao",
     "eu": "Plaza Unamuno Miguel 4 48006 Bilbao"
    },
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25803,
+    -2.92185
+   ],
    "inicio": "2026-07-09",
    "fin": "2026-12-28",
    "permanente": true,
@@ -1243,7 +1303,10 @@
    },
    "direccion": null,
    "distrito": "Uribarri",
-   "coords": null,
+   "coords": [
+    43.26421,
+    -2.92348
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,

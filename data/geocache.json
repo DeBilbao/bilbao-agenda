@@ -1,0 +1,4 @@
+{
+ "_info": "Caché automática de Nominatim (SPECS §4.5). La genera el pipeline; no la edites a mano: cura los lugares en lugares.json.",
+ "consultas": {}
+}

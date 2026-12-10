@@ -1,0 +1,181 @@
+{
+  "_info": "Lugares curados a mano (SPECS §4.5). Cada alias se compara, sin mayúsculas, acentos ni signos, con el lugar y la dirección del feed (ES y EU). Las coordenadas se han verificado en OpenStreetMap: «osm» indica el elemento usado. coords null = pendiente de curar (no se consulta a Nominatim). Los distritos siguen la forma del feed.",
+  "lugares": [
+    {
+      "id": "guggenheim",
+      "nombre": "Museo Guggenheim Bilbao",
+      "alias": ["Museo Guggenheim Bilbao", "Guggenheim Bilbao Museoa", "Guggenheim Bilbao", "Avenida Abandoibarra 2 48009 Bilbao", "Etorbidea Abandoibarra 2 48009 Bilbao"],
+      "coords": [43.26843, -2.93406],
+      "distrito": "Abando",
+      "osm": "way/118499485"
+    },
+    {
+      "id": "bellas-artes",
+      "nombre": "Museo de Bellas Artes de Bilbao",
+      "alias": ["Museo de Bellas Artes de Bilbao", "Bilboko Arte Eder Museoa", "Bilbao Museoa", "Plaza Museo 2 48009 Bilbao"],
+      "coords": [43.26546, -2.9381],
+      "distrito": "Abando",
+      "osm": "way/28211432"
+    },
+    {
+      "id": "arriaga",
+      "nombre": "Teatro Arriaga",
+      "alias": ["Teatro Arriaga", "Arriaga Antzokia", "Plaza Arriaga 1 48005 Bilbao"],
+      "coords": [43.25947, -2.92501],
+      "distrito": "Ibaiondo",
+      "osm": "way/28320546"
+    },
+    {
+      "id": "kafe-antzokia",
+      "nombre": "Kafe Antzokia",
+      "alias": ["Kafe Antzokia", "Calle San Vicente 2 48001 Bilbao", "Kalea Done Bikendi 2 48001 Bilbao"],
+      "coords": [43.26377, -2.92781],
+      "distrito": "Abando",
+      "osm": "way/28757165"
+    },
+    {
+      "id": "bilborock",
+      "nombre": "Bilborock",
+      "alias": ["Bilborock", "Muelle Merced de la 1 48003 Bilbao", "Kaia Mesedeetako 1 48003 Bilbao"],
+      "coords": [43.25715, -2.9276],
+      "distrito": "Ibaiondo",
+      "osm": "way/51983636"
+    },
+    {
+      "id": "euskal-museoa",
+      "nombre": "Euskal Museoa / Museo Vasco",
+      "alias": ["Museo Vasco", "Euskal Museoa", "Plaza Unamuno Miguel 4 48006 Bilbao"],
+      "coords": [43.25803, -2.92185],
+      "distrito": "Ibaiondo",
+      "osm": "way/41525575"
+    },
+    {
+      "id": "bidebarrieta",
+      "nombre": "Bidebarrieta Kulturgunea",
+      "alias": ["Bidebarrieta Kulturgunea", "Biblioteca de Bidebarrieta"],
+      "coords": [43.25872, -2.92496],
+      "distrito": "Ibaiondo",
+      "osm": "node/10646824505"
+    },
+    {
+      "id": "itsasmuseum",
+      "nombre": "Itsasmuseum Bilbao",
+      "alias": ["Itsasmuseum Bilbao", "Itsasmuseum", "Muelle Sota Ramon de la 1 48011 Bilbao", "Kaia Sota Ramon de la 1 48011 Bilbao"],
+      "coords": [43.2664, -2.9462],
+      "distrito": "Abando",
+      "osm": "node/518227646"
+    },
+    {
+      "id": "funicular-artxanda",
+      "nombre": "Funicular de Artxanda (estación inferior)",
+      "alias": ["Artxandako Funikularra / Funicular de Artxanda", "Artxandako Funikularra", "Funicular de Artxanda"],
+      "coords": [43.26856, -2.92624],
+      "distrito": "Uribarri",
+      "osm": "way/1296094634"
+    },
+    {
+      "id": "ayuntamiento",
+      "nombre": "Ayuntamiento de Bilbao",
+      "alias": ["Bilboko Udala / Ayuntamiento de Bilbao", "Bilboko Udala", "Bilboko Udal", "Ayuntamiento de Bilbao"],
+      "coords": [43.26421, -2.92348],
+      "distrito": "Uribarri",
+      "osm": "node/14136538187"
+    },
+    {
+      "id": "santana-27",
+      "nombre": "Santana 27",
+      "alias": ["Santana 27", "Calle Telleria 27 48004 Bilbao", "Kalea Telleria 27 48004 Bilbao"],
+      "coords": [43.25026, -2.89994],
+      "distrito": "Begoña",
+      "osm": "node/2859717163"
+    },
+    {
+      "id": "altamira",
+      "nombre": "Centro Municipal de Altamira",
+      "alias": ["Centro Municipal de Altamira", "Altamira Udaltegia", "Barrio Altamira 39 48002 Bilbao", "Auzoa Altamira 39 48002 Bilbao"],
+      "coords": [43.26137, -2.96283],
+      "distrito": "Basurto - Zorroza",
+      "osm": "node/5056200430"
+    },
+    {
+      "id": "cotton-club",
+      "nombre": "Cotton Club Bilbao",
+      "alias": ["Cotton Club Bilbao", "Cotton Club"],
+      "coords": [43.25981, -2.94052],
+      "distrito": "Abando",
+      "osm": "node/2341878680"
+    },
+    {
+      "id": "ied-kunsthal",
+      "nombre": "IED Kunsthal",
+      "alias": ["IED Kunsthal. Ribera de Deusto, 17", "IED Kunsthal"],
+      "coords": [43.26577, -2.95661],
+      "distrito": "Deusto",
+      "osm": "node/5056387553"
+    },
+    {
+      "id": "naubis",
+      "nombre": "Librería Naubis",
+      "alias": ["Librería Naubis", "Naubis"],
+      "coords": [43.2503, -2.9126],
+      "distrito": "Begoña",
+      "osm": "node/12527591839"
+    },
+    {
+      "id": "zirika",
+      "nombre": "Zirika!",
+      "alias": ["Zirika!", "Zirika"],
+      "coords": [43.25638, -2.92234],
+      "distrito": "Ibaiondo",
+      "osm": "node/4708423670"
+    },
+    {
+      "id": "mazarredo-33",
+      "nombre": "Alameda Mazarredo, 33",
+      "alias": ["Alameda Mazarredo, 33"],
+      "coords": [43.26695, -2.93066],
+      "distrito": "Abando",
+      "osm": "node/5046027284"
+    },
+    {
+      "id": "euskararen-etxea",
+      "nombre": "Euskararen Etxea",
+      "alias": ["Euskararen Etxea"],
+      "coords": [43.27834, -2.96046],
+      "distrito": "Deusto",
+      "osm": "node/11641427626"
+    },
+    {
+      "id": "jazzon",
+      "nombre": "Jazzon Aretoa",
+      "alias": ["Jazzon Aretoa"],
+      "coords": null,
+      "distrito": "Ibaiondo",
+      "nota": "No está en OSM; pendiente de verificar la dirección"
+    },
+    {
+      "id": "hika-ateneo",
+      "nombre": "Hika Ateneo",
+      "alias": ["Hika Ateneo"],
+      "coords": null,
+      "distrito": "Ibaiondo",
+      "nota": "No está en OSM; pendiente de verificar la dirección"
+    },
+    {
+      "id": "alea",
+      "nombre": "ALEA Elkartea",
+      "alias": ["ALEA Elkartea"],
+      "coords": null,
+      "distrito": "Abando",
+      "nota": "No está en OSM; pendiente de verificar la dirección"
+    },
+    {
+      "id": "birjinetxe-parrokia",
+      "nombre": "Txurdinaga. Birjinetxe parrokia",
+      "alias": ["Txurdinaga. Birjinetxe parrokia"],
+      "coords": null,
+      "distrito": "Otxarkoaga - Txurdinaga",
+      "nota": "En OSM, «Birjinetxe» es un centro social, no la parroquia; pendiente de verificar"
+    }
+  ]
+}
