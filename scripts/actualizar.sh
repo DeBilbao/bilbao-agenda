@@ -34,7 +34,7 @@ command -v python3 >/dev/null || fail "Falta python3."
 command -v git >/dev/null || fail "Falta git."
 
 branch="$(git branch --show-current)"
-[ "$branch" = "main" ] || fail "Estás en la rama «$branch». Cambia a main (git switch main) y vuelve a ejecutarlo."
+[ "$branch" = "main" ] || fail "Estás en la rama «${branch}». Cambia a main (git switch main) y vuelve a ejecutarlo."
 git diff --quiet -- "$DATA" "$CACHE" && git diff --cached --quiet -- "$DATA" "$CACHE" \
   || fail "Hay cambios sin guardar en $DATA o $CACHE. Revísalos antes de actualizar."
 
@@ -44,7 +44,7 @@ git pull --ff-only --quiet || fail "No se ha podido hacer git pull. Resuelve el 
 today="$(TZ=Europe/Madrid date +%F)"
 current="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("fecha_feed",""))' "$DATA" 2>/dev/null || true)"
 if [ "$current" = "$today" ] && [ "$FORCE" -eq 0 ]; then
-  say "La agenda ya está actualizada hoy ($today). No hace falta hacer nada."
+  say "La agenda ya está actualizada hoy (${today}). No hace falta hacer nada."
   echo "  (Si el Ayuntamiento ha añadido eventos más tarde, usa --forzar.)"
   exit 0
 fi
@@ -63,7 +63,7 @@ if git diff --cached --quiet; then
 fi
 
 say "Publicando…"
-git commit --quiet -m "Actualiza los datos de la agenda ($today)"
+git commit --quiet -m "Actualiza los datos de la agenda (${today})"
 git push --quiet || fail "No se ha podido hacer push. El commit está hecho en local: prueba git pull --rebase && git push."
 
 say "Hecho. La web se publicará en un par de minutos: $SITE_URL"
