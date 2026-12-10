@@ -2,7 +2,7 @@
 
 Web estática y bilingüe (castellano / euskera) para consultar la agenda municipal de Bilbao de forma cómoda en móvil, tablet y ordenador.
 
-> **Estado:** fase 1 (pipeline de datos). Ver las fases en [`SPECS.md`](SPECS.md) §7.
+> **Estado:** fase 2 (frontend básico). Ver las fases en [`SPECS.md`](SPECS.md) §7.
 
 - **Misión y requisitos:** [`SPECS.md`](SPECS.md)
 - **Instrucciones para agentes de IA:** [`AGENTS.md`](AGENTS.md) (y [`CLAUDE.md`](CLAUDE.md) para Claude Code)
@@ -26,3 +26,15 @@ python3 pipeline/build_data.py
 # Tests
 python3 -m unittest discover -s pipeline/tests -v
 ```
+
+## Web
+
+HTML, CSS y JavaScript sin dependencias ni paso de build. Todo está en `site/`.
+
+```bash
+python3 -m http.server 8000 -d site   # → http://localhost:8000
+```
+
+- Los textos de la interfaz están en `site/i18n/es.json` y `site/i18n/eu.json`. Las traducciones al euskera marcadas con `"_revisar": true` tiene que revisarlas un hablante.
+- El estado va en la URL: `?lang=eu&vista=finde&cat=musica&gratis=1&q=jazz#/evento/<id>`.
+- Para probar con las fixtures a una hora concreta: `?ahora=2026-12-10T19:45`.

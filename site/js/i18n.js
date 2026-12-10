@@ -1,0 +1,61 @@
+// Textos de la interfaz (SPECS §5.6). Los textos viven en i18n/*.json.
+
+export const LANGS = ['es', 'eu'];
+const STORAGE_KEY = 'agenda-bilbao:lang';
+
+const dicts = {};
+let current = 'es';
+
+export function detectLang(urlLang) {
+  if (LANGS.includes(urlLang)) return urlLang;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (LANGS.includes(saved)) return saved;
+  } catch { /* localStorage puede estar bloqueado */ }
+  const prefs = navigator.languages || [navigator.language || ''];
+  if (prefs.some((l) => l.toLowerCase().startsWith('eu'))) return 'eu';
+  return 'es';
+}
+
+export async function loadLang(lang) {
+  if (!dicts[lang]) {
+    const res = await fetch(`i18n/${lang}.json`);
+    if (!res.ok) throw new Error(`i18n ${lang}: ${res.status}`);
+    dicts[lang] = await res.json();
+  }
+  current = lang;
+  try { localStorage.setItem(STORAGE_KEY, lang); } catch { /* sin persistencia */ }
+  return dicts[lang];
+}
+
+export function getLang() {
+  return current;
+}
+
+function raw(key) {
+  const value = dicts[current]?.[key] ?? dicts.es?.[key];
+  if (value && typeof value === 'object' && !Array.isArray(value)) return value.texto;
+  return value;
+}
+
+export function t(key, params = {}) {
+  const value = raw(key);
+  if (typeof value !== 'string') return key;
+  return value.replace(/\{(\w+)\}/g, (m, name) => (name in params ? String(params[name]) : m));
+}
+
+export function list(key) {
+  const value = raw(key);
+  return Array.isArray(value) ? value : [];
+}
+
+export function plural(base, n) {
+  const key = n === 0 && raw(`${base}.zero`) ? 'zero' : n === 1 ? 'one' : 'other';
+  return t(`${base}.${key}`, { n });
+}
+
+// Campo bilingüe del JSON de datos: el del idioma activo o, si falta, el otro.
+export function pick(field) {
+  if (!field) return null;
+  return field[current] || field[current === 'es' ? 'eu' : 'es'] || null;
+}

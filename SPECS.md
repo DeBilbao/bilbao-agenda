@@ -439,3 +439,10 @@ Al terminar cada fase, el agente **para, resume lo hecho y espera el OK** antes 
 | 2026-12-10 | Fase 1: `enlaces` pasa a ser bilingüe `{es, eu}`, porque las URLs cambian según el idioma |
 | 2026-12-10 | Fase 1: nuevo campo `horas_dia` para horarios distintos según el día («Día 10, 20:30. Día 11, 19:30/20:30») |
 | 2026-12-10 | Fase 1: el pipeline descarta los eventos terminados (`fin < hoy`) y ordena la salida por (permanente, hora, título) para que los cambios diarios se lean bien en git |
+| 2026-12-10 | Fase 2: parámetro de depuración `?ahora=AAAA-MM-DD[THH:MM]` para fijar la fecha y la hora del cliente (pruebas con fixtures). No aparece en la interfaz |
+| 2026-12-10 | Fase 2: las traducciones dudosas se escriben en i18n como `{ "texto": "…", "_revisar": true }`; el resto, como texto plano |
+| 2026-12-10 | Fase 2: «Ya empezados» = eventos con horas exactas (`HH:MM`, `horas_dia` o rango) cuyo último pase, o `hora_fin`, ya ha pasado. Los horarios descriptivos no se pliegan |
+| 2026-12-10 | Fase 2: «Fin de semana» se agrupa por día (un evento de sábado y domingo sale en los dos; el contador cuenta eventos únicos). «Siempre disponible» se agrupa por categoría |
+| 2026-12-10 | Fase 2: las pestañas y la ficha añaden una entrada al historial; los filtros y la búsqueda la sustituyen, para que «atrás» no recorra cada tecla |
+| 2026-12-10 | Fase 2: los chips de categoría muestran cuántos eventos quedan con el resto de filtros. En la fila rápida del móvil se ocultan las categorías sin eventos |
+| 2026-12-10 | Fase 2: el modo oscuro automático (`prefers-color-scheme`) ya funciona; el conmutador manual queda para la fase 4. La ficha ya enlaza a la ficha oficial, al programa y a los teléfonos; `.ics`, compartir y cómo llegar, en la fase 4 |
