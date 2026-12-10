@@ -5,7 +5,7 @@ Web estática y bilingüe (castellano / euskera) para consultar la agenda munici
 > **Estado:** en especificación. Todavía no hay código.
 
 - **Misión y requisitos:** [`SPECS.md`](SPECS.md)
-- **Instrucciones para agentes de IA:** [`AGENTS.md`](AGENTS.md)
+- **Instrucciones para agentes de IA:** [`AGENTS.md`](AGENTS.md) (y [`CLAUDE.md`](CLAUDE.md) para Claude Code)
 
 ## Datos
 
