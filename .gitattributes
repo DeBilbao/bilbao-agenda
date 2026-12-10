@@ -1,0 +1,12 @@
+# Normaliza finales de línea a LF en el repo (se trabaja desde Windows y Linux)
+* text=auto eol=lf
+
+# Las muestras reales de los feeds se guardan byte a byte, tal como las publica el Ayuntamiento
+*.xml -text
+EventosInfoBilbao.json -text
+pipeline/tests/fixtures/** -text
+
+*.png binary
+*.jpg binary
+*.ico binary
+*.woff2 binary

@@ -1,0 +1,420 @@
+# SPECS — Agenda Bilbao
+
+> Misión que se encarga al agente. Antes de empezar, lee también `AGENTS.md` (cómo trabajar en este repo).
+> Documento vivo: las decisiones nuevas se añaden en la sección 12, «Registro de decisiones».
+
+---
+
+## 1. Misión
+
+Construir una **web estática, bilingüe (castellano / euskera)**, que muestre la agenda municipal de Bilbao de forma atractiva y cómoda en el móvil, la tablet y el ordenador. Debe servir para **decidir rápidamente qué hacer hoy, mañana o el fin de semana**.
+
+El foco es la **experiencia de usuario**. Todo lo demás (pipeline, despliegue) está para que la experiencia sea rápida, fiable y esté siempre al día.
+
+- **Público:** residentes y visitantes de Bilbao, con un público bilingüe.
+- **Publicación:** GitHub Pages, con actualización automática diaria mediante GitHub Actions. **No usar Netlify** porque tiene créditos limitados.
+- **Fuera de alcance:** histórico de eventos pasados, cuentas de usuario, backend propio, analítica o seguimiento, comentarios y valoraciones.
+
+---
+
+## 2. Fuente de datos
+
+Open Data del Ayuntamiento de Bilbao, «Agenda Municipal de Bilbao»: <https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural>
+
+- **Licencia:** Creative Commons Reconocimiento 3.0 España. **Es obligatorio citar la fuente** en la web, en el pie de página.
+- **Frecuencia:** diaria.
+- **CORS:** el servidor **no** envía `Access-Control-Allow-Origin`, así que el navegador no puede leer el feed directamente. Por eso se usa el pipeline del apartado 4.
+
+| Feed | URL | Uso |
+|---|---|---|
+| XML castellano (**principal**) | `https://www.bilbao.eus/cs/Satellite?c=Page&pageid=3000094681&idioma=es&pagename=Bilbaonet/Page/OD_obtenerAgendaMunicipal&formato=XML` | Fuente de verdad: fechas, horas y estructura |
+| XML euskera | la misma URL con `idioma=eu` | Textos en euskera |
+| JSON castellano (opcional) | `https://www.bilbao.eus/cs/Satellite?c=Page&cid=1272990237857&pageid=1272990237857&idioma=es&pagename=Bilbaonet/Page/BIO_ListadoEventosAppInfoBilbao&todos=si` | Solo para recuperar los saltos de línea de los títulos (ver 3.3) |
+
+Muestras reales del 10-12-2026, que se usarán como fixtures de los tests:
+
+- `AgendaMunicipal.xml`: XML en castellano, 29 eventos.
+- `AgendaMunicipal_eu.xml`: XML en euskera, 29 eventos.
+- `EventosInfoBilbao.json`: JSON en castellano, 30 eventos.
+
+### 2.1 Limitación clave: el feed solo trae lo que está activo hoy
+
+Todos los eventos del feed cumplen `fechaDesde ≤ hoy ≤ fechaHasta`. Se probaron parámetros de fecha en la URL y no tienen ningún efecto. Por tanto:
+
+- **«Hoy»** es la vista completa y fiable.
+- **«Mañana» y «Fin de semana»** solo pueden mostrar los eventos de varios días que **siguen activos** en esas fechas. Los conciertos o charlas de un solo día de mañana **no se conocen hasta mañana**.
+- La interfaz debe ser **honesta**: en esas vistas se muestra una nota breve y amable del tipo «El Ayuntamiento publica cada día la agenda del día. Aquí ves lo que ya sabemos que seguirá en marcha». También se ofrece un acceso a «Siempre disponible».
+
+---
+
+## 3. Calidad de los datos: qué viene y cómo normalizarlo
+
+### 3.1 Campos del XML
+
+Cada `<evento>` trae: `tipo, titulo, direccion, lugar, organiza, fechaDesde, fechaHasta, hora, programa, id, observaciones, info, leyenda/tipo, leyenda/idioma, parametros, distritos/distrito*`.
+
+| Campo | Situación real | Regla de normalización |
+|---|---|---|
+| `id` | Único, pero **distinto en ES y EU** para el mismo evento | El id canónico es el de ES. Se guarda `id_eu` aparte |
+| `tipo` | 7 valores en ES y sus equivalentes en EU (tabla 3.4) | Se mapea a un `categoria` estable (slug). Un valor desconocido se convierte en `otros` y se registra un aviso en el log |
+| `titulo` | Mezcla euskera y castellano. El XML **pierde los saltos de línea**: `"Kafe Antzokia.Kontzertua"`, `"ChristmasTribute"` | Ver 3.3 |
+| `fechaDesde/Hasta` | **Dos formatos en ES:** `DD-MM-AAAA` y `AAAA-MM-DD HH:MM:SS`. En EU vienen `AAAA-MM-DD` o **corruptas** (`2-01-6--20`) | Las fechas se toman **siempre del feed ES**. Se normalizan a `AAAA-MM-DD`, ignorando la hora de los timestamps (es la hora de alta en el gestor, no la del evento) |
+| `hora` | Texto libre: `21:00`, `20:00/19:00`, `11:00-13:00`, `Día 10, 20:30. Día 11, 19:30/20:30`, `17:00. Larunbatetan / Sábados: 11:30`. Vacía en 8 de 29 | Se conserva `hora_texto` para mostrarlo tal cual. Se extraen `hora_inicio` (el primer `HH:MM`) y `hora_fin` (si hay un rango `HH:MM-HH:MM`). *Deseable:* si aparece el patrón `Día N, HH:MM`, calcular la hora del día que se consulta |
+| `lugar` / `direccion` | La dirección postal solo viene a veces. Otras veces repite el nombre del lugar, y 4 eventos no traen ninguno de los dos | Si `direccion == lugar` o no contiene un número ni un CP, se trata como si no hubiera dirección. Ambos campos pueden ser `null` |
+| `distritos` | Vacío en 14 de 29. A veces dice «Bilbao» | El valor «Bilbao» o vacío se convierte en `null`. Si hay coordenadas y `data/lugares.json` aporta distrito, se usa ese |
+| `leyenda/tipo` | «Evento de pago» / «Evento gratuito» (EU: «Saio ordaindua» / …) | `gratuito: true/false/null` |
+| `leyenda/idioma` | Castellano / Euskera / Bilingüe | `idioma: "es" / "eu" / "bilingue" / null` |
+| `observaciones` / `info` | HTML: `<p>`, `<ul>`, `<a>`, `<span class="negrita">`, `&nbsp;`, párrafos vacíos y **URLs rotas** como `https://www.bilbao.eushttp://www.bilbao.net/...` | Ver 3.5 |
+| `organiza` | Solo en 2 eventos | Texto o `null` |
+| `programa` | Solo en 1 evento (un PDF) | `programa_url` o `null` |
+| `parametros` | Siempre trae la URL de la ficha oficial | Se guarda como `ficha_url.es` y `ficha_url.eu` |
+
+**No hay imágenes, precios concretos, coordenadas ni descripciones largas.** El atractivo visual se apoya en el diseño: color e icono por categoría, tipografía y jerarquía.
+
+### 3.2 Emparejar los eventos ES y EU
+
+- Los dos feeds traen los eventos **en el mismo orden** y con el mismo número de elementos, pero con ids distintos.
+- **Estrategia:** emparejar por posición y **validar** cada pareja: `hora` igual y, cuando la fecha EU sea parseable, la misma fecha.
+- Si el número de eventos no coincide o la validación falla, se usa un emparejamiento de respaldo por `(hora, fechas ES ≈ EU, lugar normalizado)`.
+- Si un evento no encuentra pareja, sus textos EU se rellenan con los ES y se marca `eu_fallback: true`, que solo se usa en el log.
+- Si el feed EU entero falla, **se publica igualmente** con los textos ES y se emite un aviso.
+
+### 3.3 Limpieza de títulos
+
+1. **Opcional:** si el JSON ES está disponible y contiene el mismo `id`, se usa su título, sustituyendo `\r\n` por un espacio, para recuperar los espacios perdidos.
+   - El JSON **no se usa para nada más**. Su campo `observaciones` tiene un error de «arrastre»: cuando un evento no tiene descripción, hereda la del evento anterior. Es un problema confirmado.
+2. Sin JSON, se inserta un espacio cuando un signo `.` `!` `?` `”` va pegado a una letra mayúscula (`Antzokia.Kontzertua` → `Antzokia. Kontzertua`).
+3. Se colapsan los espacios repetidos y se recortan los extremos.
+4. Si el título empieza por el nombre del lugar seguido de un punto (`"Kafe Antzokia. Kontzertua…"`) y el lugar se muestra aparte, se quita ese prefijo.
+5. **No se intenta separar** el bilingüismo «euskera / castellano» dentro del título ES. El feed EU ya aporta el título en euskera.
+
+### 3.4 Categorías
+
+| slug | ES (feed) | EU (feed) |
+|---|---|---|
+| `musica` | Música | Musika |
+| `teatro-danza` | Teatro y Danza | Antzerkia eta Dantza |
+| `exposiciones` | Exposiciones | Erakusketak |
+| `infantiles` | Infantiles | Haurrentzako Ekitaldiak |
+| `cursos-talleres` | Cursos, Becas, Talleres | Ikastaroak, Bekak, Tailerrak |
+| `conferencias` | Jornada, Conferencia, Congreso | Jardunaldia, Hitzaldia eta Kongresua |
+| `programas` | Programas | Programak |
+| `otros` | (cualquier otro valor) | — |
+
+Cada categoría tiene un color y un icono propios, definidos en el frontend. Los colores deben pasar el contraste AA en modo claro y en modo oscuro.
+
+### 3.5 Descripciones (HTML)
+
+El HTML se limpia **en el pipeline** con la librería estándar de Python (`html.parser`):
+
+- **Lista de etiquetas permitidas:** `p, ul, ol, li, br, strong, em, a[href]`. `span.negrita` se convierte en `strong`. Cualquier otra etiqueta se quita y se conserva su texto.
+- **Enlaces:**
+  - Solo se admiten los esquemas `http`, `https`, `tel` y `mailto`.
+  - Las URLs rotas `https://www.bilbao.eushttp://…` se reparan: se toma la última URL que contengan.
+  - Todos los enlaces llevan `target="_blank" rel="noopener noreferrer"`.
+- Se quitan los párrafos vacíos y los `&nbsp;` sueltos, y se decodifican las entidades.
+- Se extraen las listas `enlaces[]` (url y texto) y `telefonos[]` (patrones españoles: `94 401 00 10`, `944204354`, `010`) para poder mostrar botones de acción.
+
+### 3.6 Duplicados y eventos permanentes
+
+- **Deduplicación:** se considera duplicado el mismo título normalizado con el mismo lugar y las mismas fechas. Se conserva el primero.
+- **Permanente:** un evento es `permanente: true` si `fin - inicio > 30 días`. La constante es configurable. Estos eventos se muestran en la sección **«Siempre disponible / Beti eskura»** y **no** en las listas de Hoy, Mañana o Fin de semana, aunque sí se pueden filtrar y aparecen en el mapa si se activan.
+
+---
+
+## 4. Arquitectura
+
+```
+GitHub Actions (cron diario)
+  └─ pipeline Python (solo librería estándar)
+       descarga XML ES + XML EU (+ JSON ES opcional)
+       → normaliza → empareja → geocodifica (con caché) → valida
+       → escribe site/data/agenda.json
+       → commit si hay cambios → despliega site/ en GitHub Pages
+Navegador
+  └─ site/ estático (HTML + CSS + JS vanilla, módulos ES, sin paso de build)
+       lee data/agenda.json → filtra y pinta → Leaflet para el mapa
+```
+
+### 4.1 Estructura del repositorio
+
+```
+/
+├─ AGENTS.md  SPECS.md  README.md  LICENSE
+├─ pipeline/
+│   ├─ build_data.py        # CLI de entrada
+│   ├─ normalize.py         # fechas, horas, títulos, HTML, categorías
+│   ├─ match.py             # emparejamiento ES/EU
+│   ├─ geocode.py           # lugares.json → caché → Nominatim
+│   └─ tests/
+│       ├─ fixtures/        # aquí se mueven los 3 ficheros de muestra
+│       └─ test_*.py        # unittest
+├─ data/
+│   ├─ lugares.json         # curado a mano: alias → nombre, coords, distrito
+│   └─ geocache.json        # caché automática de Nominatim (se versiona)
+├─ site/                    # lo que se publica en GitHub Pages
+│   ├─ index.html
+│   ├─ css/  js/  i18n/es.json  i18n/eu.json  icons/
+│   ├─ vendor/leaflet/      # Leaflet copiado en local, sin CDN
+│   ├─ manifest.webmanifest  sw.js
+│   └─ data/agenda.json     # generado (se versiona)
+└─ .github/workflows/update.yml
+```
+
+### 4.2 CLI del pipeline
+
+```
+python3 pipeline/build_data.py \
+  --es  <url|fichero> --eu <url|fichero> [--json <url|fichero>] \
+  --out site/data/agenda.json [--offline] [--today AAAA-MM-DD]
+```
+
+- `--offline` no hace peticiones de geocodificación: usa solo `lugares.json` y la caché.
+- `--today` fija la fecha de referencia para los tests. Por defecto se usa la fecha de hoy en **Europe/Madrid**.
+- Antes de parsear, **se recortan los espacios y saltos iniciales**: un feed llegó con líneas en blanco antes de `<?xml`. El parseo debe ser tolerante a errores.
+
+### 4.3 Salvaguardas
+
+- Si el XML ES falla, no parsea o trae 0 eventos, **no se sobrescribe** `agenda.json`, el job falla y la web sigue mostrando los últimos datos buenos.
+- Si el XML EU o el JSON fallan, se publica igualmente con aviso.
+- El log del workflow (`$GITHUB_STEP_SUMMARY`) resume: número de eventos, eventos sin pareja EU, lugares sin coordenadas y categorías desconocidas.
+- Cada feed se pide **una sola vez por ejecución**, con timeout y hasta 2 reintentos con espera. No se debe saturar el servidor municipal.
+
+### 4.4 Modelo de datos (`site/data/agenda.json`)
+
+```jsonc
+{
+  "version": 1,
+  "generado": "2026-12-10T06:31:00+01:00",
+  "fecha_feed": "2026-12-10",
+  "fuente": {
+    "nombre": "Ayuntamiento de Bilbao — Open Data",
+    "url": "https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural",
+    "licencia": "CC BY 3.0 ES"
+  },
+  "eventos": [{
+    "id": "1279251721325",
+    "id_eu": "1279251721850",
+    "categoria": "musica",
+    "titulo":      { "es": "…", "eu": "…" },
+    "lugar":       { "es": "Santana 27", "eu": "Santana 27" },        // o null
+    "direccion":   { "es": "Calle Telleria 27 48004 Bilbao", "eu": "Kalea Telleria 27 48004 Bilbao" }, // o null
+    "distrito": null,
+    "coords": [43.2563, -2.9100],                                     // o null
+    "inicio": "2026-12-10",
+    "fin": "2026-12-10",
+    "permanente": false,
+    "hora_texto": "21:00",                                            // o null
+    "hora_inicio": "21:00",                                           // o null
+    "hora_fin": null,
+    "gratuito": false,                                                // o null
+    "idioma": "es",                                                   // es | eu | bilingue | null
+    "descripcion_html": { "es": "<p>…</p>", "eu": "<p>…</p>" },       // o null
+    "enlaces": [{ "url": "https://…", "texto": "…" }],
+    "telefonos": ["944010010"],
+    "organiza": { "es": "…", "eu": "…" },                             // o null
+    "programa_url": null,
+    "ficha_url": { "es": "https://www.bilbao.eus/…", "eu": "https://www.bilbao.eus/…" }
+  }]
+}
+```
+
+### 4.5 Geocodificación y mapa
+
+- **Orden de búsqueda:**
+  1. `data/lugares.json`: lugares curados, con alias por nombre o dirección en ES y EU.
+  2. `data/geocache.json`.
+  3. Nominatim (OpenStreetMap).
+- **Semilla:** el agente crea `lugares.json` con los lugares de las fixtures (Itsasmuseum, Guggenheim, Bellas Artes, Arriaga, Kafe Antzokia, Bilborock, Euskal Museoa, Bidebarrieta, Funicular de Artxanda, Ayuntamiento, etc.). Las coordenadas se verifican una por una.
+- **Política de uso de Nominatim:**
+  - Como máximo 1 petición por segundo.
+  - `User-Agent` identificativo del proyecto (nombre de la app y URL del repositorio), **sin datos personales**.
+  - Las respuestas se guardan en caché y se versionan.
+  - Se hace una consulta por dirección nueva y nunca se repite una que ya está en caché.
+- **Validación:** solo se aceptan resultados dentro del recuadro de Bilbao (lat 43.21–43.30, lon -3.02–-2.87). Si no, `coords: null`.
+- Las direcciones municipales vienen en formato «Muelle Sota Ramon de la 1 48011 Bilbao» y Nominatim las resuelve mal. Hay que probar primero con el CP y, si falla, dejar el lugar sin resolver para curarlo en `lugares.json`.
+- **Mapa:** Leaflet (en `vendor/`) con teselas OSM y la atribución obligatoria. Los eventos que comparten coordenadas se agrupan en un único marcador con una lista. Los eventos sin coordenadas aparecen en la lista con la marca «Sin ubicación en el mapa».
+
+### 4.6 Despliegue (GitHub Actions + Pages)
+
+- **`update.yml`:**
+  - `schedule` dos veces al día (`30 4 * * *` y `30 10 * * *`, en UTC). Hay dos ejecuciones porque el cron de GitHub puede retrasarse y el Ayuntamiento actualiza a lo largo de la mañana.
+  - También `workflow_dispatch` y `push` a `main`.
+- **Pasos:** checkout → Python 3.12 → tests → build de datos → commit de `site/data/agenda.json` y `data/geocache.json` si han cambiado (autor `github-actions[bot]`) → `actions/upload-pages-artifact` (carpeta `site/`) → `actions/deploy-pages`.
+- **Permisos mínimos:** `contents: write`, `pages: write`, `id-token: write`.
+- El commit diario mantiene el repositorio activo. GitHub desactiva los cron de los repos públicos tras 60 días sin actividad.
+- El `README.md` debe incluir una **guía paso a paso para el usuario**: crear el repo, activar Pages con la fuente «GitHub Actions», lanzar la primera ejecución y, opcionalmente, configurar un dominio propio.
+
+---
+
+## 5. Experiencia de usuario
+
+### 5.1 Principios
+
+1. **En 5 segundos sé qué puedo hacer hoy.** La vista inicial es «Hoy», ordenada por hora.
+2. **Mobile-first.** Se usa con una mano y los objetivos táctiles miden al menos 44×44 px.
+3. **Rápida.** La información aparece casi al instante, incluso con 4G flojo.
+4. **Honesta.** Se muestra cuándo se actualizaron los datos y qué limitaciones tienen (2.1).
+5. **Bilingüe de verdad.** Castellano y euskera tienen el mismo nivel. Ninguno es una traducción de segunda.
+
+### 5.2 Navegación y vistas
+
+- **Pestañas de tiempo:**
+  - **Hoy / Gaur**
+  - **Mañana / Bihar**
+  - **Fin de semana / Asteburua**: el próximo sábado y domingo. Si hoy es sábado o domingo, el fin de semana en curso.
+  - **Siempre disponible / Beti eskura**
+- En el **móvil**, las pestañas van en una barra inferior fija. En **tablet y escritorio**, van en la cabecera.
+- **Lista / Mapa:** en móvil y tablet vertical hay un conmutador. A partir de 1024 px, la vista es **dividida**: lista a la izquierda y mapa a la derecha, sincronizados (al pasar el ratón o seleccionar en uno, se resalta en el otro).
+- **Agrupación en «Hoy»:**
+  - Franjas «Por la mañana» (antes de 14:00), «Por la tarde» (14:00–20:00), «Por la noche» (desde 20:00) y «Todo el día / horario variable».
+  - Los eventos de un solo pase cuya hora ya ha pasado van a un grupo plegado, «Ya empezados», al final.
+  - Hay que evitar la palabra «mañana» suelta para la franja horaria, porque se confunde con la pestaña «Mañana».
+- Los eventos de varios días que no son permanentes aparecen cada día con la etiqueta «Hasta el 30 dic».
+
+### 5.3 Filtros y búsqueda
+
+- **Chips** de categoría (selección múltiple), **Gratis**, **Idioma** (castellano / euskera / bilingüe) y **Distrito** (solo si hay datos).
+  - En móvil: una fila de chips con desplazamiento horizontal y un botón «Filtros» que abre una hoja inferior.
+  - En escritorio: una barra lateral o barra de filtros.
+- **Búsqueda** de texto sobre título, lugar y descripción. No distingue mayúsculas ni acentos, se actualiza mientras se escribe (con debounce) y busca en el idioma activo y también en el otro.
+- Se muestra el contador de resultados y un botón «Borrar filtros».
+- **Estado en la URL** (query y hash): idioma, vista, filtros, búsqueda y evento abierto. Así cualquier vista se puede compartir y funciona el botón «atrás».
+
+### 5.4 Tarjeta de evento
+
+- Una franja o acento con el color de la categoría y su icono.
+- La **hora destacada**, o «Horario variable» si no hay hora.
+- El título, con un máximo de 3 líneas y elipsis.
+- El lugar y el distrito.
+- Insignias: «Gratis», idioma, «Hasta el …».
+- Toda la tarjeta se puede pulsar y se maneja también con el teclado.
+
+### 5.5 Ficha de detalle
+
+- En móvil se abre como **hoja inferior o pantalla completa**; en escritorio, como panel lateral o diálogo. Tiene URL propia (`#/evento/<id>`).
+- **Contenido:** título completo, categoría, fechas y horario (`hora_texto` íntegro), lugar y dirección, minimapa, descripción, organizador, enlaces y teléfonos.
+- **Acciones:**
+  - **Añadir al calendario:** genera un `.ics` en el cliente, con `TZID=Europe/Madrid`.
+    - Si el evento es de un día y tiene `hora_inicio`, se crea un evento con hora. Su duración es `hora_fin` o, si no la hay, 2 h.
+    - Si no, se crea un evento de día completo o de un rango de días.
+    - `hora_texto` va en la descripción, y la URL de la ficha oficial también.
+  - **Cómo llegar:** enlace a OpenStreetMap o Google Maps con las coordenadas o la dirección. Usa `geo:` en Android si es posible.
+  - **Compartir:** Web Share API y, como alternativa, «Copiar enlace».
+  - **Ficha oficial:** enlace a `ficha_url` en el idioma activo.
+  - **Llamar:** `tel:` si hay teléfono.
+
+### 5.6 Idiomas (es / eu)
+
+- Selector visible en la cabecera: «ES | EU».
+- **Elección inicial:** `?lang=`, después `localStorage`, después `navigator.languages` (si aparece `eu`, euskera) y, por defecto, `es`.
+- Se actualiza `<html lang>`.
+- Todos los textos de la interfaz están en `site/i18n/es.json` y `site/i18n/eu.json`. **No hay textos escritos directamente en el código.**
+- Los contenidos usan el campo del idioma activo y, si falta, el del otro idioma.
+- **Fechas:** no se confía solo en `Intl` para el euskera, porque algunos navegadores no traen esos datos. Se incluyen tablas propias de días y meses en euskera, con el formato natural «abenduaren 10a, osteguna».
+- Las traducciones al euskera las debe revisar un hablante. El agente marca con `"_revisar": true` las que no tenga claras.
+
+### 5.7 Estados
+
+- **Carga:** esqueletos (skeleton) sin saltos de maquetación.
+- **Vacío:** un mensaje amable y adaptado a la situación («No hay nada con estos filtros», con un botón para quitarlos; o, en Mañana o Fin de semana, la nota de 2.1 y un enlace a «Siempre disponible»).
+- **Error al cargar:** si hay datos cacheados por el service worker, se muestran con un aviso.
+- **Sin conexión:** aviso discreto con la fecha de los datos.
+- **Datos antiguos:** si `fecha_feed` es anterior a hoy, aviso «Datos del 9 dic.». Además, los eventos con `fin < hoy` se ocultan siempre en el cliente.
+
+### 5.8 Diseño visual
+
+- Identidad propia, moderna y cálida, con guiños a Bilbao: ría, verde, gris piedra.
+- **No se usan el escudo, el logo ni la marca del Ayuntamiento**, para no dar a entender que es una web oficial. En el pie se indica «Datos: Ayuntamiento de Bilbao — Open Data (CC BY 3.0 ES). Web no oficial».
+- **Modo oscuro:** sigue `prefers-color-scheme` y tiene un conmutador manual que se recuerda.
+- **Tipografía:** fuentes del sistema, o una fuente libre alojada en el propio sitio. **Nada de Google Fonts ni CDNs.**
+- Se respeta `prefers-reduced-motion`.
+
+---
+
+## 6. Requisitos no funcionales
+
+| Ámbito | Objetivo |
+|---|---|
+| Rendimiento | Lighthouse móvil ≥ 90 en Performance. JS propio < 60 KB comprimido (sin contar Leaflet). El mapa se carga de forma diferida (*lazy*). CLS < 0.1 |
+| Accesibilidad | WCAG 2.2 AA. Lighthouse Accessibility ≥ 95. Se puede manejar entero con teclado, el foco es visible, los diálogos tienen roles ARIA correctos, el color nunca es el único indicador y la lista es alternativa al mapa |
+| Navegadores | Las dos últimas versiones de Chrome, Firefox, Safari y Edge, más Safari iOS 16+ y Chrome Android |
+| Responsive | Se prueba a 360, 768, 1024 y 1440 px de ancho, en vertical y en horizontal |
+| PWA | `manifest` con iconos e instalable. El service worker guarda en caché la estructura de la app (*cache-first*) y pide `agenda.json` a la red primero (*network-first*), usando la caché como respaldo |
+| Privacidad | Sin cookies, analítica ni recursos de terceros, salvo las teselas OSM y los enlaces que abre el usuario |
+| SEO / compartir | `<title>`, `description`, Open Graph e `hreflang` es/eu |
+| Seguridad | La única inserción de HTML es `descripcion_html`, ya saneado en el pipeline. Hay CSP vía `<meta>` lo más estricta posible |
+
+---
+
+## 7. Fases y entregables
+
+Al terminar cada fase, el agente **para, resume lo hecho y espera el OK** antes de seguir.
+
+1. **Pipeline de datos**
+   - Mover las fixtures a `pipeline/tests/fixtures/`.
+   - Implementar la normalización (apartado 3), el emparejamiento ES/EU y la salida `agenda.json`.
+   - Tests con `unittest` que cubran: los dos formatos de fecha, todas las variantes de `hora` de las fixtures, el emparejamiento, el saneado de HTML con reparación de URLs, la deduplicación y los permanentes.
+2. **Frontend básico:** estructura, vistas de tiempo, tarjetas, ficha de detalle, filtros y búsqueda, i18n es/eu y estado en la URL.
+3. **Mapa:** `lugares.json` semilla, geocodificación con caché, vista de mapa y vista dividida en escritorio.
+4. **Extras de UX:** `.ics`, compartir, cómo llegar, modo oscuro, PWA y estados vacíos, de error y sin conexión.
+5. **Publicación:** workflow de Actions, guía en `README.md` para activar GitHub Pages y primera ejecución acompañada con el usuario.
+
+---
+
+## 8. Criterios de aceptación
+
+- [ ] Con las fixtures y `--today 2026-12-10`, el pipeline produce 29 eventos sin duplicados, todos con categoría conocida y fechas `AAAA-MM-DD`.
+- [ ] El evento «EUSKAL MUSEOA. Ra Asensi» **no** tiene la descripción de Gabongune, porque el error de arrastre no se reproduce.
+- [ ] `Kafe Antzokia.Kontzertua` aparece como `Kafe Antzokia. Kontzertua` o sin el prefijo del lugar.
+- [ ] El enlace `https://www.bilbao.eushttp://www.bilbao.net/...` sale reparado.
+- [ ] Los eventos de 2026-01-01 a 2026-12-31 aparecen en «Siempre disponible» y no en «Hoy».
+- [ ] Al cambiar a EU, la interfaz, las categorías, las leyendas y los títulos que tienen versión EU se muestran en euskera.
+- [ ] «Mañana» muestra solo los eventos que siguen activos el 11-12 y enseña la nota explicativa.
+- [ ] Todos los eventos con dirección postal válida en las fixtures salen en el mapa. Los que no tienen ubicación están marcados.
+- [ ] El `.ics` de un concierto a las 21:00 se importa correctamente en Google Calendar y en Apple Calendar.
+- [ ] Lighthouse móvil: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90.
+- [ ] La web funciona sin conexión tras la primera visita.
+- [ ] El workflow se ejecuta de principio a fin en GitHub y publica en Pages. Si el feed ES falla, la web anterior sigue en pie.
+
+---
+
+## 9. Riesgos conocidos
+
+| Riesgo | Mitigación |
+|---|---|
+| El Ayuntamiento cambia el formato | Parseo tolerante, tests con fixtures, el job falla sin publicar y se avisa en el log |
+| Feed vacío un día | No se sobrescribe y se mantiene el último `agenda.json` bueno |
+| Mañana y Fin de semana se quedan escasos | Nota honesta y acceso destacado a «Siempre disponible» (2.1) |
+| Nominatim no resuelve las direcciones municipales | `lugares.json` curado y lista de lugares sin resolver en el log |
+| GitHub desactiva el cron | El commit diario mantiene la actividad. En el README se explica cómo reactivarlo |
+
+---
+
+## 10. Ideas para más adelante (no implementar ahora)
+
+- Favoritos guardados en `localStorage`.
+- Filtro «cerca de mí» con la geolocalización del navegador.
+- Separar automáticamente los títulos que agrupan varios eventos («… / …»).
+
+---
+
+## 11. Glosario
+
+- **Feed:** cada uno de los ficheros XML o JSON que publica el Ayuntamiento.
+- **Permanente:** evento que dura más de 30 días.
+- **Fixture:** fichero de muestra real que se usa en los tests.
+
+---
+
+## 12. Registro de decisiones
+
+| Fecha | Decisión |
+|---|---|
+| 2026-12-10 | Fuente principal: XML ES. Textos EU: XML EU. JSON solo para los títulos, por su error de arrastre |
+| 2026-12-10 | Web estática en GitHub Pages con actualización por GitHub Actions. Netlify descartado por el límite de créditos |
+| 2026-12-10 | Interfaz bilingüe es/eu |
+| 2026-12-10 | Sección «Siempre disponible» para eventos de más de 30 días |
+| 2026-12-10 | Vistas Hoy / Mañana / Fin de semana, con nota sobre la limitación del feed |
+| 2026-12-10 | Mapa con Leaflet + OSM. Geocodificación con `lugares.json` curado, caché y Nominatim |
+| 2026-12-10 | Sin histórico |
