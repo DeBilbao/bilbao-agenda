@@ -1,6 +1,6 @@
 // Punto de entrada: carga datos e idioma, conecta eventos y pinta.
 
-import { detectLang, loadLang, t, plural, LANGS } from './i18n.js';
+import { detectLang, loadLang, t, plural, pick, LANGS } from './i18n.js';
 import { madridNow, madridParts, formatLong, formatShort } from './dates.js';
 import { readState, writeState, clearFilters, VIEWS } from './state.js';
 import { prepareEvents, buildView, categoryCounts, districts, viewCandidates, matches } from './filters.js';
@@ -9,6 +9,7 @@ import {
 } from './render.js';
 import { renderDetail } from './detail.js';
 import { h } from './dom.js';
+import { buildIcs, icsFilename, downloadIcs } from './ics.js';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -44,6 +45,7 @@ let lastDetailId = null;
 let mapItems = [];
 let mapCtl = null;
 let mapLoading = null;
+let dataFromCache = false;
 
 // ---------- Textos estáticos ----------
 
@@ -63,8 +65,17 @@ function renderStatus(today) {
   const el = els.status;
   el.replaceChildren();
   if (!data) return;
+  const fecha = formatShort(data.fecha_feed);
+  if (!navigator.onLine) {
+    el.append(h('span', { class: 'status--stale' }, t('status.offline', { fecha })));
+    return;
+  }
+  if (dataFromCache) {
+    el.append(h('span', { class: 'status--stale' }, t('status.cached', { fecha })));
+    return;
+  }
   if (data.fecha_feed < today) {
-    el.append(h('span', { class: 'status--stale' }, t('status.stale', { fecha: formatShort(data.fecha_feed) })));
+    el.append(h('span', { class: 'status--stale' }, t('status.stale', { fecha })));
     return;
   }
   const generated = madridParts(new Date(data.generado));
@@ -216,6 +227,92 @@ function closeDetail() {
   syncDetail();
 }
 
+// ---------- Acciones de la ficha ----------
+
+function currentEvent() {
+  return events.find((e) => e.id === state.evento || e.id_eu === state.evento) || null;
+}
+
+function eventUrl(event) {
+  const url = new URL(window.location.pathname, window.location.origin);
+  url.searchParams.set('lang', state.lang);
+  url.hash = `#/evento/${event.id}`;
+  return url.href;
+}
+
+// Aviso breve. Con la ficha abierta, va dentro del diálogo (el resto de la página es inerte).
+function toast(message) {
+  const host = els.detail.open ? els.detail : document.body;
+  let el = host.querySelector(':scope > .toast');
+  if (!el) {
+    el = h('div', { class: 'toast', role: 'status' });
+    host.append(el);
+  }
+  el.textContent = message;
+  el.classList.add('toast--visible');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('toast--visible'), 3000);
+}
+
+function addToCalendar(event) {
+  if (!event) return;
+  const ficha = event.ficha_url?.[state.lang] || pick(event.ficha_url);
+  const description = [
+    event.hora_texto ? t('ics.schedule', { hora: event.hora_texto }) : null,
+    ficha ? t('ics.more', { url: ficha }) : null,
+  ].filter(Boolean).join('\n');
+  const location = [pick(event.lugar), pick(event.direccion)].filter(Boolean)
+    .filter((x, i, all) => all.indexOf(x) === i).join(', ');
+  const title = pick(event.titulo);
+  downloadIcs(buildIcs(event, { title, location, description, url: ficha }), icsFilename(title));
+}
+
+async function shareEvent(event) {
+  if (!event) return;
+  const url = eventUrl(event);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: pick(event.titulo), url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast(t('detail.copied'));
+  } catch {
+    toast(t('detail.copyFail'));
+  }
+}
+
+// ---------- Tema claro / oscuro ----------
+
+const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+const THEME_KEY = 'agenda-bilbao:theme';
+
+function isDark() {
+  const theme = document.documentElement.dataset.theme;
+  return theme ? theme === 'dark' : systemDark.matches;
+}
+
+function syncThemeControls() {
+  const dark = isDark();
+  for (const button of document.querySelectorAll('[data-action="toggle-theme"]')) {
+    button.setAttribute('aria-pressed', String(dark));
+  }
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+    if (document.documentElement.dataset.theme) meta.setAttribute('content', dark ? '#121716' : '#0e5e63');
+  }
+}
+
+function toggleTheme() {
+  const next = isDark() ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch { /* sin persistencia */ }
+  syncThemeControls();
+}
+
 // ---------- Acciones ----------
 
 function update(patch, { push = false } = {}) {
@@ -284,6 +381,12 @@ function bindEvents() {
       update(clearFilters(state));
       // El botón desaparece al repintar: el foco pasa a la lista.
       if (!els.sheet.open) els.list.focus();
+    } else if (target.dataset.action === 'calendar') {
+      addToCalendar(currentEvent());
+    } else if (target.dataset.action === 'share') {
+      shareEvent(currentEvent());
+    } else if (target.dataset.action === 'toggle-theme') {
+      toggleTheme();
     } else if (target.dataset.action === 'close-detail') {
       closeDetail();
     } else if (target.dataset.action === 'open-filters') {
@@ -309,6 +412,14 @@ function bindEvents() {
   els.list.addEventListener('focusin', (event) => mapCtl?.highlight(cardId(event)));
   els.list.addEventListener('focusout', () => mapCtl?.highlight(null));
   splitLayout.addEventListener('change', syncMap);
+  systemDark.addEventListener('change', syncThemeControls);
+
+  // Sin conexión: aviso discreto. Al volver, si los datos venían de la caché, se recargan.
+  window.addEventListener('offline', () => render());
+  window.addEventListener('online', () => {
+    if (dataFromCache) start();
+    else render();
+  });
 
   els.search.addEventListener('input', onSearchInput);
   els.search.closest('form').addEventListener('submit', (event) => {
@@ -355,12 +466,15 @@ function bindEvents() {
 async function loadData() {
   const res = await fetch('data/agenda.json');
   if (!res.ok) throw new Error(`agenda.json: ${res.status}`);
-  return res.json();
+  // El service worker marca la respuesta cuando viene de la caché (SPECS §5.7).
+  return { json: await res.json(), cached: res.headers.get('X-Agenda-Origen') === 'cache' };
 }
 
 async function start(pending = loadData()) {
   try {
-    data = await pending;
+    const loaded = await pending;
+    data = loaded.json;
+    dataFromCache = loaded.cached;
     events = prepareEvents(data.eventos || []);
     renderFilterUIs();
     render();
@@ -381,9 +495,16 @@ async function init() {
   await loadLang(state.lang);
   writeState(state);
   renderStaticTexts();
+  syncThemeControls();
   bindEvents();
   render();
   await start(pending);
 }
 
 init();
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch((error) => console.warn('Service worker:', error));
+  });
+}

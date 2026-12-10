@@ -46,11 +46,33 @@ function place(event) {
   ];
 }
 
+// Cómo llegar: con coordenadas o, si no, con la dirección postal. En Android, geo: abre la app de mapas.
+export function directionsUrl(event, userAgent = navigator.userAgent) {
+  if (event.coords) {
+    const [lat, lon] = event.coords;
+    if (/Android/i.test(userAgent)) {
+      return `geo:${lat},${lon}?q=${lat},${lon}(${encodeURIComponent(pick(event.lugar) || '')})`;
+    }
+    return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+  }
+  const address = pick(event.direccion);
+  return address ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}` : null;
+}
+
 function actions(event) {
   const lang = getLang();
-  const items = [];
+  const items = [
+    h('button', { class: 'button', type: 'button', 'data-action': 'calendar' }, icon('i-calendar-plus', 'icon icon--sm'), h('span', {}, t('detail.calendar'))),
+    h('button', { class: 'button button--ghost', type: 'button', 'data-action': 'share' }, icon('i-share', 'icon icon--sm'), h('span', {}, t('detail.share'))),
+  ];
+  const directions = directionsUrl(event);
+  if (directions?.startsWith('geo:')) {
+    items.push(h('a', { class: 'button button--ghost', href: directions }, icon('i-route', 'icon icon--sm'), h('span', {}, t('detail.directions'))));
+  } else if (directions) {
+    items.push(externalLink(directions, t('detail.directions'), 'i-route'));
+  }
   const ficha = event.ficha_url?.[lang] || pick(event.ficha_url);
-  if (ficha) items.push(externalLink(ficha, t('detail.official'), 'i-external', 'button'));
+  if (ficha) items.push(externalLink(ficha, t('detail.official'), 'i-external'));
   if (event.programa_url) items.push(externalLink(event.programa_url, t('detail.program'), 'i-file'));
   for (const tel of event.telefonos || []) {
     items.push(h('a', { class: 'button button--ghost', href: `tel:${tel}` },

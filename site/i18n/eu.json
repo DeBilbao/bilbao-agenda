@@ -105,6 +105,17 @@
   "map.includePermanent": {"texto": "Sartu beti eskura dagoena ere", "_revisar": true},
   "map.attribution": {"texto": "© OpenStreetMap-eko laguntzaileak", "_revisar": true},
 
+  "detail.calendar": "Gehitu egutegira",
+  "detail.share": "Partekatu",
+  "detail.directions": "Nola iritsi",
+  "detail.copied": "Esteka kopiatuta",
+  "detail.copyFail": {"texto": "Ezin izan da esteka kopiatu", "_revisar": true},
+  "ics.schedule": "Ordutegia: {hora}",
+  "ics.more": "Informazio gehiago: {url}",
+  "theme.dark": "Modu iluna",
+  "status.offline": {"texto": "Konexiorik gabe. Datuen data: {fecha}.", "_revisar": true},
+  "status.cached": {"texto": "Ezin izan dira datuak eguneratu. Gordetako datuak erakusten dira (data: {fecha}).", "_revisar": true},
+
   "footer.data": "Datuak:",
   "footer.source": "Bilboko Udala — Open Data",
   "footer.license": "CC BY 3.0 ES",

@@ -105,6 +105,17 @@
   "map.includePermanent": "Incluir lo que está siempre disponible",
   "map.attribution": "© colaboradores de OpenStreetMap",
 
+  "detail.calendar": "Añadir al calendario",
+  "detail.share": "Compartir",
+  "detail.directions": "Cómo llegar",
+  "detail.copied": "Enlace copiado",
+  "detail.copyFail": "No se ha podido copiar el enlace",
+  "ics.schedule": "Horario: {hora}",
+  "ics.more": "Más información: {url}",
+  "theme.dark": "Modo oscuro",
+  "status.offline": "Sin conexión. Datos del {fecha}.",
+  "status.cached": "No se han podido actualizar los datos. Se muestran los guardados del {fecha}.",
+
   "footer.data": "Datos:",
   "footer.source": "Ayuntamiento de Bilbao — Open Data",
   "footer.license": "CC BY 3.0 ES",
