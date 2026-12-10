@@ -31,7 +31,11 @@ python3 pipeline/build_data.py \
   --es pipeline/tests/fixtures/AgendaMunicipal.xml \
   --eu pipeline/tests/fixtures/AgendaMunicipal_eu.xml \
   --json pipeline/tests/fixtures/EventosInfoBilbao.json \
+  --json-eu pipeline/tests/fixtures/EventosInfoBilbao_eu.json \
   --out site/data/agenda.json --offline --today 2026-12-10
+
+# Generar los datos con los feeds reales (una petición por feed; úsalo con moderación)
+python3 pipeline/build_data.py --out site/data/agenda.json --offline
 
 # Tests del pipeline
 python3 -m unittest discover -s pipeline/tests -v
@@ -40,12 +44,11 @@ python3 -m unittest discover -s pipeline/tests -v
 python3 -m http.server 8000 -d site   # → http://localhost:8000
 ```
 
-> Mientras no termine la fase 1, las fixtures están en la raíz del repo: `AgendaMunicipal.xml`, `AgendaMunicipal_eu.xml` y `EventosInfoBilbao.json`. La fase 1 incluye moverlas.
-
 ## Lo que hay que saber de los datos (resumen; el detalle está en SPECS §2–3)
 
 - El **XML ES** es la fuente de verdad. El **XML EU** aporta los textos en euskera, pero sus **ids son distintos** y sus **fechas pueden venir corruptas**: las fechas se toman siempre del feed ES.
-- **No uses las `observaciones` ni la `info` del JSON:** tiene un error de arrastre (un evento hereda la descripción del anterior). Del JSON solo se aprovecha el título.
+- **Nunca uses el JSON sin validarlo contra el XML:** tiene un error de arrastre (un evento hereda la descripción del anterior). Solo se aprovecha para recuperar formato (los espacios del título y el HTML de las observaciones), y únicamente cuando su texto coincide con el del XML.
+- En el XML, las `observaciones` llegan **sin HTML** y la `info` trae las comillas escapadas (`href=\"…\"`).
 - El feed **solo trae los eventos activos hoy**. «Mañana» y «Fin de semana» se construyen con los eventos de varios días, y la interfaz lo explica.
 - Las fechas vienen en **dos formatos** (`DD-MM-AAAA` y `AAAA-MM-DD HH:MM:SS`). La `hora` es texto libre y puede faltar.
 - Las descripciones son HTML que hay que **sanear en el pipeline** (lista de etiquetas permitidas y reparación de URLs rotas).

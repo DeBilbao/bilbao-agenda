@@ -29,13 +29,17 @@ Open Data del Ayuntamiento de Bilbao, «Agenda Municipal de Bilbao»: <https://w
 |---|---|---|
 | XML castellano (**principal**) | `https://www.bilbao.eus/cs/Satellite?c=Page&pageid=3000094681&idioma=es&pagename=Bilbaonet/Page/OD_obtenerAgendaMunicipal&formato=XML` | Fuente de verdad: fechas, horas y estructura |
 | XML euskera | la misma URL con `idioma=eu` | Textos en euskera |
-| JSON castellano (opcional) | `https://www.bilbao.eus/cs/Satellite?c=Page&cid=1272990237857&pageid=1272990237857&idioma=es&pagename=Bilbaonet/Page/BIO_ListadoEventosAppInfoBilbao&todos=si` | Solo para recuperar los saltos de línea de los títulos (ver 3.3) |
+| JSON castellano (opcional) | `https://www.bilbao.eus/cs/Satellite?c=Page&cid=1272990237857&pageid=1272990237857&idioma=es&pagename=Bilbaonet/Page/BIO_ListadoEventosAppInfoBilbao&todos=si` | Solo para recuperar formato: los saltos de línea de los títulos (3.3) y el HTML de las observaciones (3.5), **siempre validado contra el XML** |
+| JSON euskera (opcional) | la misma URL con `idioma=eu` | Lo mismo para los textos EU. Sus ids coinciden con los del XML EU |
 
 Muestras reales del 10-12-2026, que se usarán como fixtures de los tests:
 
 - `AgendaMunicipal.xml`: XML en castellano, 29 eventos.
 - `AgendaMunicipal_eu.xml`: XML en euskera, 29 eventos.
 - `EventosInfoBilbao.json`: JSON en castellano, 30 eventos.
+- `EventosInfoBilbao_eu.json`: JSON en euskera, 30 eventos.
+
+Todas están en `pipeline/tests/fixtures/`.
 
 ### 2.1 Limitación clave: el feed solo trae lo que está activo hoy
 
@@ -64,7 +68,8 @@ Cada `<evento>` trae: `tipo, titulo, direccion, lugar, organiza, fechaDesde, fec
 | `distritos` | Vacío en 14 de 29. A veces dice «Bilbao» | El valor «Bilbao» o vacío se convierte en `null`. Si hay coordenadas y `data/lugares.json` aporta distrito, se usa ese |
 | `leyenda/tipo` | «Evento de pago» / «Evento gratuito» (EU: «Saio ordaindua» / …) | `gratuito: true/false/null` |
 | `leyenda/idioma` | Castellano / Euskera / Bilingüe | `idioma: "es" / "eu" / "bilingue" / null` |
-| `observaciones` / `info` | HTML: `<p>`, `<ul>`, `<a>`, `<span class="negrita">`, `&nbsp;`, párrafos vacíos y **URLs rotas** como `https://www.bilbao.eushttp://www.bilbao.net/...` | Ver 3.5 |
+| `observaciones` | En el XML llegan **sin HTML**: los párrafos van pegados («10:00.Euskarazko») y se pierden los enlaces | Ver 3.5 |
+| `info` | HTML con las comillas escapadas (`href=\"…\"`): `<p>`, `<ul>`, `<a>`, `&nbsp;`, párrafos vacíos y **URLs rotas** como `https://www.bilbao.eushttp://www.bilbao.net/...` | Ver 3.5 |
 | `organiza` | Solo en 2 eventos | Texto o `null` |
 | `programa` | Solo en 1 evento (un PDF) | `programa_url` o `null` |
 | `parametros` | Siempre trae la URL de la ficha oficial | Se guarda como `ficha_url.es` y `ficha_url.eu` |
@@ -81,12 +86,12 @@ Cada `<evento>` trae: `tipo, titulo, direccion, lugar, organiza, fechaDesde, fec
 
 ### 3.3 Limpieza de títulos
 
-1. **Opcional:** si el JSON ES está disponible y contiene el mismo `id`, se usa su título, sustituyendo `\r\n` por un espacio, para recuperar los espacios perdidos.
-   - El JSON **no se usa para nada más**. Su campo `observaciones` tiene un error de «arrastre»: cuando un evento no tiene descripción, hereda la del evento anterior. Es un problema confirmado.
-2. Sin JSON, se inserta un espacio cuando un signo `.` `!` `?` `”` va pegado a una letra mayúscula (`Antzokia.Kontzertua` → `Antzokia. Kontzertua`).
-3. Se colapsan los espacios repetidos y se recortan los extremos.
-4. Si el título empieza por el nombre del lugar seguido de un punto (`"Kafe Antzokia. Kontzertua…"`) y el lugar se muestra aparte, se quita ese prefijo.
-5. **No se intenta separar** el bilingüismo «euskera / castellano» dentro del título ES. El feed EU ya aporta el título en euskera.
+1. **Opcional:** si el JSON del mismo idioma está disponible y contiene el mismo `id`, se usa su título, sustituyendo `\r\n` por un espacio, para recuperar los espacios perdidos (`ChristmasTribute`, `Ikasleaketa`). Solo se usa si su texto, sin espacios, es idéntico al del XML.
+2. Se inserta un espacio cuando un signo `.` `!` `?` va pegado a una letra mayúscula (`Antzokia.Kontzertua` → `Antzokia. Kontzertua`). No se aplica a `”`, porque el feed lo usa también como comilla de apertura (`”Uhinak”`).
+3. Las barras con espacio a un solo lado se normalizan a ` / ` (`Antzerkia /Teatro`). Las barras sin espacios se respetan (`nacidas/os`).
+4. Se colapsan los espacios repetidos y se recortan los extremos.
+5. Si el título empieza por el nombre del lugar seguido de un punto (`"Kafe Antzokia. Kontzertua…"`), se quita ese prefijo, salvo que el título se quedara vacío.
+6. **No se intenta separar** el bilingüismo «euskera / castellano» dentro del título ES. El feed EU ya aporta el título en euskera.
 
 ### 3.4 Categorías
 
@@ -105,6 +110,14 @@ Cada categoría tiene un color y un icono propios, definidos en el frontend. Los
 
 ### 3.5 Descripciones (HTML)
 
+**Observaciones.** El XML las trae sin etiquetas y el JSON las trae en HTML, pero con el error de «arrastre» (un evento sin descripción hereda la del anterior). Regla:
+
+- Si el texto del JSON, sin etiquetas ni espacios, es **idéntico** al texto del XML, se usa el HTML del JSON.
+- Si no, el texto del XML se divide en párrafos por las frases pegadas.
+- Si el XML no trae observaciones, no hay observaciones, aunque el JSON traiga algo. Así el arrastre no puede colarse.
+
+La descripción final es: observaciones + `info`.
+
 El HTML se limpia **en el pipeline** con la librería estándar de Python (`html.parser`):
 
 - **Lista de etiquetas permitidas:** `p, ul, ol, li, br, strong, em, a[href]`. `span.negrita` se convierte en `strong`. Cualquier otra etiqueta se quita y se conserva su texto.
@@ -113,7 +126,8 @@ El HTML se limpia **en el pipeline** con la librería estándar de Python (`html
   - Las URLs rotas `https://www.bilbao.eushttp://…` se reparan: se toma la última URL que contengan.
   - Todos los enlaces llevan `target="_blank" rel="noopener noreferrer"`.
 - Se quitan los párrafos vacíos y los `&nbsp;` sueltos, y se decodifican las entidades.
-- Se extraen las listas `enlaces[]` (url y texto) y `telefonos[]` (patrones españoles: `94 401 00 10`, `944204354`, `010`) para poder mostrar botones de acción.
+- El texto suelto fuera de párrafos o listas se envuelve en `<p>`.
+- Se extraen las listas `enlaces` (url y texto, **por idioma**, porque las URLs cambian: `idioma=c` / `idioma=e`) y `telefonos[]` (patrones españoles: `94 401 00 10`, `944204354`, `010`) para poder mostrar botones de acción.
 
 ### 3.6 Duplicados y eventos permanentes
 
@@ -165,10 +179,11 @@ Navegador
 
 ```
 python3 pipeline/build_data.py \
-  --es  <url|fichero> --eu <url|fichero> [--json <url|fichero>] \
+  --es  <url|fichero> --eu <url|fichero> [--json <url|fichero>] [--json-eu <url|fichero>] \
   --out site/data/agenda.json [--offline] [--today AAAA-MM-DD]
 ```
 
+- Sin argumentos, usa las URLs reales de los cuatro feeds. Con `--json ''` o `--json-eu ''` se omite esa fuente.
 - `--offline` no hace peticiones de geocodificación: usa solo `lugares.json` y la caché.
 - `--today` fija la fecha de referencia para los tests. Por defecto se usa la fecha de hoy en **Europe/Madrid**.
 - Antes de parsear, **se recortan los espacios y saltos iniciales**: un feed llegó con líneas en blanco antes de `<?xml`. El parseo debe ser tolerante a errores.
@@ -207,10 +222,11 @@ python3 pipeline/build_data.py \
     "hora_texto": "21:00",                                            // o null
     "hora_inicio": "21:00",                                           // o null
     "hora_fin": null,
+    "horas_dia": null,                                                // o {"2026-12-10": ["20:30"], "2026-12-11": ["19:30", "20:30"]}
     "gratuito": false,                                                // o null
     "idioma": "es",                                                   // es | eu | bilingue | null
     "descripcion_html": { "es": "<p>…</p>", "eu": "<p>…</p>" },       // o null
-    "enlaces": [{ "url": "https://…", "texto": "…" }],
+    "enlaces": { "es": [{ "url": "https://…", "texto": "…" }], "eu": [ … ] },
     "telefonos": ["944010010"],
     "organiza": { "es": "…", "eu": "…" },                             // o null
     "programa_url": null,
@@ -418,3 +434,8 @@ Al terminar cada fase, el agente **para, resume lo hecho y espera el OK** antes 
 | 2026-12-10 | Vistas Hoy / Mañana / Fin de semana, con nota sobre la limitación del feed |
 | 2026-12-10 | Mapa con Leaflet + OSM. Geocodificación con `lugares.json` curado, caché y Nominatim |
 | 2026-12-10 | Sin histórico |
+| 2026-12-10 | Fase 1: se añade el JSON EU como cuarta fuente opcional. Sus ids coinciden con los del XML EU y recupera los espacios de los títulos en euskera |
+| 2026-12-10 | Fase 1: las observaciones del XML vienen sin HTML. Se usa el HTML del JSON solo si su texto coincide exactamente con el del XML. Si no, se usa el texto del XML dividido en párrafos |
+| 2026-12-10 | Fase 1: `enlaces` pasa a ser bilingüe `{es, eu}`, porque las URLs cambian según el idioma |
+| 2026-12-10 | Fase 1: nuevo campo `horas_dia` para horarios distintos según el día («Día 10, 20:30. Día 11, 19:30/20:30») |
+| 2026-12-10 | Fase 1: el pipeline descarta los eventos terminados (`fin < hoy`) y ordena la salida por (permanente, hora, título) para que los cambios diarios se lean bien en git |
