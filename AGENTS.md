@@ -40,6 +40,9 @@ python3 pipeline/build_data.py --out site/data/agenda.json --offline
 # Tests del pipeline
 python3 -m unittest discover -s pipeline/tests -v
 
+# Actualizar los datos publicados (modo manual: el Ayuntamiento bloquea GitHub Actions)
+scripts/actualizar.sh            # no hace nada si ya se actualizó hoy; --forzar para repetir
+
 # Servir la web en local
 python3 -m http.server 8000 -d site   # → http://localhost:8000
 ```
