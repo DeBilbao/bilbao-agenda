@@ -217,8 +217,9 @@ El proyecto se ha desarrollado con agentes de IA siguiendo esas instrucciones, e
 
 ## Créditos y licencias
 
+- **Código y dibujos propios:** licencia [MIT](LICENSE). No cubre los datos ni los componentes de terceros, que mantienen sus licencias:
 - **Datos:** Ayuntamiento de Bilbao — Open Data, [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/). La web cita la fuente en el pie.
 - **Mapa:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Geocodificación con [Nominatim](https://nominatim.org/), con caché y como máximo una petición por segundo.
 - **[Leaflet](https://leafletjs.com) 1.9.4:** licencia BSD-2-Clause, en `site/vendor/leaflet/LICENSE`.
 - **Big Shoulders Display:** SIL Open Font License 1.1, en `site/fonts/OFL.txt`.
-- **Logo, iconos y skyline:** dibujos propios. No se usan el escudo, el logo ni la marca del Ayuntamiento.
+- **Logo, iconos y skyline:** dibujos propios (MIT). No se usan el escudo, el logo ni la marca del Ayuntamiento.
