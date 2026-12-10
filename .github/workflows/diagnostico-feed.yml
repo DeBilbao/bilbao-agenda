@@ -1,0 +1,31 @@
+# Diagnóstico temporal del HTTP 403 del feed desde GitHub Actions. Se borrará al cerrar fix/feed-403.
+name: Diagnóstico feed 403
+
+on:
+  push:
+    branches: [fix/feed-403]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Peticiones de prueba (una por caso)
+        env:
+          FEED: "https://www.bilbao.eus/cs/Satellite?c=Page&pageid=3000094681&idioma=es&pagename=Bilbaonet/Page/OD_obtenerAgendaMunicipal&formato=XML"
+          UA: "AgendaBilbao/1.0 (+https://github.com/DeBilbao/bilbao-agenda-claude)"
+        run: |
+          probe() {
+            echo "=== $1"
+            shift
+            curl -sS -o body.txt -D headers.txt -w "HTTP %{http_code} · %{size_download} bytes · %{time_total}s\n" --max-time 30 "$@" || true
+            grep -iE '^(server|via|x-|cf-|akamai|set-cookie|content-type)' headers.txt | cut -c1-160 || true
+            head -c 300 body.txt | tr '\n' ' '; echo; echo
+            sleep 3
+          }
+          probe "Feed ES · User-Agent del proyecto" -A "$UA" "$FEED"
+          probe "Feed ES · User-Agent por defecto de curl" "$FEED"
+          probe "Feed ES · User-Agent de Python urllib" -A "Python-urllib/3.12" "$FEED"
+          probe "Portada de bilbao.eus · User-Agent del proyecto" -A "$UA" "https://www.bilbao.eus/"
