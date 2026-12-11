@@ -3,8 +3,8 @@
 import { addDays, weekendDays } from './dates.js';
 
 export const CATEGORIES = [
-  'musica', 'teatro-danza', 'exposiciones', 'infantiles',
-  'cursos-talleres', 'conferencias', 'programas', 'otros',
+  'musica', 'teatro-danza', 'cine', 'exposiciones', 'festival', 'fiestas', 'bertsolarismo',
+  'infantiles', 'cursos-talleres', 'conferencias', 'programas', 'otros',
 ];
 export const EVENT_LANGS = ['es', 'eu', 'bilingue'];
 

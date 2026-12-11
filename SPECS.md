@@ -106,6 +106,17 @@ Cada `<evento>` trae: `tipo, titulo, direccion, lugar, organiza, fechaDesde, fec
 | `programas` | Programas | Programak |
 | `otros` | (cualquier otro valor) | — |
 
+**Fase 6:** categorías que solo llegan desde KulturKlik (mapeo de sus 16 tipos en `normalize.KK_TYPE_CATEGORY`):
+
+| slug | Tipos de KulturKlik | ES | EU |
+|---|---|---|---|
+| `cine` | 9 Cine y audiovisuales | Cine | Zinema |
+| `bertsolarismo` | 7 Bertsolarismo | Bertsolarismo | Bertsolaritza |
+| `fiestas` | 16 Fiestas | Fiestas | Jaiak |
+| `festival` | 13 Festival, y las entradas paraguas («Programa …» sin lugar) | Festivales | Jaialdiak |
+
+El resto: 1 → `musica`; 2 y 4 → `teatro-danza`; 3 → `exposiciones`; 5, 6 y 10 → `conferencias`; 11 → `cursos-talleres`; 14 → `infantiles`; 8 (Feria), 12 (Concurso) y 15 (Otro) → `otros`. `programas` solo llega desde el XML.
+
 Cada categoría tiene un color y un icono propios, definidos en el frontend. Los colores deben pasar el contraste AA en modo claro y en modo oscuro.
 
 ### 3.5 Descripciones (HTML)
@@ -569,3 +580,6 @@ Cada paso es pequeño, va con tests, y al cerrarlo el agente **para para que el 
 | 2026-12-11 | Fase 6, paso 2: tipos de KulturKlik mapeados de forma provisional a las categorías actuales (Concierto → música, Teatro y Danza → teatro-danza, etc.; Cine, Bertsolarismo, Feria, Concurso, Festival, Otro y Fiestas → otros) hasta el paso 3 |
 | 2026-12-11 | Fase 6, paso 2: los títulos de KulturKlik solo se limpian (estado, «Entradas», sufijo de fecha o de lugar entre paréntesis); no pasan por `clean_title`, que separaría «"…?"». Los idiomas VI, OO y VS se publican como null |
 | 2026-12-11 | Fase 6, paso 2: con las fixtures (hoy = 10-12), 12 eventos del XML emparejan con 19 de KulturKlik (2 débiles: Etzatik y la presentación de Bidebarrieta), 17 del XML se publican tal cual y salen 372 eventos. `agenda.json` pasa de 26 KB a 1,96 MB (437 KB con gzip): no se publica hasta partirlo (paso 4). Solo 68 eventos tienen coordenadas: hay que ampliar los alias de `lugares.json` con los lugares de KulturKlik |
+| 2026-12-11 | Fase 6, paso 3: mapeo de los 16 tipos de KulturKlik (tabla en §3.4). Feria, Concurso y Otro van a `otros`: la feria de publicaciones BALA no es una fiesta. Las entradas que empiezan por «Programa» / «Egitaraua» y no traen lugar son `festival`, salvo las de tipo Fiestas (Santo Tomás). Con las fixtures, `otros` baja de 75 a 38 eventos |
+| 2026-12-11 | Fase 6, paso 3: colores nuevos, con el mismo tono en claro / oscuro: cine sepia `#6b3724` / `#cf9681`, bertsolarismo oliva `#4e6024` / `#d5e3b5`, fiestas dorado `#7b730a` / `#f2e85f`, festival ciruela `#60245a` / `#f25fe3`. Elegidos para maximizar la diferencia con los existentes (ΔE mínimo de la paleta: 24 en claro, 25 en oscuro, igual que antes). Iconos de dibujo propio: película, bocadillo con versos, banderines y carpa |
+| 2026-12-11 | Fase 6, paso 3: `test_categories.py` comprueba que cada categoría del pipeline tiene chip, color en los tres bloques del CSS, icono y texto es/eu, y que todos los colores pasan AA: 4,5:1 sobre la tarjeta (texto de categoría, número del marcador) y 3:1 sobre el chip activo (icono y ✓). La validación de `agenda.json` rechaza categorías desconocidas |

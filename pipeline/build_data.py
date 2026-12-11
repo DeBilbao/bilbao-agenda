@@ -29,8 +29,8 @@ from geocode import Geocoder, in_bilbao  # noqa: E402
 import kulturklik  # noqa: E402
 from match import match_events, match_sources  # noqa: E402
 from normalize import (  # noqa: E402
+    ALL_CATEGORIES,
     FALLBACK_CATEGORY,
-    KK_TYPE_CATEGORY,
     category_slug,
     clean_address,
     clean_district,
@@ -40,6 +40,7 @@ from normalize import (  # noqa: E402
     extract_phones,
     fold,
     html_to_text,
+    kk_category,
     kk_free,
     kk_language,
     observations_html,
@@ -233,10 +234,7 @@ def build_kk_event(item: dict, report: Report) -> dict | None:
     if not title_es and not title_eu:
         return None
 
-    type_code = _int(item.get("type"))
-    category = KK_TYPE_CATEGORY.get(type_code) if type_code is not None else None
-    if category is None:
-        category = FALLBACK_CATEGORY
+    category = kk_category(_int(item.get("type")), item.get("nameEs"), place_es)
 
     desc_es, links_es = sanitize_html(item.get("descriptionEs"))
     desc_eu, links_eu = sanitize_html(item.get("descriptionEu"))
@@ -406,6 +404,8 @@ def validate_agenda(agenda: dict) -> list[str]:
             errors.append(f"{eid}: «enlaces» debe ser {{es: [...], eu: [...]}}")
         if not event.get("titulo"):
             errors.append(f"{eid}: sin título")
+        if event.get("categoria") not in ALL_CATEGORIES:
+            errors.append(f"{eid}: categoría desconocida «{event.get('categoria')}»")
         for name in ("inicio", "fin"):
             try:
                 date.fromisoformat(event.get(name, ""))

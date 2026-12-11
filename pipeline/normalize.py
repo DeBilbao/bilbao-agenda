@@ -402,8 +402,11 @@ def extract_phones(text: str) -> list[str]:
 
 # --- KulturKlik (SPECS §7.1.2) -------------------------------------------------
 
-# Mapeo provisional de los tipos de KulturKlik a las categorías actuales. El
-# mapeo definitivo (con cine, bertsolarismo, fiestas y festival) es el paso 3.
+# Categorías nuevas de la fase 6 (solo llegan desde KulturKlik). Orden de la interfaz en site/js/filters.js.
+KK_ONLY_CATEGORIES = ("cine", "bertsolarismo", "fiestas", "festival")
+ALL_CATEGORIES = (*CATEGORIES, *KK_ONLY_CATEGORIES, FALLBACK_CATEGORY)
+
+# Tipos de KulturKlik (/eventType) → categoría (SPECS §7.1.4, paso 3)
 KK_TYPE_CATEGORY: dict[int, str] = {
     1: "musica",           # Concierto
     2: "teatro-danza",     # Teatro
@@ -411,10 +414,29 @@ KK_TYPE_CATEGORY: dict[int, str] = {
     4: "teatro-danza",     # Danza
     5: "conferencias",     # Presentación
     6: "conferencias",     # Conferencia
+    7: "bertsolarismo",    # Bertsolarismo
+    8: "otros",            # Feria (de publicaciones, mercado de Navidad…)
+    9: "cine",             # Cine y audiovisuales
     10: "conferencias",    # Eventos/jornadas
     11: "cursos-talleres",  # Formación
+    12: "otros",           # Concurso
+    13: "festival",        # Festival
     14: "infantiles",      # Actividad infantil
+    15: "otros",           # Otro
+    16: "fiestas",         # Fiestas
 }
+
+_UMBRELLA_RE = re.compile(r"^\s*(programa|egitaraua)\b", re.IGNORECASE)
+
+
+def kk_category(type_code: int | None, title: str | None, place: str | None) -> str:
+    """Categoría de un evento de KulturKlik. Las entradas paraguas sin lugar
+    («Programa Gaztejazz Bilbon 2026») son un festival, no un evento suelto."""
+    category = KK_TYPE_CATEGORY.get(type_code, FALLBACK_CATEGORY) if type_code is not None else FALLBACK_CATEGORY
+    if not place and category != "fiestas" and _UMBRELLA_RE.match(title or ""):
+        return "festival"
+    return category
+
 
 _STATUS_RE = re.compile(
     r"^\s*\(\s*(aplazad[oa]|atzeratuta|cancelad[oa]|suspendid[oa]|bertan\s+behera)\s*\)\s*", re.IGNORECASE)
