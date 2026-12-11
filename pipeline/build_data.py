@@ -102,6 +102,7 @@ class Report:
     kk_published: int = 0
     matches: list[tuple[str, list[str]]] = field(default_factory=list)  # título XML → títulos KulturKlik
     municipal_only: list[str] = field(default_factory=list)
+    saved_municipal: tuple[str, int, int] | None = None  # feed ES caído: (fecha, reutilizados, terminados)
     warnings: list[str] = field(default_factory=list)
 
     def lines(self) -> list[str]:
@@ -126,6 +127,10 @@ class Report:
             out += [f"  - «{m}» → {' · '.join(f'«{k}»' for k in kk)}" for m, kk in self.matches]
             out.append(f"- Solo en el XML (se publican tal cual): {len(self.municipal_only)}")
             out += [f"  - «{m}»" for m in self.municipal_only]
+        if self.saved_municipal:
+            day, kept, expired = self.saved_municipal
+            out.append(f"- ⚠️ Sin feed municipal: se reutilizan {kept} eventos municipales de la publicación "
+                       f"del {day} ({expired} terminados descartados)")
         out += [f"- ⚠️ {w}" for w in self.warnings]
         return out
 
@@ -308,6 +313,41 @@ def merge_sources(municipal: list[dict], kk_events: list[dict], report: Report) 
     return merged + kk_events
 
 
+# --- Respaldo si el feed municipal no responde (SPECS §12) ---------------------
+
+MAX_SAVED_DAYS = 7  # más antiguos, los eventos municipales guardados no se reutilizan
+_MUNICIPAL_EXTRAS = ("ficha_url", "direccion", "lugar", "distrito")
+
+
+@dataclass
+class SavedMunicipal:
+    """Lo que aportó el XML municipal en la última publicación."""
+    day: str                       # fecha del feed municipal de esa publicación
+    events: list[dict]             # eventos solo municipales, sin los terminados
+    extras: dict[str, dict]        # id KulturKlik → datos que le añadió el XML (ficha, lugar…)
+
+
+def saved_municipal(out: Path, today: date, report: Report) -> SavedMunicipal | None:
+    """Recupera los eventos municipales de la publicación anterior, si es reciente."""
+    try:
+        previous = load_agenda(out)
+        day = previous.get("fecha_ayuntamiento", previous["fecha_feed"])
+        age = (today - date.fromisoformat(day)).days if day else None
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        report.warnings.append(f"No se pueden reutilizar los eventos municipales anteriores ({exc}): solo KulturKlik")
+        return None
+    if age is None or age > MAX_SAVED_DAYS:
+        report.warnings.append(f"Los eventos municipales guardados son del {day}, de hace más de "
+                               f"{MAX_SAVED_DAYS} días: solo KulturKlik")
+        return None
+    municipal = [e for e in previous["eventos"] if e.get("fuente") == "ayuntamiento"]
+    events = [e for e in municipal if e["fin"] >= today.isoformat()]
+    extras = {e["id"]: {k: e.get(k) for k in _MUNICIPAL_EXTRAS}
+              for e in previous["eventos"] if e.get("fuente") == "kulturklik" and e.get("ficha_url")}
+    report.saved_municipal = (day, len(events), len(municipal) - len(events))
+    return SavedMunicipal(day, events, extras)
+
+
 def _sort_key(event: dict) -> tuple:
     return (event["permanente"], event["hora_inicio"] or "99:99", fold(event["titulo"]["es"] if event["titulo"] else ""), event["id"])
 
@@ -322,6 +362,7 @@ def build_agenda(
     report: Report,
     geocoder: Geocoder | None = None,
     kk_items: list[dict] | None = None,
+    saved: SavedMunicipal | None = None,
 ) -> dict:
     report.total_es = len(es_events)
     pairs = match_events(es_events, eu_events) if eu_events else [None] * len(es_events)
@@ -348,11 +389,17 @@ def build_agenda(
             continue
         seen.add(key)
         events.append(event)
+    if saved:
+        events += saved.events
 
     sources = [SOURCE_INFO]
     if kk_items is not None:
         report.kk_in_window = len(kk_items)
         kk_events = [e for e in (build_kk_event(item, report) for item in kk_items) if e]
+        if saved:  # lo que el XML añadió a estos eventos en la publicación anterior
+            for kk in kk_events:
+                for key, value in saved.extras.get(kk["id"], {}).items():
+                    kk[key] = kk[key] or value
         events = merge_sources(events, kk_events, report)
         sources = [KK_SOURCE_INFO, SOURCE_INFO]
 
@@ -370,6 +417,9 @@ def build_agenda(
         "version": SCHEMA_VERSION,
         "generado": now.isoformat(timespec="seconds"),
         "fecha_feed": today.isoformat(),
+        # Fecha del XML municipal usado: la de hoy, la de la publicación anterior si hoy no ha
+        # respondido (eventos reutilizados) o null si no hay eventos municipales.
+        "fecha_ayuntamiento": saved.day if saved else (today.isoformat() if es_events else None),
         "fuente": SOURCE_INFO,  # se mantiene por compatibilidad con el frontend actual
         "fuentes": sources,
         "eventos": events,
@@ -388,6 +438,12 @@ def validate_agenda(agenda: dict) -> list[str]:
     for key in ("version", "generado", "fecha_feed", "fuente", "eventos"):
         if key not in agenda:
             errors.append(f"falta la clave raíz «{key}»")
+    municipal_day = agenda.get("fecha_ayuntamiento")
+    if municipal_day is not None:
+        try:
+            date.fromisoformat(municipal_day)
+        except (TypeError, ValueError):
+            errors.append("«fecha_ayuntamiento» debe ser null o AAAA-MM-DD")
     ids: set[str] = set()
     for event in agenda.get("eventos", []):
         eid = event.get("id", "?")
@@ -509,7 +565,10 @@ def _load_optional(location: str | None, parser, label: str, report: Report):
 
 
 def _write_summary(report: Report, ok: bool) -> None:
-    lines = ["## Agenda Bilbao — datos", "", "✅ Publicado" if ok else "❌ No publicado", "", *report.lines()]
+    status = "❌ No publicado"
+    if ok:
+        status = "✅ Publicado" + (" (sin el feed municipal de hoy)" if report.total_es == 0 else "")
+    lines = ["## Agenda Bilbao — datos", "", status, "", *report.lines()]
     print("\n".join(lines), file=sys.stderr)
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
@@ -538,18 +597,22 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         es_events = parse_xml_events(read_source(args.es))
+        if not es_events:
+            raise SourceError("no trae eventos")
     except SourceError as exc:
         report.warnings.append(f"Feed ES: {exc}")
-        _write_summary(report, ok=False)
-        return 1
-    if not es_events:
-        report.warnings.append("El feed ES no trae eventos")
-        _write_summary(report, ok=False)
-        return 1
+        if not args.kulturklik:  # sin KulturKlik no hay nada que publicar
+            _write_summary(report, ok=False)
+            return 1
+        es_events = []
 
-    eu_events = _load_optional(args.eu, parse_xml_events, "Feed EU", report) or []
-    extras_es = _load_optional(args.json, parse_json_extras, "JSON ES", report) or {}
-    extras_eu = _load_optional(args.json_eu, parse_json_extras, "JSON EU", report) or {}
+    eu_events: list[dict] = []
+    extras_es: dict = {}
+    extras_eu: dict = {}
+    if es_events:
+        eu_events = _load_optional(args.eu, parse_xml_events, "Feed EU", report) or []
+        extras_es = _load_optional(args.json, parse_json_extras, "JSON ES", report) or {}
+        extras_eu = _load_optional(args.json_eu, parse_json_extras, "JSON EU", report) or {}
 
     kk_items = None
     if args.kulturklik:
@@ -570,7 +633,9 @@ def main(argv: list[str] | None = None) -> int:
         report.warnings.append(f"Geocodificación desactivada: {exc}")
         geocoder = None
 
-    agenda = build_agenda(es_events, eu_events, extras_es, extras_eu, today, now, report, geocoder, kk_items)
+    # Feed ES caído (y KulturKlik bien): se reutilizan los eventos municipales de la última publicación
+    saved = saved_municipal(Path(args.out), today, report) if not es_events else None
+    agenda = build_agenda(es_events, eu_events, extras_es, extras_eu, today, now, report, geocoder, kk_items, saved)
     errors = validate_agenda(agenda)
     if errors or not agenda["eventos"]:
         report.warnings += errors or ["Ningún evento válido tras normalizar"]

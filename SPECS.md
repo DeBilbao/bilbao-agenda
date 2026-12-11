@@ -264,6 +264,7 @@ El pipeline escribe primero las fichas, después el índice y al final borra las
 ```
 
 Con KulturKlik, la raíz añade `"fuentes": [ {KulturKlik}, {Ayuntamiento} ]`. `fuente` se mantiene mientras el frontend la necesite.
+La raíz lleva también `"fecha_ayuntamiento"`: la fecha del XML municipal usado. Es la de hoy; si hoy el feed no ha respondido, la de la publicación cuyos eventos municipales se reutilizan; o `null` si no hay eventos municipales.
 
 ### 4.5 Geocodificación y mapa
 
@@ -595,3 +596,4 @@ Cada paso es pequeño, va con tests, y al cerrarlo el agente **para para que el 
 | 2026-12-11 | Fase 6, paso 4: la ficha se pinta en dos tiempos: al abrirla, con los datos del índice; al llegar `eventos/<id>.json`, se rellena la zona `.detail__more` (acciones, descripción, organizador, enlaces) y se devuelve el foco al botón donde estaba. Si falla, aviso con «Reintentar». Si el índice trae las fichas dentro (formato 1, quizá guardado sin conexión), se usan sin descargar |
 | 2026-12-11 | Fase 6, paso 4: el service worker (`VERSION` v3) trata las fichas como `agenda.json` (primero la red; sin conexión, la copia guardada). Sin conexión solo se ven las fichas ya abiertas. Al llegar un índice nuevo borra de la caché las fichas de eventos que ya no están. `actualizar.sh` añade `site/data` entero con `git add -A` (fichas nuevas y borradas) |
 | 2026-12-11 | `lugares.json` crece con los lugares de KulturKlik: 41 lugares nuevos y alias para Kafe Antzokia, Santana 27 e Itsasmuseum, con las coordenadas que da OpenStreetMap (Nominatim, buscando el nombre del lugar dentro de Bilbao; elemento OSM y dirección en cada entrada). Solo se han añadido los que coinciden sin duda; los que tienen un resultado dudoso o ninguno se quedan sin coordenadas hasta revisarlos a mano. El distrito de Irala es «Rekalde» (no aparecía hasta ahora en el feed) |
+| 2026-12-11 | Feed municipal caído (503 durante horas el 11-12) y KulturKlik bien: se publica igualmente, decisión del usuario. Se usan KulturKlik y los eventos municipales de la última publicación, quitando los terminados, y los eventos de KulturKlik conservan la ficha, el lugar y el distrito que les había añadido el XML. Si esa publicación tiene más de 7 días, o no existe, se publica solo KulturKlik. Si falla KulturKlik, no se publica nada, como antes. La raíz guarda `fecha_ayuntamiento`. `actualizar.sh` vuelve a intentarlo, aunque ya se haya publicado hoy, si los datos municipales no son de hoy. Sustituye a la regla del paso 2 de que sin XML no se publica |
