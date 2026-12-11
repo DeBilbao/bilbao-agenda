@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "generado": "2026-12-11T09:00:05+01:00",
  "fecha_feed": "2026-12-11",
  "fuente": {
@@ -29,24 +29,13 @@
    "horas_dia": null,
    "gratuito": true,
    "idioma": "bilingue",
-   "descripcion_html": {
-    "es": "<p>La <strong>Red de Caminantes</strong> es un programa de promoción de la salud que se ofrece de una manera abierta a todos los bilbaínos y bilbaínas a partir de 18 años que deseen incorporar hábitos más saludables a su vida cotidiana.</p><p>Los caminantes serán guiados por un monitor/dinamizador que ajustará el ritmo y la intensidad de la marcha a la capacidad física de los participantes cada día.</p><p>Los/as ciudadanos/as que deseen participar no necesitan inscribirse. Tan sólo tendrán que personarse en la fecha y lugar indicados en el calendario mensual.</p>",
-    "eu": "<p><strong>Ibiltarien Sarea</strong>, bizitza osasuntsu bizi nahi duten 18 urtetik gorako bilbotarrentzako osasun sustapeneko programa bat da.</p><p>Begirale batek,ibiltarien gaitasunaren arabera, ibilaldiaren erritmoa eta intentsitatea markatuko du, bere laguntza eskainiz ibilaldi osoan.</p><p>Ez da beharrezkoa aldez aurretik izena ematea, egutegian agertzen den leku eta orduan egotearekin nahikoa da.</p>"
-   },
-   "enlaces": {
-    "es": [],
-    "eu": []
-   },
-   "telefonos": [],
    "organiza": {
     "es": "Área de Salud y Consumo",
     "eu": "Osasun eta Kontsumo Saila"
    },
-   "programa_url": "http://www.bilbao.net/cs/Satellite?blobcol=urldata&blobheader=application%2Fpdf&blobheadername1=Content-disposition&blobheadername2=pragma&blobheadervalue1=attachment%3B+filename%3Dred_caminantes_diciembre2026.pdf&blobheadervalue2=public&blobkey=id&blobtable=MungoBlobs&blobwhere=1274422218238&ssbinary=true",
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251758024&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251758712&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279251711976",
@@ -69,18 +58,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "es",
-   "descripcion_html": null,
-   "enlaces": {
-    "es": [],
-    "eu": []
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251711976&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251713164&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279251715493",
@@ -106,18 +87,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "es",
-   "descripcion_html": null,
-   "enlaces": {
-    "es": [],
-    "eu": []
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251715493&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251716335&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279251718639",
@@ -148,18 +121,10 @@
    },
    "gratuito": false,
    "idioma": "es",
-   "descripcion_html": null,
-   "enlaces": {
-    "es": [],
-    "eu": []
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251718639&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251718879&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279251644160",
@@ -191,31 +156,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "es",
-   "descripcion_html": {
-    "es": "<p><a href=\"https://www.teatroarriaga.eus/programacion/the-book-of-mormon/\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.teatroarriaga.eus/programacion/the-book-of-mormon/</a></p>",
-    "eu": "<p><a href=\"https://www.teatroarriaga.eus/programacion/the-book-of-mormon/\" target=\"_blank\" rel=\"noopener noreferrer\">https://www.teatroarriaga.eus/programacion/the-book-of-mormon/</a></p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/",
-      "texto": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/"
-     }
-    ],
-    "eu": [
-     {
-      "url": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/",
-      "texto": "https://www.teatroarriaga.eus/programacion/the-book-of-mormon/"
-     }
-    ]
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251644160&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251644398&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246021590",
@@ -247,31 +191,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "bilingue",
-   "descripcion_html": {
-    "es": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
-    "eu": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ]
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246021590&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246022168&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246024448",
@@ -303,31 +226,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "bilingue",
-   "descripcion_html": {
-    "es": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
-    "eu": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ]
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246024448&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246024789&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246096311",
@@ -353,31 +255,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "es",
-   "descripcion_html": {
-    "es": "<p><a href=\"http://www.elespiritudelaalhondiga.es\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.elespiritudelaalhondiga.es</a></p>",
-    "eu": "<p><a href=\"http://www.elespiritudelaalhondiga.es\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.elespiritudelaalhondiga.es</a></p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.elespiritudelaalhondiga.es",
-      "texto": "http://www.elespiritudelaalhondiga.es"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.elespiritudelaalhondiga.es",
-      "texto": "http://www.elespiritudelaalhondiga.es"
-     }
-    ]
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246096311&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246097045&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246060227",
@@ -409,31 +290,10 @@
    "horas_dia": null,
    "gratuito": true,
    "idioma": "eu",
-   "descripcion_html": {
-    "es": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
-    "eu": "<p><a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ]
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246060227&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246060420&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246059050",
@@ -465,33 +325,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "eu",
-   "descripcion_html": {
-    "es": "<p>Ostiraletan, larunbatetan eta igandeetan / Viernes, sábado y domingos</p><p>94 608 55 00 -- <a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>",
-    "eu": "<p>Ostiraletan, larunbatetan eta igandeetan / Viernes, sábado y domingos</p><p>94 608 55 00 -- <a href=\"http://www.itsasmuseum.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.itsasmuseum.eus</a></p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.itsasmuseum.eus",
-      "texto": "http://www.itsasmuseum.eus"
-     }
-    ]
-   },
-   "telefonos": [
-    "946085500"
-   ],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246059050&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246059239&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279249496547",
@@ -523,31 +360,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "es",
-   "descripcion_html": {
-    "es": "<p><a href=\"http://www.alkarcontemporary.com\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.alkarcontemporary.com</a></p>",
-    "eu": "<p><a href=\"http://www.alkarcontemporary.com\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.alkarcontemporary.com</a></p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.alkarcontemporary.com",
-      "texto": "http://www.alkarcontemporary.com"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.alkarcontemporary.com",
-      "texto": "http://www.alkarcontemporary.com"
-     }
-    ]
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249496547&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249497271&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246054046",
@@ -576,24 +392,10 @@
    "horas_dia": null,
    "gratuito": true,
    "idioma": "eu",
-   "descripcion_html": {
-    "es": "<p>Primer sábado del mes en castellano, 10:00.</p><p>Euskarazko taldeekin adostuko da data eta ordua.</p><p>Informazioa + Erreserbak: 94 401 00 10 / 010</p>",
-    "eu": "<p>Primer sábado del mes en castellano, 10:00.</p><p>Euskarazko taldeekin adostuko da data eta ordua.</p><p>Informazioa + Erreserbak: 94 401 00 10 / 010</p>"
-   },
-   "enlaces": {
-    "es": [],
-    "eu": []
-   },
-   "telefonos": [
-    "944010010",
-    "010"
-   ],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054046&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054194&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246094197",
@@ -622,33 +424,10 @@
    "horas_dia": null,
    "gratuito": true,
    "idioma": "eu",
-   "descripcion_html": {
-    "es": "<p>- Euskeraz: astelehenetan, ostegunetan eta larunbatetan.<br>- En castellano: martes, miércoles y sábados.</p><p><a href=\"http://www.euskararenetxea.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.euskararenetxea.eus</a> -- 94 402 80 81</p>",
-    "eu": "<p>- Euskeraz: astelehenetan, ostegunetan eta larunbatetan.<br>- En castellano: martes, miércoles y sábados.</p><p><a href=\"http://www.euskararenetxea.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.euskararenetxea.eus</a> -- 94 402 80 81</p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.euskararenetxea.eus",
-      "texto": "http://www.euskararenetxea.eus"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.euskararenetxea.eus",
-      "texto": "http://www.euskararenetxea.eus"
-     }
-    ]
-   },
-   "telefonos": [
-    "944028081"
-   ],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246094197&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246094434&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279249493112",
@@ -680,18 +459,10 @@
    "horas_dia": null,
    "gratuito": false,
    "idioma": "es",
-   "descripcion_html": null,
-   "enlaces": {
-    "es": [],
-    "eu": []
-   },
-   "telefonos": [],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249493112&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279249493505&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "1279246054416",
@@ -720,33 +491,17 @@
    "horas_dia": null,
    "gratuito": true,
    "idioma": "eu",
-   "descripcion_html": {
-    "es": "<p>Erreserbak / Reservas:</p><p><a href=\"http://www.bilbao.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.bilbao.eus</a></p><p>944204354</p>",
-    "eu": "<p>Erreserbak:</p><p><a href=\"http://www.bilbao.eus\" target=\"_blank\" rel=\"noopener noreferrer\">http://www.bilbao.eus</a></p><p>944204354</p>"
-   },
-   "enlaces": {
-    "es": [
-     {
-      "url": "http://www.bilbao.eus",
-      "texto": "http://www.bilbao.eus"
-     }
-    ],
-    "eu": [
-     {
-      "url": "http://www.bilbao.eus",
-      "texto": "http://www.bilbao.eus"
-     }
-    ]
-   },
-   "telefonos": [
-    "944204354"
-   ],
    "organiza": null,
-   "programa_url": null,
-   "ficha_url": {
-    "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054416&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
-    "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279246054578&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
-   }
+   "estado": null,
+   "precio": null,
+   "fuente": "ayuntamiento"
+  }
+ ],
+ "fuentes": [
+  {
+   "nombre": "Ayuntamiento de Bilbao — Open Data",
+   "url": "https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural",
+   "licencia": "CC BY 3.0 ES"
   }
  ]
 }
