@@ -1,7 +1,8 @@
 {
  "version": 2,
- "generado": "2026-12-11T10:56:20+01:00",
+ "generado": "2026-12-11T13:01:20+01:00",
  "fecha_feed": "2026-12-11",
+ "fecha_ayuntamiento": "2026-12-11",
  "fuente": {
   "nombre": "Ayuntamiento de Bilbao — Open Data",
   "url": "https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural",
@@ -123,8 +124,11 @@
     "eu": "ANTI liburudenda"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.258,
+    -2.92796
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -155,8 +159,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-13",
    "permanente": false,
@@ -187,8 +194,11 @@
     "eu": "Bilboko Liburutegia (San Frantzisko)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25628,
+    -2.92654
+   ],
    "inicio": "2026-12-01",
    "fin": "2026-12-15",
    "permanente": false,
@@ -219,8 +229,11 @@
     "eu": "Bilboko Liburutegia (Ibaialde)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24221,
+    -2.92453
+   ],
    "inicio": "2026-12-07",
    "fin": "2026-12-14",
    "permanente": false,
@@ -251,8 +264,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-03",
    "permanente": false,
@@ -283,8 +299,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-26",
    "fin": "2026-12-30",
    "permanente": false,
@@ -315,8 +334,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-28",
    "fin": "2027-01-04",
    "permanente": false,
@@ -376,8 +398,11 @@
     "eu": "Rekalde Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26452,
+    -2.93457
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -443,8 +468,11 @@
     "eu": "Bilboko Liburutegia (Deusto)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.2723,
+    -2.95052
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -609,8 +637,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -670,8 +701,11 @@
     "eu": "La Floresta Parkea"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24716,
+    -2.93041
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -705,8 +739,11 @@
     "eu": "La Floresta Parkea"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24716,
+    -2.93041
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -740,8 +777,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-27",
    "fin": "2026-12-27",
    "permanente": false,
@@ -775,8 +815,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-02",
    "permanente": false,
@@ -810,8 +853,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-26",
    "fin": "2026-12-26",
    "permanente": false,
@@ -845,8 +891,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-29",
    "fin": "2026-12-29",
    "permanente": false,
@@ -880,8 +929,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-28",
    "fin": "2026-12-28",
    "permanente": false,
@@ -915,8 +967,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-30",
    "fin": "2026-12-30",
    "permanente": false,
@@ -950,8 +1005,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2027-01-03",
    "fin": "2027-01-03",
    "permanente": false,
@@ -985,8 +1043,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -1055,8 +1116,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -1116,8 +1180,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-27",
    "fin": "2026-12-27",
    "permanente": false,
@@ -1148,8 +1215,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-13",
    "fin": "2026-12-13",
    "permanente": false,
@@ -1218,8 +1288,11 @@
     "eu": "La Floresta Parkea"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24716,
+    -2.93041
+   ],
    "inicio": "2026-12-21",
    "fin": "2026-12-21",
    "permanente": false,
@@ -1289,7 +1362,10 @@
    },
    "direccion": null,
    "distrito": "Ibaiondo",
-   "coords": null,
+   "coords": [
+    43.2596,
+    -2.92196
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -1349,8 +1425,11 @@
     "eu": "La Floresta Parkea"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24716,
+    -2.93041
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -1384,8 +1463,11 @@
     "eu": "La Floresta Parkea"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24716,
+    -2.93041
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -1419,8 +1501,11 @@
     "eu": "Sociedad Filarmónica de Bilbao"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2633,
+    -2.93334
+   ],
    "inicio": "2027-01-09",
    "fin": "2027-01-09",
    "permanente": false,
@@ -1451,8 +1536,11 @@
     "eu": "Sociedad Filarmónica de Bilbao"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2633,
+    -2.93334
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -1483,8 +1571,11 @@
     "eu": "Sociedad Filarmónica de Bilbao"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2633,
+    -2.93334
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -1605,8 +1696,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-22",
    "fin": "2026-12-22",
    "permanente": false,
@@ -1774,8 +1868,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -1806,8 +1903,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -1864,8 +1964,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -1931,8 +2034,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-06",
    "fin": "2027-01-06",
    "permanente": false,
@@ -1995,8 +2101,11 @@
     "eu": "Bilboko Liburutegia (San Frantzisko)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25628,
+    -2.92654
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -2027,8 +2136,11 @@
     "eu": "Bilboko Liburutegia (Ibaialde)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24221,
+    -2.92453
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -2062,8 +2174,11 @@
     "eu": "Bilboko Liburutegia (Ibaialde)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.24221,
+    -2.92453
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -2167,8 +2282,11 @@
     "eu": "Bilboko Liburutegia (Basurtu)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.2567,
+    -2.94909
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -2237,8 +2355,11 @@
     "eu": "Basurtoko Udaltegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.259,
+    -2.94875
+   ],
    "inicio": "2026-12-24",
    "fin": "2026-12-24",
    "permanente": false,
@@ -2310,8 +2431,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-10",
    "fin": "2027-01-10",
    "permanente": false,
@@ -2345,8 +2469,11 @@
     "eu": "Bizkaiko Foru Liburutegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26149,
+    -2.93234
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -2377,8 +2504,11 @@
     "eu": "Bizkaiko Foru Liburutegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26149,
+    -2.93234
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -2409,8 +2539,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -2502,8 +2635,11 @@
     "eu": "Bilboko Liburutegia (Deusto)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.2723,
+    -2.95052
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -2566,8 +2702,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-23",
    "fin": "2026-12-23",
    "permanente": false,
@@ -2598,8 +2737,11 @@
     "eu": "Bilboko Liburutegia (Castaños)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Uribarri",
+   "coords": [
+    43.26818,
+    -2.92658
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -2659,8 +2801,11 @@
     "eu": "LA PERRERA"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.25659,
+    -2.94914
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -2691,8 +2836,11 @@
     "eu": "Bilboko Liburutegia (Irala)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Rekalde",
+   "coords": [
+    43.25104,
+    -2.93522
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -2723,8 +2871,11 @@
     "eu": "Bilboko Liburutegia (Castaños)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Uribarri",
+   "coords": [
+    43.26818,
+    -2.92658
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -2755,8 +2906,11 @@
     "eu": "Bilboko Liburutegia (Zabala)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25383,
+    -2.93198
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -2787,8 +2941,11 @@
     "eu": "Bilboko Liburutegia (Zorrotza)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.27743,
+    -2.97491
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -2819,8 +2976,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -2883,8 +3043,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -2950,8 +3113,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-09",
    "fin": "2027-01-09",
    "permanente": false,
@@ -2985,8 +3151,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-15",
    "fin": "2026-12-15",
    "permanente": false,
@@ -3049,8 +3218,11 @@
     "eu": "Levante Plaza (San Inazio)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.28161,
+    -2.96201
+   ],
    "inicio": "2026-12-21",
    "fin": "2026-12-21",
    "permanente": false,
@@ -3084,8 +3256,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-06",
    "fin": "2027-01-06",
    "permanente": false,
@@ -3116,8 +3291,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-03",
    "permanente": false,
@@ -3151,8 +3329,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-27",
    "fin": "2026-12-28",
    "permanente": false,
@@ -3186,8 +3367,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-30",
    "fin": "2026-12-30",
    "permanente": false,
@@ -3221,8 +3405,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-29",
    "fin": "2026-12-29",
    "permanente": false,
@@ -3256,8 +3443,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-13",
    "fin": "2026-12-13",
    "permanente": false,
@@ -3291,8 +3481,11 @@
     "eu": "Ibaiondoko Udaltegia (Yohn Jauregia - La Bolsa)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25764,
+    -2.92523
+   ],
    "inicio": "2026-12-15",
    "fin": "2026-12-15",
    "permanente": false,
@@ -3361,8 +3554,11 @@
     "eu": "Juan Crisóstomo de Arriaga Musika Kontserbatorioa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.27517,
+    -2.95805
+   ],
    "inicio": "2026-12-14",
    "fin": "2026-12-14",
    "permanente": false,
@@ -3393,8 +3589,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-29",
    "fin": "2026-12-29",
    "permanente": false,
@@ -3428,8 +3627,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-09",
    "fin": "2027-01-10",
    "permanente": false,
@@ -3489,8 +3691,11 @@
     "eu": "Sociedad Filarmónica de Bilbao"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2633,
+    -2.93334
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-02",
    "permanente": false,
@@ -3521,8 +3726,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -3710,8 +3918,11 @@
     "eu": "Pabellón 6 Gazte Konpainiaren egoitza"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26733,
+    -2.96045
+   ],
    "inicio": "2026-12-13",
    "fin": "2026-12-13",
    "permanente": false,
@@ -3745,8 +3956,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-14",
    "fin": "2026-12-14",
    "permanente": false,
@@ -3867,8 +4081,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-27",
    "fin": "2026-12-27",
    "permanente": false,
@@ -3970,7 +4187,10 @@
     "eu": "Bizkaia Aretoa (EHU). Abandoibarra, 3"
    },
    "distrito": "Abando",
-   "coords": null,
+   "coords": [
+    43.26857,
+    -2.93781
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -4132,8 +4352,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -4164,8 +4387,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-27",
    "fin": "2026-12-27",
    "permanente": false,
@@ -4199,7 +4425,7 @@
     "es": "Avenida Abandoibarra 4 48011 Bilbao",
     "eu": "Etorbidea Abandoibarra 4 48011 Bilbao"
    },
-   "distrito": null,
+   "distrito": "Abando",
    "coords": [
     43.26703,
     -2.94428
@@ -4234,8 +4460,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-20",
    "fin": "2026-12-20",
    "permanente": false,
@@ -4266,8 +4495,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-28",
    "fin": "2026-12-28",
    "permanente": false,
@@ -4298,8 +4530,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2027-01-09",
    "fin": "2027-01-09",
    "permanente": false,
@@ -4330,8 +4565,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -4398,7 +4636,10 @@
    },
    "direccion": null,
    "distrito": "Ibaiondo",
-   "coords": null,
+   "coords": [
+    43.2596,
+    -2.92196
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -4461,8 +4702,11 @@
     "eu": "La Fundición"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26965,
+    -2.94266
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -4493,8 +4737,11 @@
     "eu": "BBK Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26189,
+    -2.93082
+   ],
    "inicio": "2026-12-11",
    "fin": "2027-01-03",
    "permanente": false,
@@ -4525,8 +4772,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-07",
    "fin": "2027-01-07",
    "permanente": false,
@@ -4598,8 +4848,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-13",
    "permanente": false,
@@ -4656,8 +4909,11 @@
     "eu": "Pabellón 6 Gazte Konpainiaren egoitza"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26733,
+    -2.96045
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -4688,8 +4944,11 @@
     "eu": "Pabellón 6 Gazte Konpainiaren egoitza"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26733,
+    -2.96045
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -4752,8 +5011,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-30",
    "fin": "2026-12-30",
    "permanente": false,
@@ -4784,8 +5046,11 @@
     "eu": "JAZZON Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25383,
+    -2.92291
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -4816,8 +5081,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-26",
    "fin": "2026-12-26",
    "permanente": false,
@@ -4851,8 +5119,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-04",
    "fin": "2027-01-04",
    "permanente": false,
@@ -4918,8 +5189,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-02",
    "permanente": false,
@@ -4950,8 +5224,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-29",
    "fin": "2026-12-30",
    "permanente": false,
@@ -4982,8 +5259,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-14",
    "fin": "2026-12-14",
    "permanente": false,
@@ -5014,8 +5294,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-18",
    "permanente": false,
@@ -5046,8 +5329,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-23",
    "fin": "2026-12-23",
    "permanente": false,
@@ -5078,8 +5364,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2027-01-04",
    "fin": "2027-01-04",
    "permanente": false,
@@ -5111,7 +5400,10 @@
    },
    "direccion": null,
    "distrito": "Ibaiondo",
-   "coords": null,
+   "coords": [
+    43.25383,
+    -2.92291
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -5174,8 +5466,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -5209,8 +5504,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -5241,8 +5539,11 @@
     "eu": "D8 Sorkuntza Faktoria"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.27408,
+    -2.97443
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -5276,8 +5577,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-04",
    "fin": "2027-01-04",
    "permanente": false,
@@ -5454,7 +5758,10 @@
    },
    "direccion": null,
    "distrito": "Basurto - Zorroza",
-   "coords": null,
+   "coords": [
+    43.27707,
+    -2.97406
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -5552,8 +5859,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -5584,8 +5894,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-30",
    "fin": "2026-12-30",
    "permanente": false,
@@ -5617,7 +5930,10 @@
    },
    "direccion": null,
    "distrito": "Ibaiondo",
-   "coords": null,
+   "coords": [
+    43.25383,
+    -2.92291
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -5683,8 +5999,11 @@
     "eu": "D8 Sorkuntza Faktoria"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.27408,
+    -2.97443
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -5715,8 +6034,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -5747,8 +6069,11 @@
     "eu": "JAZZON Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25383,
+    -2.92291
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -5779,8 +6104,11 @@
     "eu": "La Sinsorga, kulturgune feminista"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.2596,
+    -2.92196
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -5811,8 +6139,11 @@
     "eu": "JAZZON Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25383,
+    -2.92291
+   ],
    "inicio": "2026-12-26",
    "fin": "2026-12-26",
    "permanente": false,
@@ -5843,8 +6174,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -5968,8 +6302,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-17",
    "permanente": false,
@@ -6000,8 +6337,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -6032,8 +6372,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2027-01-03",
    "fin": "2027-01-03",
    "permanente": false,
@@ -6064,8 +6407,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-26",
    "fin": "2027-01-09",
    "permanente": false,
@@ -6096,8 +6442,11 @@
     "eu": "JAZZON Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25383,
+    -2.92291
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -6128,8 +6477,11 @@
     "eu": "La Fundición"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26965,
+    -2.94266
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -6160,8 +6512,11 @@
     "eu": "La Fundición"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26965,
+    -2.94266
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -6192,8 +6547,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-22",
    "fin": "2026-12-22",
    "permanente": false,
@@ -6224,8 +6582,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-15",
    "fin": "2026-12-15",
    "permanente": false,
@@ -6256,8 +6617,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-23",
    "fin": "2026-12-23",
    "permanente": false,
@@ -6323,8 +6687,11 @@
     "eu": "La Sinsorga, kulturgune feminista"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.2596,
+    -2.92196
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -6442,8 +6809,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-02",
    "permanente": false,
@@ -6477,8 +6847,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -6512,8 +6885,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-08",
    "fin": "2027-01-08",
    "permanente": false,
@@ -6547,8 +6923,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-02",
    "permanente": false,
@@ -6579,8 +6958,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -6643,8 +7025,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-26",
    "fin": "2026-12-26",
    "permanente": false,
@@ -6678,8 +7063,11 @@
     "eu": "D8 Sorkuntza Faktoria"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Basurto - Zorroza",
+   "coords": [
+    43.27408,
+    -2.97443
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -6710,8 +7098,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -6742,8 +7133,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-18",
    "permanente": false,
@@ -6774,8 +7168,11 @@
     "eu": "Bilbao Arena - Miribilla"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25222,
+    -2.92604
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -6806,8 +7203,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2027-01-09",
    "fin": "2027-01-09",
    "permanente": false,
@@ -6867,8 +7267,11 @@
     "eu": "Bilbao Arena - Miribilla"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25222,
+    -2.92604
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -7015,8 +7418,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-23",
    "fin": "2026-12-23",
    "permanente": false,
@@ -7047,8 +7453,11 @@
     "eu": "Azkena"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26365,
+    -2.92984
+   ],
    "inicio": "2026-12-26",
    "fin": "2026-12-26",
    "permanente": false,
@@ -7079,8 +7488,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-11",
    "permanente": false,
@@ -7112,7 +7524,10 @@
    },
    "direccion": null,
    "distrito": "Abando",
-   "coords": null,
+   "coords": [
+    43.26423,
+    -2.92761
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-11",
    "permanente": false,
@@ -7143,8 +7558,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -7210,8 +7628,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -7280,8 +7701,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2027-01-09",
    "fin": "2027-01-09",
    "permanente": false,
@@ -7312,8 +7736,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-05",
    "fin": "2027-01-05",
    "permanente": false,
@@ -7344,8 +7771,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2027-01-08",
    "fin": "2027-01-10",
    "permanente": false,
@@ -7376,8 +7806,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
    "permanente": false,
@@ -7443,8 +7876,11 @@
     "eu": "Santana 27 - Fever"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Begoña",
+   "coords": [
+    43.25026,
+    -2.89994
+   ],
    "inicio": "2027-01-08",
    "fin": "2027-01-08",
    "permanente": false,
@@ -7510,8 +7946,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2027-01-02",
    "fin": "2027-01-02",
    "permanente": false,
@@ -7525,8 +7964,8 @@
    "fuente": "kulturklik",
    "estado": null,
    "precio": {
-    "es": "25 / 30 €",
-    "eu": "25 / 30 €"
+    "es": "25 / 30 € (AGOTADAS)",
+    "eu": "25 / 30 € (AGORTUTA)"
    }
   },
   {
@@ -7542,8 +7981,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-26",
    "fin": "2026-12-26",
    "permanente": false,
@@ -7574,8 +8016,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -7606,8 +8051,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-19",
    "fin": "2026-12-19",
    "permanente": false,
@@ -7621,8 +8069,8 @@
    "fuente": "kulturklik",
    "estado": null,
    "precio": {
-    "es": "20 € (agotadas)",
-    "eu": "20 € (agortuta)"
+    "es": "20 € (AGOTADAS)",
+    "eu": "20 € (AGORTUTA)"
    }
   },
   {
@@ -7638,8 +8086,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2027-01-08",
    "fin": "2027-01-08",
    "permanente": false,
@@ -7670,8 +8121,11 @@
     "eu": "BilbaoArte"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25291,
+    -2.92319
+   ],
    "inicio": "2026-11-24",
    "fin": "2026-12-15",
    "permanente": false,
@@ -7702,8 +8156,11 @@
     "eu": "Golem Alhóndiga"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2596,
+    -2.93717
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-13",
    "permanente": false,
@@ -7734,8 +8191,11 @@
     "eu": "BBK Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26189,
+    -2.93082
+   ],
    "inicio": "2026-12-19",
    "fin": "2027-01-10",
    "permanente": false,
@@ -7833,8 +8293,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-11",
    "fin": "2026-12-12",
    "permanente": false,
@@ -7888,8 +8351,11 @@
     "eu": "Casilda Iturrizar Parkea"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26579,
+    -2.94172
+   ],
    "inicio": "2026-12-19",
    "fin": "2027-01-05",
    "permanente": false,
@@ -7917,8 +8383,11 @@
     "eu": "Pabellón 6 Gazte Konpainiaren egoitza"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26733,
+    -2.96045
+   ],
    "inicio": "2026-12-10",
    "fin": "2026-12-13",
    "permanente": false,
@@ -7975,8 +8444,11 @@
     "eu": "Campos Elíseos Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25958,
+    -2.93152
+   ],
    "inicio": "2026-12-26",
    "fin": "2027-01-04",
    "permanente": false,
@@ -8010,8 +8482,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-16",
    "fin": "2026-12-16",
    "permanente": false,
@@ -8103,8 +8578,11 @@
     "eu": "Ibaiondoko Udaltegia (Yohn Jauregia - La Bolsa)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25764,
+    -2.92523
+   ],
    "inicio": "2026-12-09",
    "fin": "2027-01-05",
    "permanente": false,
@@ -8231,8 +8709,11 @@
     "eu": "San Frantziskoko komentu zaharreko aztarnategia (Mariaren Bihotza plaza)"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25602,
+    -2.92713
+   ],
    "inicio": "2026-11-13",
    "fin": "2026-12-13",
    "permanente": false,
@@ -8315,8 +8796,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-26",
    "fin": "2027-01-03",
    "permanente": false,
@@ -8434,8 +8918,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-04",
    "fin": "2026-12-13",
    "permanente": false,
@@ -8463,8 +8950,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-04",
    "fin": "2026-12-13",
    "permanente": false,
@@ -8492,8 +8982,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-04",
    "fin": "2026-12-13",
    "permanente": false,
@@ -8550,8 +9043,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-12-22",
    "fin": "2026-12-27",
    "permanente": false,
@@ -8582,8 +9078,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2027-01-07",
    "fin": "2027-01-07",
    "permanente": false,
@@ -8611,8 +9110,11 @@
     "eu": "Bilboko Kafe Antzokia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
    "inicio": "2026-12-08",
    "fin": "2026-12-29",
    "permanente": false,
@@ -8846,8 +9348,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-12-18",
    "fin": "2026-12-19",
    "permanente": false,
@@ -8878,8 +9383,11 @@
     "eu": "Bilboko Berreginen Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25597,
+    -2.92827
+   ],
    "inicio": "2026-12-29",
    "fin": "2026-12-30",
    "permanente": false,
@@ -8971,8 +9479,11 @@
     "eu": "Arkeologi Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25875,
+    -2.92134
+   ],
    "inicio": "2026-09-23",
    "fin": "2027-01-17",
    "permanente": true,
@@ -9000,8 +9511,11 @@
     "eu": "Arkeologi Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25875,
+    -2.92134
+   ],
    "inicio": "2026-03-04",
    "fin": "2026-12-31",
    "permanente": true,
@@ -9471,8 +9985,11 @@
     "eu": "Arkeologi Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25875,
+    -2.92134
+   ],
    "inicio": "2014-01-01",
    "fin": "2034-12-31",
    "permanente": true,
@@ -9657,8 +10174,11 @@
     "eu": "Rekalde Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26452,
+    -2.93457
+   ],
    "inicio": "2026-10-30",
    "fin": "2027-02-28",
    "permanente": true,
@@ -9686,8 +10206,11 @@
     "eu": "Itsasmuseum Bilbao - Euskal Itsas Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
    "inicio": "2026-10-07",
    "fin": "2027-03-31",
    "permanente": true,
@@ -9715,8 +10238,11 @@
     "eu": "Rekalde Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26452,
+    -2.93457
+   ],
    "inicio": "2026-11-24",
    "fin": "2027-01-24",
    "permanente": true,
@@ -9747,8 +10273,11 @@
     "eu": "Itsasmuseum Bilbao - Euskal Itsas Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
    "inicio": "2014-01-01",
    "fin": "2034-12-31",
    "permanente": true,
@@ -9986,8 +10515,11 @@
     "eu": "ZAWP (Zorrotzaurre Art Work in Progress) / La Nave Va + La Terminal"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26779,
+    -2.96058
+   ],
    "inicio": "2023-05-07",
    "fin": "2033-07-02",
    "permanente": true,
@@ -10018,8 +10550,11 @@
     "eu": "Bizkaiko Foru Liburutegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26149,
+    -2.93234
+   ],
    "inicio": "2026-09-14",
    "fin": "2026-12-14",
    "permanente": true,
@@ -10050,8 +10585,11 @@
     "eu": "Bizkaiko Foru Liburutegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26149,
+    -2.93234
+   ],
    "inicio": "2026-09-14",
    "fin": "2026-12-14",
    "permanente": true,
@@ -10082,8 +10620,11 @@
     "eu": "Bizkaiko Foru Liburutegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26149,
+    -2.93234
+   ],
    "inicio": "2026-09-15",
    "fin": "2026-12-15",
    "permanente": true,
@@ -10115,7 +10656,10 @@
    },
    "direccion": null,
    "distrito": "Abando",
-   "coords": null,
+   "coords": [
+    43.25987,
+    -2.93792
+   ],
    "inicio": "2026-01-01",
    "fin": "2026-12-31",
    "permanente": true,
@@ -10230,8 +10774,11 @@
     "eu": "Rekalde Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26452,
+    -2.93457
+   ],
    "inicio": "2026-09-24",
    "fin": "2026-12-15",
    "permanente": true,
@@ -10358,8 +10905,11 @@
     "eu": "Eleiz Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25329,
+    -2.92093
+   ],
    "inicio": "2026-12-01",
    "fin": "2027-01-05",
    "permanente": true,
@@ -10390,8 +10940,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-10-21",
    "fin": "2027-01-17",
    "permanente": true,
@@ -10422,8 +10975,11 @@
     "eu": "Euskaltzaindiaren Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25946,
+    -2.92267
+   ],
    "inicio": "2026-11-19",
    "fin": "2027-01-15",
    "permanente": true,
@@ -10451,8 +11007,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-11-26",
    "fin": "2027-03-29",
    "permanente": true,
@@ -10483,8 +11042,11 @@
     "eu": "Bilboko Berreginen Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25597,
+    -2.92827
+   ],
    "inicio": "2026-11-18",
    "fin": "2027-05-23",
    "permanente": true,
@@ -10515,8 +11077,11 @@
     "eu": "Euskadiko Artxibo Historikoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26426,
+    -2.94297
+   ],
    "inicio": "2021-06-09",
    "fin": "2031-06-30",
    "permanente": true,
@@ -10753,8 +11318,11 @@
     "eu": "AZ Azkuna Zentroa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.25969,
+    -2.93712
+   ],
    "inicio": "2026-10-30",
    "fin": "2027-01-17",
    "permanente": true,
@@ -10878,8 +11446,11 @@
     "eu": "Euskalduna Jauregia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
    "inicio": "2026-10-01",
    "fin": "2027-06-11",
    "permanente": true,
@@ -10965,8 +11536,11 @@
     "eu": "Bizkaiko Foru Liburutegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26149,
+    -2.93234
+   ],
    "inicio": "2026-09-09",
    "fin": "2026-12-16",
    "permanente": true,
@@ -11148,8 +11722,11 @@
     "eu": "Itsasmuseum Bilbao - Euskal Itsas Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.2664,
+    -2.9462
+   ],
    "inicio": "2026-11-10",
    "fin": "2027-01-09",
    "permanente": true,
@@ -11177,8 +11754,11 @@
     "eu": "Eleiz Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25329,
+    -2.92093
+   ],
    "inicio": "2014-01-01",
    "fin": "2034-12-31",
    "permanente": true,
@@ -11209,8 +11789,11 @@
     "eu": "Bilboko Berreginen Museoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25597,
+    -2.92827
+   ],
    "inicio": "2014-01-01",
    "fin": "2034-12-31",
    "permanente": true,
@@ -11241,8 +11824,11 @@
     "eu": "Bizkaiko Foru Liburutegia"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26149,
+    -2.93234
+   ],
    "inicio": "2026-11-03",
    "fin": "2027-02-16",
    "permanente": true,
@@ -11331,8 +11917,11 @@
     "eu": "La Fundición"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Deusto",
+   "coords": [
+    43.26965,
+    -2.94266
+   ],
    "inicio": "2026-09-24",
    "fin": "2026-12-15",
    "permanente": true,
@@ -11444,8 +12033,11 @@
     "eu": "Rekalde Aretoa"
    },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26452,
+    -2.93457
+   ],
    "inicio": "2026-11-04",
    "fin": "2027-02-10",
    "permanente": true,
