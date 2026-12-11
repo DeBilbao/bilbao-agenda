@@ -148,10 +148,11 @@
     {
       "id": "jazzon",
       "nombre": "Jazzon Aretoa",
-      "alias": ["Jazzon Aretoa"],
-      "coords": null,
+      "alias": ["Jazzon Aretoa", "Calle Urazurrutia 5 48003 Bilbao", "Kalea Urazurrutia 5 48003 Bilbao"],
+      "coords": [43.25383, -2.92291],
       "distrito": "Ibaiondo",
-      "nota": "No está en OSM; pendiente de verificar la dirección"
+      "osm": "node/5056089582",
+      "nota": "Dirección según bilbainajazzclub.org/el-auditorio: «calle Urazurrutia, 5-7 · 48003 Bilbao». Coordenadas del portal 5 en OSM"
     },
     {
       "id": "hika-ateneo",
@@ -164,10 +165,11 @@
     {
       "id": "alea",
       "nombre": "ALEA Elkartea",
-      "alias": ["ALEA Elkartea"],
-      "coords": null,
+      "alias": ["ALEA Elkartea", "Calle Iparraguirre 46 48010 Bilbao", "Kalea Iparragirre 46 48010 Bilbao"],
+      "coords": [43.25987, -2.93792],
       "distrito": "Abando",
-      "nota": "No está en OSM; pendiente de verificar la dirección"
+      "osm": "node/5056380345",
+      "nota": "Dirección de la sede según elespiritudelaalhondiga.es/contacto: «Iparraguirre 46, 2ª planta, 48010 Bilbao»"
     },
     {
       "id": "birjinetxe-parrokia",
