@@ -57,7 +57,7 @@ from sources import SourceError, parse_json_extras, parse_xml_events, read_sourc
 
 TZ = ZoneInfo("Europe/Madrid")
 PERMANENT_MIN_DAYS = 30  # SPECS §3.6: permanente si fin - inicio > 30 días
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2  # 2: índice + una ficha por evento (SPECS §4.4, fase 6)
 
 FEED_BASE = "https://www.bilbao.eus/cs/Satellite"
 DEFAULT_SOURCES = {
@@ -435,6 +435,67 @@ def validate_agenda(agenda: dict) -> list[str]:
     return errors
 
 
+# --- Salida: índice + fichas (SPECS §4.4) -------------------------------------------
+#
+# agenda.json lleva lo que necesitan la lista, los filtros, el mapa y la búsqueda.
+# Lo pesado (descripción, enlaces…) va en una ficha por evento: eventos/<id>.json,
+# que la web pide al abrir el detalle.
+
+DETAIL_FIELDS = ("descripcion_html", "enlaces", "telefonos", "programa_url", "ficha_url",
+                 "web_url", "entradas_url", "imagenes")
+DETAILS_DIRNAME = "eventos"
+
+
+def split_agenda(agenda: dict) -> tuple[dict, dict[str, dict]]:
+    """(índice, {id: ficha}). La ficha lleva el id y los campos de DETAIL_FIELDS."""
+    index_events, details = [], {}
+    for event in agenda["eventos"]:
+        index_events.append({k: v for k, v in event.items() if k not in DETAIL_FIELDS})
+        details[event["id"]] = {"id": event["id"], **{k: event[k] for k in DETAIL_FIELDS if k in event}}
+    return {**agenda, "eventos": index_events}, details
+
+
+def _dump(data: dict) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+
+
+def _write_atomic(path: Path, text: str) -> None:
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return  # sin cambios: no se reescribe
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def details_dir(out: Path) -> Path:
+    return out.parent / DETAILS_DIRNAME
+
+
+def write_agenda(agenda: dict, out: Path) -> None:
+    """Escribe las fichas, después el índice y al final borra las fichas que sobran.
+
+    Con ese orden, quien lea el índice (el nuevo o el anterior) encuentra sus fichas.
+    """
+    index, details = split_agenda(agenda)
+    folder = details_dir(out)
+    folder.mkdir(parents=True, exist_ok=True)
+    for event_id, detail in details.items():
+        _write_atomic(folder / f"{event_id}.json", _dump(detail))
+    _write_atomic(out, _dump(index))
+    for path in folder.glob("*.json"):
+        if path.stem not in details:
+            path.unlink()
+
+
+def load_agenda(out: Path) -> dict:
+    """Reconstruye la agenda completa (índice + fichas). Para tests y depuración."""
+    index = json.loads(out.read_text(encoding="utf-8"))
+    folder = details_dir(out)
+    events = [{**event, **{k: v for k, v in json.loads((folder / f"{event['id']}.json").read_text(encoding="utf-8")).items()
+                           if k != "id"}} for event in index["eventos"]]
+    return {**index, "eventos": events}
+
+
 # --- CLI ------------------------------------------------------------------------
 
 def _load_optional(location: str | None, parser, label: str, report: Report):
@@ -517,10 +578,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     out = Path(args.out)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_suffix(out.suffix + ".tmp")
-    tmp.write_text(json.dumps(agenda, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    tmp.replace(out)
+    write_agenda(agenda, out)
     if geocoder:
         geocoder.save_cache(args.geocache)
     _write_summary(report, ok=True)

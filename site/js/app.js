@@ -7,7 +7,7 @@ import { prepareEvents, buildView, categoryCounts, districts, viewCandidates, ma
 import {
   renderList, renderError, renderResults, renderFilterPanel, renderQuickFilters, syncFilterControls,
 } from './render.js';
-import { renderDetail } from './detail.js';
+import { renderDetail, fillDetail } from './detail.js';
 import { h } from './dom.js';
 import { buildIcs, icsFilename, downloadIcs } from './ics.js';
 
@@ -194,6 +194,34 @@ function restoreFocus() {
   (link || els.list).focus({ preventScroll: Boolean(link) });
 }
 
+// ---------- Fichas (data/eventos/<id>.json) ----------
+
+const details = new Map(); // id → ficha ya descargada
+
+function findEvent(id) {
+  return events.find((e) => e.id === id || e.id_eu === id) || null;
+}
+
+async function fetchDetail(id) {
+  if (details.has(id)) return details.get(id);
+  const res = await fetch(`data/eventos/${encodeURIComponent(id)}.json`);
+  if (!res.ok) throw new Error(`Ficha ${id}: ${res.status}`);
+  const detail = await res.json();
+  details.set(id, detail);
+  return detail;
+}
+
+async function loadDetail(event) {
+  let detail = null;
+  try {
+    detail = await fetchDetail(event.id);
+  } catch (error) {
+    console.warn(error);
+  }
+  // Si mientras tanto se ha cerrado o cambiado la ficha, no se toca nada.
+  if (els.detail.open && findEvent(state.evento)?.id === event.id) fillDetail(els.detailBody, event, detail);
+}
+
 function syncDetail() {
   if (!state.evento) {
     if (els.detail.open) {
@@ -204,9 +232,11 @@ function syncDetail() {
   }
   lastDetailId = state.evento;
   if (!data) return;
-  renderDetail(els.detailBody, events.find((e) => e.id === state.evento || e.id_eu === state.evento));
+  const event = findEvent(state.evento);
+  renderDetail(els.detailBody, event, event ? details.get(event.id) : undefined);
   if (!els.detail.open) els.detail.showModal();
   els.detailBody.scrollTop = 0;
+  if (event && !details.has(event.id)) loadDetail(event);
 }
 
 function openDetail(id) {
@@ -229,8 +259,10 @@ function closeDetail() {
 
 // ---------- Acciones de la ficha ----------
 
+// Evento abierto, con su ficha si ya ha llegado (para el .ics y compartir).
 function currentEvent() {
-  return events.find((e) => e.id === state.evento || e.id_eu === state.evento) || null;
+  const event = findEvent(state.evento);
+  return event ? { ...event, ...details.get(event.id) } : null;
 }
 
 function eventUrl(event) {
@@ -387,6 +419,12 @@ function bindEvents() {
       shareEvent(currentEvent());
     } else if (target.dataset.action === 'toggle-theme') {
       toggleTheme();
+    } else if (target.dataset.action === 'retry-detail') {
+      const current = findEvent(state.evento);
+      if (current) {
+        fillDetail(els.detailBody, current, undefined);
+        loadDetail(current);
+      }
     } else if (target.dataset.action === 'close-detail') {
       closeDetail();
     } else if (target.dataset.action === 'open-filters') {
@@ -476,6 +514,8 @@ async function start(pending = loadData()) {
     data = loaded.json;
     dataFromCache = loaded.cached;
     events = prepareEvents(data.eventos || []);
+    // Formato antiguo (versión 1, quizá guardado por el service worker): la ficha viene dentro del índice.
+    for (const event of events) if ('enlaces' in event) details.set(event.id, event);
     renderFilterUIs();
     render();
     syncDetail();

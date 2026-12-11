@@ -56,7 +56,7 @@ python3 -m http.server 8000 -d site   # → http://localhost:8000
 - El feed **solo trae los eventos activos hoy**. «Mañana» y «Fin de semana» se construyen con los eventos de varios días, y la interfaz lo explica.
 - Las fechas vienen en **dos formatos** (`DD-MM-AAAA` y `AAAA-MM-DD HH:MM:SS`). La `hora` es texto libre y puede faltar.
 - Las descripciones son HTML que hay que **sanear en el pipeline** (lista de etiquetas permitidas y reparación de URLs rotas).
-- El servidor no tiene CORS, así que el navegador **nunca** lee el feed directamente: solo lee `site/data/agenda.json`.
+- El servidor no tiene CORS, así que el navegador **nunca** lee el feed directamente: solo lee `site/data/agenda.json` (índice) y `site/data/eventos/<id>.json` (fichas, al abrir el detalle).
 - El feed puede llegar con espacios o líneas en blanco antes de `<?xml`. Recórtalos antes de parsear.
 
 ## Convenciones de código

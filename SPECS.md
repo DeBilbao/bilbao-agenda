@@ -209,7 +209,14 @@ python3 pipeline/build_data.py \
 - El log del workflow (`$GITHUB_STEP_SUMMARY`) resume: número de eventos, eventos sin pareja EU, lugares sin coordenadas y categorías desconocidas.
 - Cada feed se pide **una sola vez por ejecución**, con timeout y hasta 2 reintentos con espera. No se debe saturar el servidor municipal.
 
-### 4.4 Modelo de datos (`site/data/agenda.json`)
+### 4.4 Modelo de datos (`site/data/agenda.json` + `site/data/eventos/<id>.json`)
+
+**Desde la fase 6 (versión 2), la salida se parte en dos:**
+
+- `agenda.json` es el **índice**: la raíz y, por evento, todo salvo los campos de la ficha. Es lo que usan la lista, los filtros, el mapa y la búsqueda.
+- `eventos/<id>.json` es la **ficha** de cada evento: `id` + `descripcion_html`, `enlaces`, `telefonos`, `programa_url`, `ficha_url`, `web_url`, `entradas_url` e `imagenes`. La web la pide al abrir el detalle.
+
+El pipeline escribe primero las fichas, después el índice y al final borra las fichas que sobran (`build_data.write_agenda`); `build_data.load_agenda` reconstruye el modelo completo que se describe a continuación.
 
 ```jsonc
 {
@@ -583,3 +590,7 @@ Cada paso es pequeño, va con tests, y al cerrarlo el agente **para para que el 
 | 2026-12-11 | Fase 6, paso 3: mapeo de los 16 tipos de KulturKlik (tabla en §3.4). Feria, Concurso y Otro van a `otros`: la feria de publicaciones BALA no es una fiesta. Las entradas que empiezan por «Programa» / «Egitaraua» y no traen lugar son `festival`, salvo las de tipo Fiestas (Santo Tomás). Con las fixtures, `otros` baja de 75 a 38 eventos |
 | 2026-12-11 | Fase 6, paso 3: colores nuevos, con el mismo tono en claro / oscuro: cine sepia `#6b3724` / `#cf9681`, bertsolarismo oliva `#4e6024` / `#d5e3b5`, fiestas dorado `#7b730a` / `#f2e85f`, festival ciruela `#60245a` / `#f25fe3`. Elegidos para maximizar la diferencia con los existentes (ΔE mínimo de la paleta: 24 en claro, 25 en oscuro, igual que antes). Iconos de dibujo propio: película, bocadillo con versos, banderines y carpa |
 | 2026-12-11 | Fase 6, paso 3: `test_categories.py` comprueba que cada categoría del pipeline tiene chip, color en los tres bloques del CSS, icono y texto es/eu, y que todos los colores pasan AA: 4,5:1 sobre la tarjeta (texto de categoría, número del marcador) y 3:1 sobre el chip activo (icono y ✓). La validación de `agenda.json` rechaza categorías desconocidas |
+| 2026-12-11 | Fase 6, paso 4 (1.ª tanda): `agenda.json` se parte en índice + una ficha por evento (`site/data/eventos/<id>.json`), elegido por el usuario frente a un único fichero de detalles o 16 trozos. Con las fixtures: índice de 246 KB (27 KB con gzip, como el `agenda.json` actual) y fichas de 4,5 KB de media (la mayor, el programa de Navidad, 100 KB). Formato versión 2 |
+| 2026-12-11 | Fase 6, paso 4: la búsqueda mira el título, el lugar, la dirección, el organizador y el distrito, en las dos lenguas; ya no las descripciones, que están en las fichas (decisión del usuario). Por eso `organiza` se queda en el índice |
+| 2026-12-11 | Fase 6, paso 4: la ficha se pinta en dos tiempos: al abrirla, con los datos del índice; al llegar `eventos/<id>.json`, se rellena la zona `.detail__more` (acciones, descripción, organizador, enlaces) y se devuelve el foco al botón donde estaba. Si falla, aviso con «Reintentar». Si el índice trae las fichas dentro (formato 1, quizá guardado sin conexión), se usan sin descargar |
+| 2026-12-11 | Fase 6, paso 4: el service worker (`VERSION` v3) trata las fichas como `agenda.json` (primero la red; sin conexión, la copia guardada). Sin conexión solo se ven las fichas ya abiertas. Al llegar un índice nuevo borra de la caché las fichas de eventos que ya no están. `actualizar.sh` añade `site/data` entero con `git add -A` (fichas nuevas y borradas) |

@@ -1,15 +1,18 @@
 // Service worker (SPECS §6):
 // - Estructura de la app: cache-first. En segundo plano se revalida, así que
 //   un despliegue nuevo se ve en la siguiente visita.
-// - data/agenda.json: network-first; si no hay red, la última copia guardada,
-//   marcada con la cabecera X-Agenda-Origen: cache.
+// - data/agenda.json (índice) y data/eventos/<id>.json (fichas): network-first;
+//   si no hay red, la última copia guardada, marcada con X-Agenda-Origen: cache.
+//   Sin conexión solo están las fichas que ya se han abierto. Al llegar un índice
+//   nuevo se borran de la caché las fichas de eventos que ya no están.
 // - Teselas de OSM y otros orígenes: no pasan por aquí.
-// Sube VERSION al cambiar la lista SHELL.
+// Sube VERSION al cambiar la lista SHELL o el formato de los datos.
 
-const VERSION = 'v2';
+const VERSION = 'v3'; // v3: agenda.json partido en índice + fichas (fase 6)
 const SHELL_CACHE = `agenda-shell-${VERSION}`;
 const DATA_CACHE = 'agenda-data';
 const DATA_PATH = 'data/agenda.json';
+const DETAILS_DIR = 'data/eventos/';
 
 const SHELL = [
   './',
@@ -47,17 +50,32 @@ self.addEventListener('activate', (event) => {
   })());
 });
 
-async function networkFirstData(request) {
+// Borra de la caché las fichas de eventos que ya no están en el índice.
+async function pruneDetails(cache, index) {
+  const ids = new Set((index.eventos || []).map((e) => e.id));
+  for (const request of await cache.keys()) {
+    const path = new URL(request.url).pathname;
+    const at = path.indexOf(`/${DETAILS_DIR}`);
+    if (at === -1) continue;
+    const id = decodeURIComponent(path.slice(at + DETAILS_DIR.length + 1).replace(/\.json$/, ''));
+    if (!ids.has(id)) await cache.delete(request);
+  }
+}
+
+async function networkFirstData(event, request, cacheKey) {
   const cache = await caches.open(DATA_CACHE);
   try {
     const response = await fetch(request, { cache: 'no-cache' });
     if (response.ok) {
-      await cache.put(DATA_PATH, response.clone());
+      await cache.put(cacheKey, response.clone());
+      if (cacheKey === DATA_PATH) {
+        event.waitUntil(response.clone().json().then((index) => pruneDetails(cache, index)).catch(() => {}));
+      }
       return response;
     }
     throw new Error(`HTTP ${response.status}`);
   } catch (error) {
-    const cached = await cache.match(DATA_PATH);
+    const cached = await cache.match(cacheKey);
     if (!cached) throw error;
     const headers = new Headers(cached.headers);
     headers.set('X-Agenda-Origen', 'cache');
@@ -86,7 +104,9 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.endsWith(`/${DATA_PATH}`)) {
-    event.respondWith(networkFirstData(request));
+    event.respondWith(networkFirstData(event, request, DATA_PATH));
+  } else if (url.pathname.includes(`/${DETAILS_DIR}`)) {
+    event.respondWith(networkFirstData(event, request, url.pathname));
   } else if (request.mode === 'navigate') {
     event.respondWith(cacheFirst(event, request, new URL('index.html', self.registration.scope).href));
   } else {

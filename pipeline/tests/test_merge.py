@@ -181,7 +181,7 @@ class FusionFixturesTest(unittest.TestCase):
         code = run(*XML_ARGS, "--kulturklik", str(FIXTURES / "kulturklik"), "--out", str(cls.out),
                    "--offline", "--today", "2026-12-10", "--geocache", str(Path(cls.tmp.name) / "geocache.json"))
         assert code == 0, code
-        cls.agenda = json.loads(cls.out.read_text(encoding="utf-8"))
+        cls.agenda = build_data.load_agenda(cls.out)
         cls.events = cls.agenda["eventos"]
         cls.by_id = {e["id"]: e for e in cls.events}
         cls.municipal = [e for e in cls.events if e["fuente"] == "ayuntamiento"]
