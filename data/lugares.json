@@ -28,7 +28,7 @@
     {
       "id": "kafe-antzokia",
       "nombre": "Kafe Antzokia",
-      "alias": ["Kafe Antzokia", "Calle San Vicente 2 48001 Bilbao", "Kalea Done Bikendi 2 48001 Bilbao"],
+      "alias": ["Kafe Antzokia", "Calle San Vicente 2 48001 Bilbao", "Kalea Done Bikendi 2 48001 Bilbao", "Bilboko Kafe Antzokia"],
       "coords": [43.26377, -2.92781],
       "distrito": "Abando",
       "osm": "way/28757165"
@@ -60,7 +60,7 @@
     {
       "id": "itsasmuseum",
       "nombre": "Itsasmuseum Bilbao",
-      "alias": ["Itsasmuseum Bilbao", "Itsasmuseum", "Muelle Sota Ramon de la 1 48011 Bilbao", "Kaia Sota Ramon de la 1 48011 Bilbao"],
+      "alias": ["Itsasmuseum Bilbao", "Itsasmuseum", "Muelle Sota Ramon de la 1 48011 Bilbao", "Kaia Sota Ramon de la 1 48011 Bilbao", "Itsasmuseum Bilbao - Museo Marítimo Vasco", "Itsasmuseum Bilbao - Euskal Itsas Museoa"],
       "coords": [43.2664, -2.9462],
       "distrito": "Abando",
       "osm": "node/518227646"
@@ -84,7 +84,7 @@
     {
       "id": "santana-27",
       "nombre": "Santana 27",
-      "alias": ["Santana 27", "Calle Telleria 27 48004 Bilbao", "Kalea Telleria 27 48004 Bilbao"],
+      "alias": ["Santana 27", "Calle Telleria 27 48004 Bilbao", "Kalea Telleria 27 48004 Bilbao", "Santana 27 - Fever"],
       "coords": [43.25026, -2.89994],
       "distrito": "Begoña",
       "osm": "node/2859717163"
@@ -148,10 +148,11 @@
     {
       "id": "jazzon",
       "nombre": "Jazzon Aretoa",
-      "alias": ["Jazzon Aretoa"],
-      "coords": null,
+      "alias": ["Jazzon Aretoa", "Calle Urazurrutia 5 48003 Bilbao", "Kalea Urazurrutia 5 48003 Bilbao"],
+      "coords": [43.25383, -2.92291],
       "distrito": "Ibaiondo",
-      "nota": "No está en OSM; pendiente de verificar la dirección"
+      "osm": "node/5056089582",
+      "nota": "Dirección según bilbainajazzclub.org/el-auditorio: «calle Urazurrutia, 5-7 · 48003 Bilbao». Coordenadas del portal 5 en OSM"
     },
     {
       "id": "hika-ateneo",
@@ -164,10 +165,11 @@
     {
       "id": "alea",
       "nombre": "ALEA Elkartea",
-      "alias": ["ALEA Elkartea"],
-      "coords": null,
+      "alias": ["ALEA Elkartea", "Calle Iparraguirre 46 48010 Bilbao", "Kalea Iparragirre 46 48010 Bilbao"],
+      "coords": [43.25987, -2.93792],
       "distrito": "Abando",
-      "nota": "No está en OSM; pendiente de verificar la dirección"
+      "osm": "node/5056380345",
+      "nota": "Dirección de la sede según elespiritudelaalhondiga.es/contacto: «Iparraguirre 46, 2ª planta, 48010 Bilbao»"
     },
     {
       "id": "birjinetxe-parrokia",
@@ -176,6 +178,375 @@
       "coords": null,
       "distrito": "Otxarkoaga - Txurdinaga",
       "nota": "En OSM, «Birjinetxe» es un centro social, no la parroquia; pendiente de verificar"
+    },
+    {
+      "id": "campos-eliseos",
+      "nombre": "Teatro Campos Elíseos",
+      "alias": ["Teatro Campos Elíseos", "Campos Elíseos Antzokia"],
+      "coords": [43.25958, -2.93152],
+      "distrito": "Abando",
+      "osm": "way/203301018",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Bertendona 3"
+    },
+    {
+      "id": "euskalduna",
+      "nombre": "Palacio Euskalduna",
+      "alias": ["Palacio Euskalduna", "Euskalduna Jauregia"],
+      "coords": [43.26703, -2.94428],
+      "distrito": "Abando",
+      "osm": "way/174088299",
+      "nota": "Nominatim/OSM (2026-12-11): Avenida Abandoibarra 4"
+    },
+    {
+      "id": "azkuna-zentroa",
+      "nombre": "Azkuna Zentroa",
+      "alias": ["AZ Azkuna Zentroa", "Azkuna Zentroa", "Azkuna Zentroa Alhóndiga"],
+      "coords": [43.25969, -2.93712],
+      "distrito": "Abando",
+      "osm": "way/96337695",
+      "nota": "Nominatim/OSM (2026-12-11): Plaza de Arriquíbar 4"
+    },
+    {
+      "id": "golem-alhondiga",
+      "nombre": "Golem Alhóndiga",
+      "alias": ["Golem Alhóndiga"],
+      "coords": [43.2596, -2.93717],
+      "distrito": "Abando",
+      "osm": "node/1116551003",
+      "nota": "Nominatim/OSM (2026-12-11): Alameda Recalde 56 (dentro de Azkuna Zentroa)"
+    },
+    {
+      "id": "biblioteca-foral",
+      "nombre": "Biblioteca Foral de Bizkaia",
+      "alias": ["Biblioteca Foral de Bizkaia", "Bizkaiko Foru Liburutegia"],
+      "coords": [43.26149, -2.93234],
+      "distrito": "Abando",
+      "osm": "way/108504682",
+      "nota": "Nominatim/OSM (2026-12-11): edificio entre las calles Diputación y Astarloa"
+    },
+    {
+      "id": "sala-rekalde",
+      "nombre": "Sala Rekalde",
+      "alias": ["Sala Rekalde", "Rekalde Aretoa"],
+      "coords": [43.26452, -2.93457],
+      "distrito": "Abando",
+      "osm": "node/1271964866",
+      "nota": "Nominatim/OSM (2026-12-11): Alameda Recalde 30"
+    },
+    {
+      "id": "parque-floresta",
+      "nombre": "Parque de la Floresta",
+      "alias": ["Parque de la Floresta", "La Floresta Parkea"],
+      "coords": [43.24716, -2.93041],
+      "distrito": "Ibaiondo",
+      "osm": "way/302249871",
+      "nota": "Nominatim/OSM (2026-12-11): «Jardín de La Floresta»"
+    },
+    {
+      "id": "la-sinsorga",
+      "nombre": "La Sinsorga",
+      "alias": ["La Sinsorga, kulturgune feminista", "La Sinsorga"],
+      "coords": [43.2596, -2.92196],
+      "distrito": "Ibaiondo",
+      "osm": "way/462350867",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Askao 9"
+    },
+    {
+      "id": "filarmonica",
+      "nombre": "Sociedad Filarmónica de Bilbao",
+      "alias": ["Sociedad Filarmónica de Bilbao", "Bilboko Filarmonika Elkartea"],
+      "coords": [43.2633, -2.93334],
+      "distrito": "Abando",
+      "osm": "way/412096838",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Marqués del Puerto 2"
+    },
+    {
+      "id": "pabellon-6",
+      "nombre": "Pabellón 6",
+      "alias": ["Sede de la Compañía Joven Pabellón 6", "Pabellón 6 Gazte Konpainiaren egoitza", "Pabellón 6"],
+      "coords": [43.26733, -2.96045],
+      "distrito": "Deusto",
+      "osm": "node/3696895644",
+      "nota": "Nominatim/OSM (2026-12-11): Ribera de Deusto 47 (Zorrotzaurre)"
+    },
+    {
+      "id": "la-fundicion",
+      "nombre": "La Fundición",
+      "alias": ["La Fundición"],
+      "coords": [43.26965, -2.94266],
+      "distrito": "Deusto",
+      "osm": "node/10313700309",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Francesc Macià 1-3"
+    },
+    {
+      "id": "biblioteca-ibaialde",
+      "nombre": "Biblioteca de Bilbao (Ibaialde)",
+      "alias": ["Biblioteca de Bilbao (Ibaialde)", "Bilboko Liburutegia (Ibaialde)"],
+      "coords": [43.24221, -2.92453],
+      "distrito": "Ibaiondo",
+      "osm": "node/12566487601",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Ibaialde 3"
+    },
+    {
+      "id": "biblioteca-san-francisco",
+      "nombre": "Biblioteca de Bilbao (San Francisco)",
+      "alias": ["Biblioteca de Bilbao (San Francisco)", "Bilboko Liburutegia (San Frantzisko)"],
+      "coords": [43.25628, -2.92654],
+      "distrito": "Ibaiondo",
+      "osm": "node/10307691910",
+      "nota": "Nominatim/OSM (2026-12-11): Plaza Corazón de María"
+    },
+    {
+      "id": "biblioteca-deusto",
+      "nombre": "Biblioteca de Bilbao (Deusto)",
+      "alias": ["Biblioteca de Bilbao (Deusto)", "Bilboko Liburutegia (Deusto)"],
+      "coords": [43.2723, -2.95052],
+      "distrito": "Deusto",
+      "osm": "node/10308512109",
+      "nota": "Nominatim/OSM (2026-12-11): Avenida Lehendakari Aguirre 42"
+    },
+    {
+      "id": "biblioteca-castanos",
+      "nombre": "Biblioteca de Bilbao (Castaños)",
+      "alias": ["Biblioteca de Bilbao (Castaños)", "Bilboko Liburutegia (Castaños)"],
+      "coords": [43.26818, -2.92658],
+      "distrito": "Uribarri",
+      "osm": "node/12513111301",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Castaños 11"
+    },
+    {
+      "id": "biblioteca-basurto",
+      "nombre": "Biblioteca de Bilbao (Basurto)",
+      "alias": ["Biblioteca de Bilbao (Basurto)", "Bilboko Liburutegia (Basurtu)"],
+      "coords": [43.2567, -2.94909],
+      "distrito": "Basurto - Zorroza",
+      "osm": "node/10313715009",
+      "nota": "Nominatim/OSM (2026-12-11): Avenida Sabino Arana 50"
+    },
+    {
+      "id": "biblioteca-irala",
+      "nombre": "Biblioteca de Bilbao (Irala)",
+      "alias": ["Biblioteca de Bilbao (Irala)", "Bilboko Liburutegia (Irala)"],
+      "coords": [43.25104, -2.93522],
+      "distrito": "Rekalde",
+      "osm": "node/10571583809",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Escurce 2"
+    },
+    {
+      "id": "biblioteca-zabala",
+      "nombre": "Biblioteca de Bilbao (Zabala)",
+      "alias": ["Biblioteca de Bilbao (Zabala)", "Bilboko Liburutegia (Zabala)"],
+      "coords": [43.25383, -2.93198],
+      "distrito": "Ibaiondo",
+      "osm": "node/11229801356",
+      "nota": "Nominatim/OSM (2026-12-11): «Biblioteca municipal de Zabala»"
+    },
+    {
+      "id": "biblioteca-zorroza",
+      "nombre": "Biblioteca de Bilbao (Zorroza)",
+      "alias": ["Biblioteca de Bilbao (Zorroza)", "Bilboko Liburutegia (Zorrotza)"],
+      "coords": [43.27743, -2.97491],
+      "distrito": "Basurto - Zorroza",
+      "osm": "node/11229807742",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Fray Juan 35"
+    },
+    {
+      "id": "d8",
+      "nombre": "D8 Sorkuntza Faktoria",
+      "alias": ["D8 Sorkuntza Faktoria"],
+      "coords": [43.27408, -2.97443],
+      "distrito": "Basurto - Zorroza",
+      "osm": "way/1516437662",
+      "nota": "Nominatim/OSM (2026-12-11): Zorrotza"
+    },
+    {
+      "id": "museo-reproducciones",
+      "nombre": "Museo de Reproducciones de Bilbao",
+      "alias": ["Museo de Reproducciones de Bilbao", "Bilboko Berreginen Museoa"],
+      "coords": [43.25597, -2.92827],
+      "distrito": "Ibaiondo",
+      "osm": "way/404432093",
+      "nota": "Nominatim/OSM (2026-12-11): Calle San Francisco 14"
+    },
+    {
+      "id": "arkeologi-museoa",
+      "nombre": "Arkeologi Museoa",
+      "alias": ["Arkeologi Museoa", "Museo Arqueológico de Bizkaia"],
+      "coords": [43.25875, -2.92134],
+      "distrito": "Ibaiondo",
+      "osm": "way/173853329",
+      "nota": "Nominatim/OSM (2026-12-11): Calzadas de Mallona 2"
+    },
+    {
+      "id": "centro-ibaiondo",
+      "nombre": "Centro Municipal de Ibaiondo (La Bolsa)",
+      "alias": ["Centro Municipal de Ibaiondo (Palacio Yohn - La Bolsa)", "Ibaiondoko Udaltegia (Yohn Jauregia - La Bolsa)"],
+      "coords": [43.25764, -2.92523],
+      "distrito": "Ibaiondo",
+      "osm": "way/173831537",
+      "nota": "Nominatim/OSM (2026-12-11): «Palacio de John (La Bolsa)», calle de la Pelota"
+    },
+    {
+      "id": "centro-basurto",
+      "nombre": "Centro Municipal de Basurto",
+      "alias": ["Centro Municipal de Basurto", "Basurtoko Udaltegia"],
+      "coords": [43.259, -2.94875],
+      "distrito": "Basurto - Zorroza",
+      "osm": "way/111369091",
+      "nota": "Nominatim/OSM (2026-12-11): calle Zankoeta"
+    },
+    {
+      "id": "sala-bbk",
+      "nombre": "Sala BBK",
+      "alias": ["Sala BBK", "BBK Aretoa"],
+      "coords": [43.26189, -2.93082],
+      "distrito": "Abando",
+      "osm": "node/3207631929",
+      "nota": "Nominatim/OSM (2026-12-11): Gran Vía"
+    },
+    {
+      "id": "bilbao-arena",
+      "nombre": "Bilbao Arena",
+      "alias": ["Bilbao Arena - Miribilla", "Bilbao Arena"],
+      "coords": [43.25222, -2.92604],
+      "distrito": "Ibaiondo",
+      "osm": "way/96579316",
+      "nota": "Nominatim/OSM (2026-12-11): Miribilla"
+    },
+    {
+      "id": "museo-diocesano",
+      "nombre": "Museo Diocesano de Arte Sacro",
+      "alias": ["Museo Diocesano de Arte Sacro (Bilbao)", "Eleiz Museoa"],
+      "coords": [43.25329, -2.92093],
+      "distrito": "Ibaiondo",
+      "osm": "relation/2727759",
+      "nota": "Nominatim/OSM (2026-12-11): Plaza de la Encarnación"
+    },
+    {
+      "id": "libreria-anti",
+      "nombre": "Librería ANTI",
+      "alias": ["Librería ANTI", "ANTI liburudenda"],
+      "coords": [43.258, -2.92796],
+      "distrito": "Ibaiondo",
+      "osm": "node/4739535923",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Dos de Mayo 2"
+    },
+    {
+      "id": "la-perrera",
+      "nombre": "La Perrera",
+      "alias": ["LA PERRERA"],
+      "coords": [43.25659, -2.94914],
+      "distrito": "Basurto - Zorroza",
+      "osm": "node/13188733901",
+      "nota": "Nominatim/OSM (2026-12-11): Avenida Sabino Arana 50"
+    },
+    {
+      "id": "plaza-levante",
+      "nombre": "Plaza Levante",
+      "alias": ["Plaza Levante (San Ignacio)", "Levante Plaza (San Inazio)"],
+      "coords": [43.28161, -2.96201],
+      "distrito": "Deusto",
+      "osm": "way/289130977",
+      "nota": "Nominatim/OSM (2026-12-11): San Ignacio"
+    },
+    {
+      "id": "conservatorio-arriaga",
+      "nombre": "Conservatorio de Música Juan Crisóstomo de Arriaga",
+      "alias": ["Conservatorio de Música Juan Crisóstomo de Arriaga", "Juan Crisóstomo de Arriaga Musika Kontserbatorioa"],
+      "coords": [43.27517, -2.95805],
+      "distrito": "Deusto",
+      "osm": "way/46927921",
+      "nota": "Nominatim/OSM (2026-12-11): «Conservatorio de Música de Bilbao», calle Benidorm"
+    },
+    {
+      "id": "bizkaia-aretoa",
+      "nombre": "Bizkaia Aretoa",
+      "alias": ["Bizkaia Aretoa", "Bizkaia Aretoa (EHU). Abandoibarra, 3"],
+      "coords": [43.26857, -2.93781],
+      "distrito": "Abando",
+      "osm": "way/174088302",
+      "nota": "Nominatim/OSM (2026-12-11): Avenida Abandoibarra 3"
+    },
+    {
+      "id": "la-milagrosa-zorroza",
+      "nombre": "Parroquia de La Milagrosa (Zorrotza)",
+      "alias": ["Zorrotza. La Milagrosa parrokia"],
+      "coords": [43.27707, -2.97406],
+      "distrito": "Basurto - Zorroza",
+      "osm": "way/300969657",
+      "nota": "Nominatim/OSM (2026-12-11): «Iglesia de Nuestra Señora de la Medalla Milagrosa», calle Fray Juan 27"
+    },
+    {
+      "id": "azkena",
+      "nombre": "Azkena",
+      "alias": ["Azkena"],
+      "coords": [43.26365, -2.92984],
+      "distrito": "Abando",
+      "osm": "node/5052041756",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Ibáñez de Bilbao 26"
+    },
+    {
+      "id": "stage-live",
+      "nombre": "Stage Live",
+      "alias": ["Stage Live Bilbao", "Stage Live"],
+      "coords": [43.26423, -2.92761],
+      "distrito": "Abando",
+      "osm": "node/5056383439",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Uribitarte 8"
+    },
+    {
+      "id": "bilbaoarte",
+      "nombre": "BilbaoArte",
+      "alias": ["BilbaoArte"],
+      "coords": [43.25291, -2.92319],
+      "distrito": "Ibaiondo",
+      "osm": "way/375390416",
+      "nota": "Nominatim/OSM (2026-12-11): Calle Urazurrutia 32"
+    },
+    {
+      "id": "parque-casilda",
+      "nombre": "Parque de Doña Casilda Iturrizar",
+      "alias": ["Parque de Casilda Iturrizar", "Casilda Iturrizar Parkea"],
+      "coords": [43.26579, -2.94172],
+      "distrito": "Abando",
+      "osm": "way/28192022",
+      "nota": "Nominatim/OSM (2026-12-11): parque"
+    },
+    {
+      "id": "convento-san-francisco",
+      "nombre": "Yacimiento del Antiguo Convento de San Francisco",
+      "alias": ["Yacimiento del Antiguo Convento de San Francisco (Plaza Corazón de María)", "San Frantziskoko komentu zaharreko aztarnategia (Mariaren Bihotza plaza)"],
+      "coords": [43.25602, -2.92713],
+      "distrito": "Ibaiondo",
+      "osm": "relation/8617986",
+      "nota": "Nominatim/OSM (2026-12-11): coordenadas de la plaza Corazón de María, donde está el yacimiento"
+    },
+    {
+      "id": "zawp",
+      "nombre": "ZAWP",
+      "alias": ["ZAWP (Zorrotzaurre Art Work in Progress) / La Nave Va + La Terminal", "ZAWP"],
+      "coords": [43.26779, -2.96058],
+      "distrito": "Deusto",
+      "osm": "way/176679093",
+      "nota": "Nominatim/OSM (2026-12-11): Zorrotzaurre"
+    },
+    {
+      "id": "euskaltzaindia",
+      "nombre": "Euskaltzaindia",
+      "alias": ["Euskaltzaindiaren Aretoa", "Euskaltzaindia"],
+      "coords": [43.25946, -2.92267],
+      "distrito": "Ibaiondo",
+      "osm": "way/522814005",
+      "nota": "Nominatim/OSM (2026-12-11): Plaza Nueva (sede de la Real Academia)"
+    },
+    {
+      "id": "archivo-historico-euskadi",
+      "nombre": "Archivo Histórico de Euskadi",
+      "alias": ["Archivo Histórico de Euskadi", "Euskadiko Artxibo Historikoa"],
+      "coords": [43.26426, -2.94297],
+      "distrito": "Abando",
+      "osm": "node/4761972760",
+      "nota": "Nominatim/OSM (2026-12-11): Calle María Díaz de Haro"
     }
   ]
 }
