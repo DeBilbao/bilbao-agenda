@@ -403,7 +403,7 @@ Al terminar cada fase, el agente **para, resume lo hecho y espera el OK** antes 
 - **Títulos con ruido:**
   - El prefijo «Entradas» se quita.
   - Los sufijos de fecha y lugar («(10 y 11 de diciembre - Bilbao)») se quitan.
-  - Las marcas «(APLAZADO)» y «(CANCELADO)» se convierten en un campo `estado` y se muestran como aviso.
+  - Las marcas «(APLAZADO)» y «(CANCELADO)» se convierten en un campo `estado` y se muestran como aviso. En las fixtures llegan **como prefijo**, con mayúsculas variables y con su propia forma en euskera: «(APLAZADO) Entradas Álex Fernández (10 de diciembre - Bilbao)» / «(ATZERATUTA) Álex Fernández (abenduak 10 - Bilbao)», «(cancelado) CAMIN…» / «(bertan behera) CAMIN…».
 - **Horarios nuevos:** «19:30 + 20:30 + 21:30», «12:30 + 17:00» y texto libre. Amplían el parseo de `hora` (§3).
 - **Idioma:** el descriptor documenta `es, eu, en, fr, de, bl (bilingüe), na (ninguno)`, pero el feed trae otros códigos en mayúsculas. En diciembre de 2026: ES 115, NA 97, EU 61, sin clave 59, VI 49, EN 10, OO 6, VS 6, FR 2. **`VI`, `OO` y `VS` no están documentados.** Se publican como `idioma: null` hasta averiguar qué significan (no se mapean por intuición).
 - **Tipos:** el catálogo tiene 16. Diciembre usa 13 de ellos: 5 (Presentación), 10 (Eventos/jornadas) y 14 (Actividad infantil) no aparecen. El mapeo a categorías (incluidas las nuevas `cine`, `bertsolarismo`, `fiestas` y `festival`) se decide en el paso 3.
@@ -548,3 +548,6 @@ Cada paso es pequeño, va con tests, y al cerrarlo el agente **para para que el 
 | 2026-12-11 | Fase 6: los códigos de idioma `VI`, `OO` y `VS` no están documentados en el descriptor. Se publican como `idioma: null` hasta verificarlos |
 | 2026-12-11 | Fase 6: imágenes con hotlink desde `opendata.euskadi.eus` como excepción documentada a «nada de terceros en tiempo de ejecución» (CSP `img-src`, carga diferida). AGENTS.md regla 5 se actualizará en el paso 5 |
 | 2026-12-11 | Fase 6: workflow temporal para comprobar si GitHub Actions llega a `api.euskadi.eus`. Si llega, Actions descarga KulturKlik a diario y `actualizar.sh` aporta el XML municipal en bruto para recombinar |
+| 2026-12-11 | Fase 6, paso 6: GitHub Actions **sí llega** a `api.euskadi.eus` y a `opendata.euskadi.eus` (HTTP 200); el feed municipal sigue dando 403 como control. Se aplica la variante «si llega» de §7.1.4 |
+| 2026-12-11 | Fase 6, paso 1: módulo `pipeline/kulturklik.py`. Un fallo en cualquier página aborta la descarga completa (no hay agenda a medias); si `totalItems` no cuadra con lo recibido, solo se avisa. Más de 50 páginas por mes se rechaza. Los eventos que cruzan de mes se deduplican por `id`. Con `--out-dir` guarda las páginas en bruto (`kulturklik-AAAA-MM-pN.json`) con escritura atómica |
+| 2026-12-11 | Fase 6, paso 1: fixtures reales del 11-12-2026 en `pipeline/tests/fixtures/kulturklik/` (diciembre 5 páginas, enero 2; 3,2 MB). Con hoy = 11-12: 603 descargados, 68 repetidos entre meses, 190 fuera de ventana, 345 publicables |
