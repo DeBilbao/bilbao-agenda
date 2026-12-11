@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Genera site/data/agenda.json a partir de los feeds del Ayuntamiento de Bilbao.
+"""Genera site/data/agenda.json a partir de KulturKlik y de los feeds del Ayuntamiento de Bilbao.
 
-Uso (SPECS §4.2):
+Uso (SPECS §4.2, §7.1):
   python3 pipeline/build_data.py --es <url|fichero> --eu <url|fichero>
       [--json <url|fichero>] [--json-eu <url|fichero>]
+      [--kulturklik api|<directorio>|'']
       --out site/data/agenda.json [--offline] [--today AAAA-MM-DD]
 
-Si el feed ES falla o no trae eventos, no se escribe nada y se sale con código 1,
-para que la web siga mostrando los últimos datos buenos (SPECS §4.3).
+Si el feed ES o KulturKlik fallan, o el feed ES no trae eventos, no se escribe
+nada y se sale con código 1, para que la web siga mostrando los últimos datos
+buenos (SPECS §4.3).
 """
 
 from __future__ import annotations
@@ -24,17 +26,22 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from geocode import Geocoder, in_bilbao  # noqa: E402
-from match import match_events  # noqa: E402
+import kulturklik  # noqa: E402
+from match import match_events, match_sources  # noqa: E402
 from normalize import (  # noqa: E402
     FALLBACK_CATEGORY,
+    KK_TYPE_CATEGORY,
     category_slug,
     clean_address,
     clean_district,
+    clean_kk_title,
     clean_text,
     clean_title,
     extract_phones,
     fold,
     html_to_text,
+    kk_free,
+    kk_language,
     observations_html,
     parse_date,
     parse_day_hours,
@@ -67,6 +74,13 @@ SOURCE_INFO = {
     "url": "https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural",
     "licencia": "CC BY 3.0 ES",
 }
+KK_SOURCE_INFO = {
+    "nombre": "Kulturklik — Gobierno Vasco",
+    "url": "https://opendata.euskadi.eus/api-culture/?api=culture_events",
+    "licencia": "CC BY 4.0",
+}
+# Las imágenes solo se enlazan desde este dominio (excepción de la CSP, SPECS §7.1.4 paso 5)
+KK_IMAGE_PREFIX = "https://opendata.euskadi.eus/"
 
 
 @dataclass
@@ -83,6 +97,10 @@ class Report:
     with_coords: int = 0
     without_coords: list[str] = field(default_factory=list)
     nominatim_requests: int = 0
+    kk_in_window: int | None = None  # None = KulturKlik no se ha usado
+    kk_published: int = 0
+    matches: list[tuple[str, list[str]]] = field(default_factory=list)  # título XML → títulos KulturKlik
+    municipal_only: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
     def lines(self) -> list[str]:
@@ -99,6 +117,14 @@ class Report:
             out.append(f"- Lugares sin coordenadas ({len(self.without_coords)}): {'; '.join(self.without_coords)}")
         if self.unknown_categories:
             out.append(f"- Categorías desconocidas: {', '.join(sorted(self.unknown_categories))}")
+        if self.kk_in_window is not None:
+            out.append(f"- KulturKlik: {self.kk_in_window} eventos de hoy a {kulturklik.WINDOW_DAYS} días, "
+                       f"{self.kk_published} publicados")
+            out.append(f"- Emparejados: {len(self.matches)} eventos del XML ↔ "
+                       f"{sum(len(k) for _, k in self.matches)} de KulturKlik (gana KulturKlik)")
+            out += [f"  - «{m}» → {' · '.join(f'«{k}»' for k in kk)}" for m, kk in self.matches]
+            out.append(f"- Solo en el XML (se publican tal cual): {len(self.municipal_only)}")
+            out += [f"  - «{m}»" for m in self.municipal_only]
         out += [f"- ⚠️ {w}" for w in self.warnings]
         return out
 
@@ -119,6 +145,10 @@ def _description(event: dict, json_extra: dict) -> tuple[str | None, list[dict[s
         if all(link["url"] != known["url"] for known in links):
             links.append(link)
     return combined or None, links
+
+
+# Campos añadidos en la fase 6 (SPECS §7.1). Los eventos municipales los llevan vacíos.
+_EXTRA_FIELDS_DEFAULT = {"estado": None, "precio": None, "entradas_url": None, "web_url": None, "imagenes": []}
 
 
 def build_event(es: dict, eu: dict | None, extras_es: dict, extras_eu: dict, report: Report) -> dict | None:
@@ -176,7 +206,108 @@ def build_event(es: dict, eu: dict | None, extras_es: dict, extras_eu: dict, rep
         "organiza": _bilingual(clean_text(es["organiza"]), clean_text(eu.get("organiza"))),
         "programa_url": repair_url(es["programa"]),
         "ficha_url": _bilingual(repair_url(es["parametros"]), repair_url(eu.get("parametros"))),
+        **_EXTRA_FIELDS_DEFAULT,
+        "fuente": "ayuntamiento",
     }
+
+
+
+def _int(value) -> int | None:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def build_kk_event(item: dict, report: Report) -> dict | None:
+    """Normaliza un evento de KulturKlik al modelo de SPECS §4.4 (+ campos de la fase 6)."""
+    dates = kulturklik.event_dates(item)
+    if dates is None:
+        report.invalid_dates.append(str(item.get("id")))
+        return None
+    start, end = (date.fromisoformat(d) for d in dates)
+
+    place_es, place_eu = clean_text(item.get("establishmentEs")), clean_text(item.get("establishmentEu"))
+    title_es, status_es = clean_kk_title(item.get("nameEs"), place_es)
+    title_eu, status_eu = clean_kk_title(item.get("nameEu"), place_eu or place_es)
+    if not title_es and not title_eu:
+        return None
+
+    type_code = _int(item.get("type"))
+    category = KK_TYPE_CATEGORY.get(type_code) if type_code is not None else None
+    if category is None:
+        category = FALLBACK_CATEGORY
+
+    desc_es, links_es = sanitize_html(item.get("descriptionEs"))
+    desc_eu, links_eu = sanitize_html(item.get("descriptionEu"))
+    for links, url, name in ((links_es, item.get("urlEventEs"), item.get("urlNameEs")),
+                             (links_eu, item.get("urlEventEu"), item.get("urlNameEu"))):
+        url = repair_url(url)
+        if url and all(url != known["url"] for known in links):
+            links.append({"url": url, "texto": clean_text(name) or url})
+
+    hour_text = clean_text(item.get("openingHoursEs"))
+    hour_start, hour_end = parse_hours(hour_text)
+    price_es, price_eu = clean_text(item.get("priceEs")), clean_text(item.get("priceEu"))
+    images = [img.get("imageUrl") for img in item.get("images") or [] if isinstance(img, dict)]
+
+    return {
+        "id": str(item["id"]),
+        "id_eu": None,
+        "categoria": category,
+        "titulo": _bilingual(title_es, title_eu),
+        "lugar": _bilingual(place_es, place_eu),
+        "direccion": None,  # KulturKlik no trae dirección; sus coordenadas son las del municipio y no se usan
+        "distrito": None,
+        "coords": None,
+        "inicio": start.isoformat(),
+        "fin": end.isoformat(),
+        "permanente": (end - start).days > PERMANENT_MIN_DAYS,
+        "hora_texto": hour_text,
+        "hora_inicio": hour_start,
+        "hora_fin": hour_end,
+        "horas_dia": None,
+        "gratuito": kk_free(price_es),
+        "idioma": kk_language(item.get("language")),
+        "descripcion_html": _bilingual(desc_es, desc_eu),
+        "enlaces": {"es": links_es or links_eu, "eu": links_eu or links_es},
+        "telefonos": extract_phones(" ".join([html_to_text(desc_es), html_to_text(desc_eu)])),
+        "organiza": _bilingual(clean_text(item.get("companyEs")), clean_text(item.get("companyEu"))),
+        "programa_url": None,
+        "ficha_url": None,  # se rellena con la ficha municipal si el evento empareja con el XML
+        "fuente": "kulturklik",
+        "estado": status_es or status_eu,
+        "precio": _bilingual(price_es, price_eu),
+        "entradas_url": _bilingual(repair_url(item.get("purchaseUrlEs")), repair_url(item.get("purchaseUrlEu"))),
+        "web_url": _bilingual(repair_url(item.get("sourceUrlEs")), repair_url(item.get("sourceUrlEu"))),
+        "imagenes": [url for url in images if isinstance(url, str) and url.startswith(KK_IMAGE_PREFIX)],
+    }
+
+
+def merge_sources(municipal: list[dict], kk_events: list[dict], report: Report) -> list[dict]:
+    """Fusión (SPECS §7.1.4 paso 2): si un evento del XML empareja, gana KulturKlik y se le añade
+    la ficha municipal; si no, el evento del XML se publica tal cual."""
+    matches = match_sources(municipal, kk_events)
+    by_id = {e["id"]: e for e in kk_events}
+    merged: list[dict] = []
+    for event in municipal:
+        found = matches.get(event["id"], [])
+        partners = [by_id[i] for i, _ in found]
+        if not partners:
+            report.municipal_only.append(event["titulo"]["es"])
+            merged.append(event)
+            continue
+        report.matches.append((event["titulo"]["es"], [
+            by_id[i]["titulo"]["es"] + (" (⚠️ solo por lugar, día y hora)" if reason == "lugar, día y hora" else "")
+            for i, reason in found]))
+        for kk in partners:
+            kk["ficha_url"] = event["ficha_url"]
+            # Datos que KulturKlik no tiene y el XML sí, del mismo evento
+            kk["direccion"] = kk["direccion"] or event["direccion"]
+            kk["lugar"] = kk["lugar"] or event["lugar"]
+            kk["distrito"] = kk["distrito"] or event["distrito"]
+    report.kk_published = len(kk_events)
+    return merged + kk_events
 
 
 def _sort_key(event: dict) -> tuple:
@@ -192,6 +323,7 @@ def build_agenda(
     now: datetime,
     report: Report,
     geocoder: Geocoder | None = None,
+    kk_items: list[dict] | None = None,
 ) -> dict:
     report.total_es = len(es_events)
     pairs = match_events(es_events, eu_events) if eu_events else [None] * len(es_events)
@@ -217,9 +349,18 @@ def build_agenda(
             report.duplicates += 1
             continue
         seen.add(key)
-        if geocoder:
-            event["coords"], event["distrito"] = geocoder.locate(event)
         events.append(event)
+
+    sources = [SOURCE_INFO]
+    if kk_items is not None:
+        report.kk_in_window = len(kk_items)
+        kk_events = [e for e in (build_kk_event(item, report) for item in kk_items) if e]
+        events = merge_sources(events, kk_events, report)
+        sources = [KK_SOURCE_INFO, SOURCE_INFO]
+
+    if geocoder:
+        for event in events:
+            event["coords"], event["distrito"] = geocoder.locate(event)
 
     events.sort(key=_sort_key)
     report.published = len(events)
@@ -231,14 +372,16 @@ def build_agenda(
         "version": SCHEMA_VERSION,
         "generado": now.isoformat(timespec="seconds"),
         "fecha_feed": today.isoformat(),
-        "fuente": SOURCE_INFO,
+        "fuente": SOURCE_INFO,  # se mantiene por compatibilidad con el frontend actual
+        "fuentes": sources,
         "eventos": events,
     }
 
 
 # --- Validación del modelo (SPECS §4.4) ---------------------------------------
 
-_BILINGUAL_FIELDS = ("titulo", "lugar", "direccion", "descripcion_html", "organiza", "ficha_url")
+_BILINGUAL_FIELDS = ("titulo", "lugar", "direccion", "descripcion_html", "organiza", "ficha_url",
+                     "precio", "entradas_url", "web_url")
 
 
 def validate_agenda(agenda: dict) -> list[str]:
@@ -278,6 +421,13 @@ def validate_agenda(agenda: dict) -> list[str]:
             errors.append(f"{eid}: idioma no válido")
         if event.get("gratuito") not in (True, False, None):
             errors.append(f"{eid}: gratuito no válido")
+        if event.get("fuente") not in ("ayuntamiento", "kulturklik"):
+            errors.append(f"{eid}: fuente no válida")
+        if event.get("estado") not in ("aplazado", "cancelado", None):
+            errors.append(f"{eid}: estado no válido")
+        images = event.get("imagenes")
+        if not (isinstance(images, list) and all(isinstance(u, str) and u.startswith(KK_IMAGE_PREFIX) for u in images)):
+            errors.append(f"{eid}: «imagenes» debe ser una lista de URLs de {KK_IMAGE_PREFIX}")
         for name in ("hora_inicio", "hora_fin"):
             value = event.get(name)
             if value is not None and not (len(value) == 5 and value[2] == ":"):
@@ -312,6 +462,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--eu", default=DEFAULT_SOURCES["eu"], help="XML en euskera (URL o fichero)")
     parser.add_argument("--json", default=DEFAULT_SOURCES["json"], help="JSON ES, solo para recuperar formato ('' para omitir)")
     parser.add_argument("--json-eu", default=DEFAULT_SOURCES["json_eu"], help="JSON EU, solo para recuperar formato ('' para omitir)")
+    parser.add_argument("--kulturklik", default="api",
+                        help="KulturKlik: 'api', un directorio con las páginas en bruto, o '' para omitir")
     parser.add_argument("--out", default="site/data/agenda.json", help="fichero de salida")
     parser.add_argument("--offline", action="store_true", help="sin peticiones a Nominatim: solo lugares.json y la caché")
     parser.add_argument("--lugares", type=Path, default=DEFAULT_PLACES, help="lugares curados (JSON)")
@@ -338,13 +490,26 @@ def main(argv: list[str] | None = None) -> int:
     extras_es = _load_optional(args.json, parse_json_extras, "JSON ES", report) or {}
     extras_eu = _load_optional(args.json_eu, parse_json_extras, "JSON EU", report) or {}
 
+    kk_items = None
+    if args.kulturklik:
+        reader = (kulturklik.api_reader() if args.kulturklik == "api"
+                  else kulturklik.directory_reader(Path(args.kulturklik)))
+        try:
+            fetched = kulturklik.fetch_events(today, reader)
+        except SourceError as exc:
+            report.warnings.append(f"KulturKlik: {exc}")
+            _write_summary(report, ok=False)
+            return 1
+        kk_items = fetched.events
+        report.warnings += [f"KulturKlik: {w}" for w in fetched.warnings]
+
     try:
         geocoder = Geocoder.from_files(args.lugares, args.geocache, offline=args.offline, today=today.isoformat())
     except (OSError, ValueError) as exc:
         report.warnings.append(f"Geocodificación desactivada: {exc}")
         geocoder = None
 
-    agenda = build_agenda(es_events, eu_events, extras_es, extras_eu, today, now, report, geocoder)
+    agenda = build_agenda(es_events, eu_events, extras_es, extras_eu, today, now, report, geocoder, kk_items)
     errors = validate_agenda(agenda)
     if errors or not agenda["eventos"]:
         report.warnings += errors or ["Ningún evento válido tras normalizar"]

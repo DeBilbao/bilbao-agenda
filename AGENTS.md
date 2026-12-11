@@ -32,9 +32,10 @@ python3 pipeline/build_data.py \
   --eu pipeline/tests/fixtures/AgendaMunicipal_eu.xml \
   --json pipeline/tests/fixtures/EventosInfoBilbao.json \
   --json-eu pipeline/tests/fixtures/EventosInfoBilbao_eu.json \
+  --kulturklik pipeline/tests/fixtures/kulturklik \
   --out site/data/agenda.json --offline --today 2026-12-10
 
-# Generar los datos con los feeds reales (una petición por feed; úsalo con moderación)
+# Generar los datos con los feeds reales y el API de KulturKlik (una petición por feed o página; úsalo con moderación)
 python3 pipeline/build_data.py --out site/data/agenda.json --offline
 
 # Tests del pipeline
