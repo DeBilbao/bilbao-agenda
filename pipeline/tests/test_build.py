@@ -21,6 +21,9 @@ JSON_EU = str(FIXTURES / "EventosInfoBilbao_eu.json")
 
 
 def run(*args: str) -> int:
+    # Sin red: si el test no indica otra cosa, solo el XML municipal (KulturKlik se prueba en test_merge.py)
+    if "--kulturklik" not in args:
+        args += ("--kulturklik", "")
     with contextlib.redirect_stderr(io.StringIO()):
         return build_data.main(list(args))
 
@@ -34,7 +37,7 @@ class BuildFixturesTest(unittest.TestCase):
                    "--out", str(cls.out), "--offline", "--today", "2026-12-10",
                    "--geocache", str(Path(cls.tmp.name) / "geocache.json"))
         assert code == 0, code
-        cls.agenda = json.loads(cls.out.read_text(encoding="utf-8"))
+        cls.agenda = build_data.load_agenda(cls.out)
         cls.events = cls.agenda["eventos"]
 
     @classmethod
@@ -90,8 +93,7 @@ class BuildFixturesTest(unittest.TestCase):
         self.assertIn("Christmas Tribute", self.find("Bublé")["titulo"]["es"])
 
     def test_broken_url_repaired(self):
-        text = self.out.read_text(encoding="utf-8")
-        self.assertNotIn("bilbao.eushttp", text)
+        self.assertNotIn("bilbao.eushttp", json.dumps(self.agenda))
         gabongune = self.find("Gabongune")
         urls = [link["url"] for link in gabongune["enlaces"]["es"]]
         self.assertIn("http://www.bilbao.net/cs/Satellite?cid=1279172709971&language=es&pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal", urls)
@@ -135,11 +137,12 @@ class BuildFixturesTest(unittest.TestCase):
         self.assertEqual(hours, sorted(hours))
 
     def test_output_is_deterministic(self):
-        out2 = Path(self.tmp.name) / "agenda2.json"
+        out2 = Path(self.tmp.name) / "otra" / "agenda.json"
         run("--es", ES, "--eu", EU, "--json", JSON_ES, "--json-eu", JSON_EU,
-            "--out", str(out2), "--offline", "--today", "2026-12-10")
-        first = json.loads(self.out.read_text(encoding="utf-8"))
-        second = json.loads(out2.read_text(encoding="utf-8"))
+            "--out", str(out2), "--offline", "--today", "2026-12-10",
+            "--geocache", str(Path(self.tmp.name) / "geocache2.json"))
+        first = build_data.load_agenda(self.out)
+        second = build_data.load_agenda(out2)
         first.pop("generado"), second.pop("generado")
         self.assertEqual(first, second)
 
@@ -184,7 +187,7 @@ class SafeguardsTest(unittest.TestCase):
         code = run("--es", ES, "--eu", missing, "--json", missing, "--json-eu", missing,
                    "--out", str(self.out), "--offline", "--today", "2026-12-10")
         self.assertEqual(code, 0)
-        agenda = json.loads(self.out.read_text(encoding="utf-8"))
+        agenda = build_data.load_agenda(self.out)
         self.assertEqual(len(agenda["eventos"]), 29)
         for event in agenda["eventos"]:
             self.assertEqual(event["titulo"]["es"], event["titulo"]["eu"])
@@ -194,7 +197,7 @@ class SafeguardsTest(unittest.TestCase):
         code = run("--es", ES, "--eu", EU, "--json", "", "--json-eu", "",
                    "--out", str(self.out), "--offline", "--today", "2026-12-11")
         self.assertEqual(code, 0)
-        agenda = json.loads(self.out.read_text(encoding="utf-8"))
+        agenda = build_data.load_agenda(self.out)
         self.assertTrue(all(e["fin"] >= "2026-12-11" for e in agenda["eventos"]))
         self.assertLess(len(agenda["eventos"]), 29)
 
@@ -204,6 +207,57 @@ class SafeguardsTest(unittest.TestCase):
         code = run("--es", str(padded), "--eu", "", "--json", "", "--json-eu", "",
                    "--out", str(self.out), "--offline", "--today", "2026-12-10")
         self.assertEqual(code, 0)
+
+
+
+class SplitOutputTest(unittest.TestCase):
+    """agenda.json = índice ligero; eventos/<id>.json = una ficha por evento (SPECS §4.4)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.out = self.dir / "agenda.json"
+        self.details = self.dir / "eventos"
+        self.details.mkdir()
+        (self.details / "1111111111111.json").write_text("{}", encoding="utf-8")  # ficha de un evento que ya no está
+        (self.details / "LEEME.txt").write_text("no se toca", encoding="utf-8")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def build(self, es=ES) -> int:
+        return run("--es", es, "--eu", EU, "--json", JSON_ES, "--json-eu", JSON_EU, "--out", str(self.out),
+                   "--offline", "--today", "2026-12-10", "--geocache", str(self.dir / "geocache.json"))
+
+    def test_index_and_one_detail_per_event(self):
+        self.assertEqual(self.build(), 0)
+        index = json.loads(self.out.read_text(encoding="utf-8"))
+        self.assertEqual(index["version"], 2)
+        ids = {e["id"] for e in index["eventos"]}
+        self.assertEqual(len(ids), 29)
+        for event in index["eventos"]:
+            self.assertFalse(set(build_data.DETAIL_FIELDS) & set(event), event["id"])
+        self.assertEqual({p.stem for p in self.details.glob("*.json")}, ids)
+        detail = json.loads((self.details / f"{next(iter(ids))}.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(detail), {"id", *build_data.DETAIL_FIELDS})
+
+    def test_stale_details_are_removed_and_other_files_kept(self):
+        self.assertEqual(self.build(), 0)
+        self.assertFalse((self.details / "1111111111111.json").exists())
+        self.assertTrue((self.details / "LEEME.txt").exists())
+
+    def test_failed_run_touches_nothing(self):
+        self.assertEqual(self.build(es=str(self.dir / "no-existe.xml")), 1)
+        self.assertFalse(self.out.exists())
+        self.assertTrue((self.details / "1111111111111.json").exists())
+
+    def test_round_trip(self):
+        self.assertEqual(self.build(), 0)
+        agenda = build_data.load_agenda(self.out)
+        self.assertEqual(build_data.validate_agenda(agenda), [])
+        index, details = build_data.split_agenda(agenda)
+        self.assertEqual(index, json.loads(self.out.read_text(encoding="utf-8")))
+        self.assertEqual(len(details), 29)
 
 
 if __name__ == "__main__":

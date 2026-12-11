@@ -1,5 +1,7 @@
-// Ficha de detalle de un evento (SPECS §5.5). Las acciones .ics, compartir y
-// cómo llegar llegan en la fase 4; el minimapa, en la fase 3.
+// Ficha de detalle de un evento (SPECS §5.5).
+// Se pinta en dos tiempos: al abrirla, con lo que trae el índice (título, fechas,
+// lugar, mapa); cuando llega la ficha (data/eventos/<id>.json), se rellena la zona
+// .detail__more con las acciones, la descripción y los enlaces.
 
 import { h, icon, clear } from './dom.js';
 import { t, pick, getLang } from './i18n.js';
@@ -91,7 +93,45 @@ function links(event) {
       h('li', {}, externalLink(l.url, l.texto || l.url, 'i-external', 'detail__link')))));
 }
 
-export function renderDetail(container, event) {
+// Zona que depende de la ficha. `details`: undefined = cargando, null = no se ha podido cargar.
+export function fillDetail(container, event, details) {
+  const more = container.querySelector('.detail__more');
+  if (!more) return;
+  // Si el foco está dentro, se devuelve al mismo botón después de repintar.
+  const focused = more.contains(document.activeElement) ? document.activeElement.dataset.action : null;
+  clear(more);
+  more.removeAttribute('aria-busy');
+  const organiza = pick(event.organiza);
+  const organizer = organiza
+    ? h('section', { class: 'detail__section' }, h('h3', { class: 'detail__heading' }, t('detail.organizer')), h('p', {}, organiza))
+    : null;
+
+  if (details === undefined) {
+    more.setAttribute('aria-busy', 'true');
+    more.append(actions(event), h('p', { class: 'muted detail__status', role: 'status' }, t('detail.loading')), organizer);
+  } else if (details === null) {
+    more.append(actions(event),
+      h('div', { class: 'detail__status detail__status--error', role: 'status' },
+        h('p', {}, t('detail.loadError')),
+        h('button', { class: 'button button--ghost', type: 'button', 'data-action': 'retry-detail' }, t('error.retry'))),
+      organizer);
+  } else {
+    const full = { ...event, ...details };
+    const description = pick(full.descripcion_html);
+    const descriptionEl = description ? h('div', { class: 'detail__description prose' }) : null;
+    // Única inserción de HTML: descripcion_html llega saneado del pipeline (SPECS §6).
+    if (descriptionEl) descriptionEl.innerHTML = description;
+    more.append(
+      actions(full),
+      descriptionEl ? h('section', { class: 'detail__section' }, h('h3', { class: 'detail__heading' }, t('detail.description')), descriptionEl) : null,
+      organizer,
+      links(full),
+    );
+  }
+  if (focused) more.querySelector(`[data-action="${focused}"]`)?.focus();
+}
+
+export function renderDetail(container, event, details) {
   clear(container);
   const close = h('button', { class: 'icon-button detail__close', type: 'button', 'data-action': 'close-detail', 'aria-label': t('detail.close') }, icon('i-close'));
 
@@ -103,11 +143,6 @@ export function renderDetail(container, event) {
   }
 
   container.dataset.cat = event.categoria;
-  const description = pick(event.descripcion_html);
-  const descriptionEl = description ? h('div', { class: 'detail__description prose' }) : null;
-  // Única inserción de HTML: descripcion_html llega saneado del pipeline (SPECS §6).
-  if (descriptionEl) descriptionEl.innerHTML = description;
-  const organiza = pick(event.organiza);
   const mapBox = event.coords ? h('div', { class: 'detail__map', 'aria-hidden': 'true' }) : null;
 
   container.append(
@@ -122,11 +157,9 @@ export function renderDetail(container, event) {
         row(t('detail.schedule'), event.hora_texto || h('span', { class: 'muted' }, t('time.variable'))),
         row(t('detail.where'), place(event))),
       mapBox,
-      actions(event),
-      descriptionEl ? h('section', { class: 'detail__section' }, h('h3', { class: 'detail__heading' }, t('detail.description')), descriptionEl) : null,
-      organiza ? h('section', { class: 'detail__section' }, h('h3', { class: 'detail__heading' }, t('detail.organizer')), h('p', {}, organiza)) : null,
-      links(event),
+      h('div', { class: 'detail__more' }),
     ),
   );
+  fillDetail(container, event, details);
   if (mapBox) miniMap(mapBox, event);
 }

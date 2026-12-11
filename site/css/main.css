@@ -28,6 +28,10 @@
   --cat-conferencias: #4a5bb5;
   --cat-programas: #00796b;
   --cat-otros: #5f6368;
+  --cat-cine: #6b3724;      /* sepia */
+  --cat-bertsolarismo: #4e6024; /* oliva */
+  --cat-fiestas: #7b730a;   /* dorado */
+  --cat-festival: #60245a;  /* ciruela */
 
   --radius: 0.75rem;
   --radius-sm: 0.5rem;
@@ -74,6 +78,10 @@
     --cat-conferencias: #a9b4ff;
     --cat-programas: #6fd6c6;
     --cat-otros: #bdc1c6;
+    --cat-cine: #cf9681;
+    --cat-bertsolarismo: #d5e3b5;
+    --cat-fiestas: #f2e85f;
+    --cat-festival: #f25fe3;
   }
 }
 
@@ -103,6 +111,10 @@
   --cat-conferencias: #a9b4ff;
   --cat-programas: #6fd6c6;
   --cat-otros: #bdc1c6;
+  --cat-cine: #cf9681;
+  --cat-bertsolarismo: #d5e3b5;
+  --cat-fiestas: #f2e85f;
+  --cat-festival: #f25fe3;
 }
 
 [data-cat="musica"] { --cat: var(--cat-musica); }
@@ -113,6 +125,10 @@
 [data-cat="conferencias"] { --cat: var(--cat-conferencias); }
 [data-cat="programas"] { --cat: var(--cat-programas); }
 [data-cat="otros"] { --cat: var(--cat-otros); }
+[data-cat="cine"] { --cat: var(--cat-cine); }
+[data-cat="bertsolarismo"] { --cat: var(--cat-bertsolarismo); }
+[data-cat="fiestas"] { --cat: var(--cat-fiestas); }
+[data-cat="festival"] { --cat: var(--cat-festival); }
 
 /* ---------- Base ---------- */
 
@@ -1127,6 +1143,20 @@ dialog::backdrop { background: var(--backdrop); }
 }
 
 .detail__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+/* Zona que llega con la ficha (data/eventos/<id>.json): mismo ritmo que .detail__content */
+.detail__more { display: grid; gap: 1.25rem; }
+.detail__status { margin: 0; }
+.detail__status--error {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  padding: 0.75rem var(--space);
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+.detail__status--error p { margin: 0; }
 
 .detail__section { display: grid; gap: 0.5rem; }
 

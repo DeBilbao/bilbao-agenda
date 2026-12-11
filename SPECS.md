@@ -106,6 +106,17 @@ Cada `<evento>` trae: `tipo, titulo, direccion, lugar, organiza, fechaDesde, fec
 | `programas` | Programas | Programak |
 | `otros` | (cualquier otro valor) | — |
 
+**Fase 6:** categorías que solo llegan desde KulturKlik (mapeo de sus 16 tipos en `normalize.KK_TYPE_CATEGORY`):
+
+| slug | Tipos de KulturKlik | ES | EU |
+|---|---|---|---|
+| `cine` | 9 Cine y audiovisuales | Cine | Zinema |
+| `bertsolarismo` | 7 Bertsolarismo | Bertsolarismo | Bertsolaritza |
+| `fiestas` | 16 Fiestas | Fiestas | Jaiak |
+| `festival` | 13 Festival, y las entradas paraguas («Programa …» sin lugar) | Festivales | Jaialdiak |
+
+El resto: 1 → `musica`; 2 y 4 → `teatro-danza`; 3 → `exposiciones`; 5, 6 y 10 → `conferencias`; 11 → `cursos-talleres`; 14 → `infantiles`; 8 (Feria), 12 (Concurso) y 15 (Otro) → `otros`. `programas` solo llega desde el XML.
+
 Cada categoría tiene un color y un icono propios, definidos en el frontend. Los colores deben pasar el contraste AA en modo claro y en modo oscuro.
 
 ### 3.5 Descripciones (HTML)
@@ -180,8 +191,11 @@ Navegador
 ```
 python3 pipeline/build_data.py \
   --es  <url|fichero> --eu <url|fichero> [--json <url|fichero>] [--json-eu <url|fichero>] \
+  [--kulturklik api|<directorio>|''] \
   --out site/data/agenda.json [--offline] [--today AAAA-MM-DD]
 ```
+
+- `--kulturklik` (fase 6): `api` (por defecto) descarga el API; un directorio lee las páginas en bruto (`kulturklik-AAAA-MM-pN.json`); `''` omite KulturKlik y publica solo el XML municipal.
 
 - Sin argumentos, usa las URLs reales de los cuatro feeds. Con `--json ''` o `--json-eu ''` se omite esa fuente.
 - `--offline` no hace peticiones de geocodificación: usa solo `lugares.json` y la caché.
@@ -195,7 +209,14 @@ python3 pipeline/build_data.py \
 - El log del workflow (`$GITHUB_STEP_SUMMARY`) resume: número de eventos, eventos sin pareja EU, lugares sin coordenadas y categorías desconocidas.
 - Cada feed se pide **una sola vez por ejecución**, con timeout y hasta 2 reintentos con espera. No se debe saturar el servidor municipal.
 
-### 4.4 Modelo de datos (`site/data/agenda.json`)
+### 4.4 Modelo de datos (`site/data/agenda.json` + `site/data/eventos/<id>.json`)
+
+**Desde la fase 6 (versión 2), la salida se parte en dos:**
+
+- `agenda.json` es el **índice**: la raíz y, por evento, todo salvo los campos de la ficha. Es lo que usan la lista, los filtros, el mapa y la búsqueda.
+- `eventos/<id>.json` es la **ficha** de cada evento: `id` + `descripcion_html`, `enlaces`, `telefonos`, `programa_url`, `ficha_url`, `web_url`, `entradas_url` e `imagenes`. La web la pide al abrir el detalle.
+
+El pipeline escribe primero las fichas, después el índice y al final borra las fichas que sobran (`build_data.write_agenda`); `build_data.load_agenda` reconstruye el modelo completo que se describe a continuación.
 
 ```jsonc
 {
@@ -230,10 +251,19 @@ python3 pipeline/build_data.py \
     "telefonos": ["944010010"],
     "organiza": { "es": "…", "eu": "…" },                             // o null
     "programa_url": null,
-    "ficha_url": { "es": "https://www.bilbao.eus/…", "eu": "https://www.bilbao.eus/…" }
+    "ficha_url": { "es": "https://www.bilbao.eus/…", "eu": "https://www.bilbao.eus/…" },
+    // Fase 6 (§7.1). Los eventos municipales los llevan a null / [].
+    "fuente": "kulturklik",                                           // kulturklik | ayuntamiento
+    "estado": null,                                                   // aplazado | cancelado | null
+    "precio":       { "es": "10 / 12 €", "eu": "10 / 12 €" },         // o null; texto tal cual
+    "entradas_url": { "es": "https://…", "eu": "https://…" },         // o null
+    "web_url":      { "es": "https://…", "eu": "https://…" },         // o null; página del evento en la web de origen
+    "imagenes": ["https://opendata.euskadi.eus/…"]                    // solo de ese dominio
   }]
 }
 ```
+
+Con KulturKlik, la raíz añade `"fuentes": [ {KulturKlik}, {Ayuntamiento} ]`. `fuente` se mantiene mientras el frontend la necesite.
 
 ### 4.5 Geocodificación y mapa
 
@@ -375,6 +405,76 @@ Al terminar cada fase, el agente **para, resume lo hecho y espera el OK** antes 
 3. **Mapa:** `lugares.json` semilla, geocodificación con caché, vista de mapa y vista dividida en escritorio.
 4. **Extras de UX:** `.ics`, compartir, cómo llegar, modo oscuro, PWA y estados vacíos, de error y sin conexión.
 5. **Publicación:** workflow de Actions, guía en `README.md` para activar GitHub Pages y primera ejecución acompañada con el usuario.
+6. **KulturKlik como fuente principal:** API de Open Data Euskadi para la agenda cultural, con el XML municipal como complemento. Detalle en §7.1. Rama `fase-6-kulturklik`.
+
+### 7.1 Fase 6: KulturKlik (Open Data Euskadi)
+
+**Objetivo:** superar la limitación de §2.1. KulturKlik publica la agenda cultural con antelación (meses), así que «Mañana», «Fin de semana» y «Próximos días» pasan a ser vistas completas. El XML del Ayuntamiento sigue aportando lo que KulturKlik no tiene: la oferta permanente y los programas municipales.
+
+#### 7.1.1 El API
+
+- **Documentación:** <https://opendata.euskadi.eus/api-culture/?api=culture_events>. Descriptor (Swagger 2.0): <https://opendata.euskadi.eus/contenidos/recurso_tecnico/data_apirest/es_def/adjuntos/cultural-events.json>.
+- **Base:** `https://api.euskadi.eus/culture/events/v1.0`. Bilbao = provincia `48`, municipio `167`.
+  - Por mes: `/events/byMonth/{AAAA}/{MM}/byMunicipality/48/167?_elements=N&_page=P`.
+  - Por título: `/events?name=texto&municipalityNoraCode=167`.
+  - Catálogo de tipos: `/eventType`. También existen `/events/byDate/…`, `/events/upcoming` y `/events/{id}`.
+- **Licencia:** CC BY 4.0. Actualización diaria. Se cita «Kulturklik — Gobierno Vasco» en el pie, junto a la fuente municipal.
+- **Paginación** (comprobado el 11-12-2026): `_elements` vale 20 por defecto y no tiene un límite documentado. Con `_elements=1000` devolvió los 405 eventos de diciembre en una sola página (2,1 MB). La respuesta trae `totalItems`, `totalPages` y `currentPage`. El pipeline pide páginas de 100 y recorre `totalPages`, para no depender de un límite que puede cambiar.
+- **No hay parámetro para elegir campos.** Cada evento llega completo.
+- **CORS abierto** (`Access-Control-Allow-Origin: *`). No cambia la arquitectura: el navegador solo lee `agenda.json` (§4, AGENTS regla 5).
+- **Volumen en Bilbao:** 117 eventos el 11-12-2026, 405 en diciembre y 198 ya publicados para enero.
+
+#### 7.1.2 Campos y normalización
+
+- **Útiles:** `nameEs/Eu`, `type` (1–16) con `typeEs/Eu`, `startDate/endDate`, `openingHoursEs/Eu`, `priceEs/Eu`, `purchaseUrlEs/Eu`, `establishmentEs/Eu`, `companyEs/Eu`, `language`, `images[].imageUrl`, `sourceUrlEs/Eu`, `urlEventEs/Eu`, `online`/`urlOnlineEs`, `descriptionEs/Eu`.
+- **Campos opcionales:** no todos los eventos traen todas las claves (`language`, `online` o `companyEs` pueden faltar). Una clave ausente se trata como `null`.
+- **Coordenadas:** `municipalityLatitude/Longitude` (43.256963, -2.923441) son las **del municipio**. **Nunca** se usan como ubicación de un evento. El lugar se geocodifica por `establishmentEs` con `lugares.json` (ampliando alias) y, como respaldo, con Nominatim (§4.5).
+- **Fechas:** llegan a medianoche UTC (`2026-12-12T00:00:00Z`). Se lee la parte `AAAA-MM-DD` como fecha local, **sin convertir de zona** (convertirla a Europe/Madrid no cambia el día, pero hacerlo al revés lo adelantaría).
+- **Títulos con ruido:**
+  - El prefijo «Entradas» se quita.
+  - Los sufijos de fecha y lugar («(10 y 11 de diciembre - Bilbao)») se quitan.
+  - Las marcas «(APLAZADO)» y «(CANCELADO)» se convierten en un campo `estado` y se muestran como aviso. En las fixtures llegan **como prefijo**, con mayúsculas variables y con su propia forma en euskera: «(APLAZADO) Entradas Álex Fernández (10 de diciembre - Bilbao)» / «(ATZERATUTA) Álex Fernández (abenduak 10 - Bilbao)», «(cancelado) CAMIN…» / «(bertan behera) CAMIN…».
+- **Horarios nuevos:** «19:30 + 20:30 + 21:30», «12:30 + 17:00» y texto libre. Amplían el parseo de `hora` (§3).
+- **Idioma:** el descriptor documenta `es, eu, en, fr, de, bl (bilingüe), na (ninguno)`, pero el feed trae otros códigos en mayúsculas. En diciembre de 2026: ES 115, NA 97, EU 61, sin clave 59, VI 49, EN 10, OO 6, VS 6, FR 2. **`VI`, `OO` y `VS` no están documentados.** Se publican como `idioma: null` hasta averiguar qué significan (no se mapean por intuición).
+- **Tipos:** el catálogo tiene 16. Diciembre usa 13 de ellos: 5 (Presentación), 10 (Eventos/jornadas) y 14 (Actividad infantil) no aparecen. El mapeo a categorías (incluidas las nuevas `cine`, `bertsolarismo`, `fiestas` y `festival`) se decide en el paso 3.
+- **Entradas paraguas** sin lugar («Programa Gaztejazz Bilbon 2026», «Programa Mendi Film Festival 2026»): se tratan como festival, no como un evento suelto.
+- **Descripciones:** pueden traer iframes de YouTube y clases de Facebook. Pasan por el saneador actual (§3.5). Los iframes de YouTube se convierten en un enlace al vídeo.
+
+#### 7.1.3 Solapamiento con el XML municipal (muestra del 11-12-2026)
+
+- **Todos los eventos culturales con fecha del XML están en KulturKlik**, y además **separados**:
+  - El jazz de la Bilbaina, en JAZZON Aretoa: Víctor de Diego (día 10), Thalatha (11) y Edu Cabello (12).
+  - El teatro del Pabellón 6: Compasión, Rojo Nieve y Nork in Dark?
+  - Campos Elíseos: Álex Fernández (que figura APLAZADO), Bublé Christmas Tribute y Aquí hay match.
+  - También The Book of Mormon y Uhinak.
+- **Los títulos no siempre coinciden:** «Bajo nieve» en el XML es «Rojo Nieve» en KulturKlik, y «Nork in dak?» es «NORK IN DARK?». Por eso se empareja primero por fecha + hora + lugar y después por el parecido del título. **Un evento agrupado del XML puede emparejar con varios de KulturKlik.**
+- **Solo en el XML:** la Red de Caminantes y la oferta permanente (Gabarra Athletic, ERAIN, grúa Carola, funicular, Scape Room, ALEA, Euskararen Interpretazio Zentroa…).
+
+#### 7.1.4 Plan por pasos
+
+Cada paso es pequeño, va con tests, y al cerrarlo el agente **para para que el usuario lo revise**. Se empieza por el 6 y el 1.
+
+1. **Descarga de KulturKlik** (módulo nuevo en `pipeline/`):
+   - Pide el mes actual y el siguiente, con paginación.
+   - Alcance: de hoy a 30 días.
+   - Fixtures reales en `pipeline/tests/fixtures/`, guardadas byte a byte.
+   - Cada URL se pide una sola vez por ejecución, con timeout y reintentos (§4.3).
+2. **Fusión:**
+   - Si un evento del XML empareja, gana KulturKlik y se añade el enlace a la ficha municipal.
+   - Si no empareja, se publica tal cual.
+   - El log lista los emparejados y los no emparejados.
+3. **Categorías:** mapeo de los 16 tipos (nuevas: `cine`, `bertsolarismo`, `fiestas`, `festival`), con color e icono que pasen AA.
+4. **Frontend:**
+   - Las exposiciones salen de la línea de tiempo de «Hoy».
+   - Vista «Próximos días».
+   - Precio y botón de entradas.
+   - Aviso de aplazado o cancelado.
+   - Se reescribe la nota de «solo se publica lo de hoy» (§2.1).
+   - `agenda.json` se parte en un índice ligero y fichas que se cargan bajo demanda.
+5. **Imágenes:** hotlink desde `opendata.euskadi.eus`, como excepción documentada a la regla 5 de AGENTS.md. Se añade a `img-src` de la CSP y se cargan de forma diferida (`loading="lazy"`). No se muestra ninguna imagen que no venga en la fuente.
+6. **Prueba de acceso desde GitHub Actions:** workflow temporal en esta rama para comprobar si los runners llegan a `api.euskadi.eus` (el Ayuntamiento los bloquea, §12).
+   - **Si llegan:** Actions descarga KulturKlik a diario. `actualizar.sh` sigue trayendo el XML municipal y guarda la copia en bruto en el repo, para que Actions pueda recombinar las dos fuentes.
+   - **Si no llegan:** todo se descarga desde `actualizar.sh`, como hoy.
 
 ---
 
@@ -469,3 +569,28 @@ Al terminar cada fase, el agente **para, resume lo hecho y espera el OK** antes 
 | 2026-12-10 | Skyline de la ría (Carola, Euskalduna, Guggenheim, La Salve, Zubizuri, funicular, Arriaga), dibujo propio en el sprite: en el pie desde tablet; en el móvil, fondo muy tenue de la cabecera. Los textos con humor bilbaíno quedan pendientes de decidir |
 | 2026-12-10 | El repositorio pasa de `bilbao-agenda-claude` a `bilbao-agenda`: la web se publica en `https://debilbao.github.io/bilbao-agenda/`. Actualizados `index.html` (hreflang y Open Graph), el `User-Agent` del pipeline, `actualizar.sh` y el README |
 | 2026-12-10 | Licencia MIT (a nombre de DeBilbao) para el código y los dibujos propios. No cubre los datos del Ayuntamiento (CC BY 3.0 ES), ni Leaflet (BSD-2) ni la tipografía (OFL), como se indica en `LICENSE` |
+| 2026-12-11 | Fase 6: KulturKlik (API de Open Data Euskadi, CC BY 4.0) pasa a ser la fuente principal de la agenda. El XML municipal queda como complemento (permanentes y programas municipales). Plan en §7.1 |
+| 2026-12-11 | Fase 6: las coordenadas de KulturKlik son las del municipio y no se usan nunca como ubicación. Los lugares se geocodifican por `establishmentEs` con `lugares.json` y Nominatim |
+| 2026-12-11 | Fase 6: las fechas de KulturKlik (`…T00:00:00Z`) se leen como fecha local, sin convertir de zona |
+| 2026-12-11 | Fase 6: «(APLAZADO)» y «(CANCELADO)» se quitan del título y pasan a un campo `estado` que la interfaz muestra como aviso |
+| 2026-12-11 | Fase 6: fusión con el XML. Se empareja por fecha + hora + lugar y después por el parecido del título. Si empareja, gana KulturKlik y se añade el enlace a la ficha municipal. Un evento agrupado del XML puede emparejar con varios de KulturKlik |
+| 2026-12-11 | Fase 6: se descarga el mes actual y el siguiente, en páginas de 100 recorriendo `totalPages`, y se publica de hoy a 30 días. No se observó límite de `_elements` (con 1000 llegaron los 405 eventos de diciembre), pero no se depende de ello |
+| 2026-12-11 | Fase 6: los códigos de idioma `VI`, `OO` y `VS` no están documentados en el descriptor. Se publican como `idioma: null` hasta verificarlos |
+| 2026-12-11 | Fase 6: imágenes con hotlink desde `opendata.euskadi.eus` como excepción documentada a «nada de terceros en tiempo de ejecución» (CSP `img-src`, carga diferida). AGENTS.md regla 5 se actualizará en el paso 5 |
+| 2026-12-11 | Fase 6: workflow temporal para comprobar si GitHub Actions llega a `api.euskadi.eus`. Si llega, Actions descarga KulturKlik a diario y `actualizar.sh` aporta el XML municipal en bruto para recombinar |
+| 2026-12-11 | Fase 6, paso 6: GitHub Actions **sí llega** a `api.euskadi.eus` y a `opendata.euskadi.eus` (HTTP 200); el feed municipal sigue dando 403 como control. Se aplica la variante «si llega» de §7.1.4 |
+| 2026-12-11 | Fase 6, paso 1: módulo `pipeline/kulturklik.py`. Un fallo en cualquier página aborta la descarga completa (no hay agenda a medias); si `totalItems` no cuadra con lo recibido, solo se avisa. Más de 50 páginas por mes se rechaza. Los eventos que cruzan de mes se deduplican por `id`. Con `--out-dir` guarda las páginas en bruto (`kulturklik-AAAA-MM-pN.json`) con escritura atómica |
+| 2026-12-11 | Fase 6, paso 1: fixtures reales del 11-12-2026 en `pipeline/tests/fixtures/kulturklik/` (diciembre 5 páginas, enero 2; 3,2 MB). Con hoy = 11-12: 603 descargados, 68 repetidos entre meses, 190 fuera de ventana, 345 publicables |
+| 2026-12-11 | Fase 6, paso 2: si KulturKlik falla, no se publica (código 1) y la web sigue con los últimos datos buenos. Publicar solo el XML dejaría la agenda en una veintena de eventos. Qué hacer si falla el XML y KulturKlik no se decide en el paso 6 |
+| 2026-12-11 | Fase 6, paso 2: reglas de emparejamiento. El evento de KulturKlik debe empezar dentro de las fechas del XML (un día de margen antes del inicio y después del fin, nunca pasado el último día). Lugar distinto = no empareja. Se acepta con título ≥ 0,6 y mismo lugar; con título ≥ 0,85 sin lugar (si el título es una sola palabra, además la misma hora); o, como emparejamiento débil marcado ⚠️ en el log, con mismo lugar, mismo día y misma hora aunque el título no se parezca («Etzakit» / «Etzatik»). Si el XML no trae lugar, se toma el de sus parejas ya confirmadas (teatro del Pabellón 6). Se ignoran palabras genéricas (concierto, taller, presentación, libro, Navidad…) |
+| 2026-12-11 | Fase 6, paso 2: al emparejar, el evento de KulturKlik recibe la `ficha_url` municipal y, si le faltan, la dirección, el lugar y el distrito del XML (son datos del mismo evento). El evento del XML deja de publicarse |
+| 2026-12-11 | Fase 6, paso 2: tipos de KulturKlik mapeados de forma provisional a las categorías actuales (Concierto → música, Teatro y Danza → teatro-danza, etc.; Cine, Bertsolarismo, Feria, Concurso, Festival, Otro y Fiestas → otros) hasta el paso 3 |
+| 2026-12-11 | Fase 6, paso 2: los títulos de KulturKlik solo se limpian (estado, «Entradas», sufijo de fecha o de lugar entre paréntesis); no pasan por `clean_title`, que separaría «"…?"». Los idiomas VI, OO y VS se publican como null |
+| 2026-12-11 | Fase 6, paso 2: con las fixtures (hoy = 10-12), 12 eventos del XML emparejan con 19 de KulturKlik (2 débiles: Etzatik y la presentación de Bidebarrieta), 17 del XML se publican tal cual y salen 372 eventos. `agenda.json` pasa de 26 KB a 1,96 MB (437 KB con gzip): no se publica hasta partirlo (paso 4). Solo 68 eventos tienen coordenadas: hay que ampliar los alias de `lugares.json` con los lugares de KulturKlik |
+| 2026-12-11 | Fase 6, paso 3: mapeo de los 16 tipos de KulturKlik (tabla en §3.4). Feria, Concurso y Otro van a `otros`: la feria de publicaciones BALA no es una fiesta. Las entradas que empiezan por «Programa» / «Egitaraua» y no traen lugar son `festival`, salvo las de tipo Fiestas (Santo Tomás). Con las fixtures, `otros` baja de 75 a 38 eventos |
+| 2026-12-11 | Fase 6, paso 3: colores nuevos, con el mismo tono en claro / oscuro: cine sepia `#6b3724` / `#cf9681`, bertsolarismo oliva `#4e6024` / `#d5e3b5`, fiestas dorado `#7b730a` / `#f2e85f`, festival ciruela `#60245a` / `#f25fe3`. Elegidos para maximizar la diferencia con los existentes (ΔE mínimo de la paleta: 24 en claro, 25 en oscuro, igual que antes). Iconos de dibujo propio: película, bocadillo con versos, banderines y carpa |
+| 2026-12-11 | Fase 6, paso 3: `test_categories.py` comprueba que cada categoría del pipeline tiene chip, color en los tres bloques del CSS, icono y texto es/eu, y que todos los colores pasan AA: 4,5:1 sobre la tarjeta (texto de categoría, número del marcador) y 3:1 sobre el chip activo (icono y ✓). La validación de `agenda.json` rechaza categorías desconocidas |
+| 2026-12-11 | Fase 6, paso 4 (1.ª tanda): `agenda.json` se parte en índice + una ficha por evento (`site/data/eventos/<id>.json`), elegido por el usuario frente a un único fichero de detalles o 16 trozos. Con las fixtures: índice de 246 KB (27 KB con gzip, como el `agenda.json` actual) y fichas de 4,5 KB de media (la mayor, el programa de Navidad, 100 KB). Formato versión 2 |
+| 2026-12-11 | Fase 6, paso 4: la búsqueda mira el título, el lugar, la dirección, el organizador y el distrito, en las dos lenguas; ya no las descripciones, que están en las fichas (decisión del usuario). Por eso `organiza` se queda en el índice |
+| 2026-12-11 | Fase 6, paso 4: la ficha se pinta en dos tiempos: al abrirla, con los datos del índice; al llegar `eventos/<id>.json`, se rellena la zona `.detail__more` (acciones, descripción, organizador, enlaces) y se devuelve el foco al botón donde estaba. Si falla, aviso con «Reintentar». Si el índice trae las fichas dentro (formato 1, quizá guardado sin conexión), se usan sin descargar |
+| 2026-12-11 | Fase 6, paso 4: el service worker (`VERSION` v3) trata las fichas como `agenda.json` (primero la red; sin conexión, la copia guardada). Sin conexión solo se ven las fichas ya abiertas. Al llegar un índice nuevo borra de la caché las fichas de eventos que ya no están. `actualizar.sh` añade `site/data` entero con `git add -A` (fichas nuevas y borradas) |

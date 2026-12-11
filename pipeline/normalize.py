@@ -398,3 +398,108 @@ def extract_phones(text: str) -> list[str]:
     if _SHORT_RE.search(remaining) and "010" not in phones:
         phones.append("010")
     return phones
+
+
+# --- KulturKlik (SPECS §7.1.2) -------------------------------------------------
+
+# Categorías nuevas de la fase 6 (solo llegan desde KulturKlik). Orden de la interfaz en site/js/filters.js.
+KK_ONLY_CATEGORIES = ("cine", "bertsolarismo", "fiestas", "festival")
+ALL_CATEGORIES = (*CATEGORIES, *KK_ONLY_CATEGORIES, FALLBACK_CATEGORY)
+
+# Tipos de KulturKlik (/eventType) → categoría (SPECS §7.1.4, paso 3)
+KK_TYPE_CATEGORY: dict[int, str] = {
+    1: "musica",           # Concierto
+    2: "teatro-danza",     # Teatro
+    3: "exposiciones",     # Exposición
+    4: "teatro-danza",     # Danza
+    5: "conferencias",     # Presentación
+    6: "conferencias",     # Conferencia
+    7: "bertsolarismo",    # Bertsolarismo
+    8: "otros",            # Feria (de publicaciones, mercado de Navidad…)
+    9: "cine",             # Cine y audiovisuales
+    10: "conferencias",    # Eventos/jornadas
+    11: "cursos-talleres",  # Formación
+    12: "otros",           # Concurso
+    13: "festival",        # Festival
+    14: "infantiles",      # Actividad infantil
+    15: "otros",           # Otro
+    16: "fiestas",         # Fiestas
+}
+
+_UMBRELLA_RE = re.compile(r"^\s*(programa|egitaraua)\b", re.IGNORECASE)
+
+
+def kk_category(type_code: int | None, title: str | None, place: str | None) -> str:
+    """Categoría de un evento de KulturKlik. Las entradas paraguas sin lugar
+    («Programa Gaztejazz Bilbon 2026») son un festival, no un evento suelto."""
+    category = KK_TYPE_CATEGORY.get(type_code, FALLBACK_CATEGORY) if type_code is not None else FALLBACK_CATEGORY
+    if not place and category != "fiestas" and _UMBRELLA_RE.match(title or ""):
+        return "festival"
+    return category
+
+
+_STATUS_RE = re.compile(
+    r"^\s*\(\s*(aplazad[oa]|atzeratuta|cancelad[oa]|suspendid[oa]|bertan\s+behera)\s*\)\s*", re.IGNORECASE)
+_STATUS_VALUE = {"aplaz": "aplazado", "atzer": "aplazado", "cance": "cancelado", "suspe": "cancelado", "berta": "cancelado"}
+_TICKETS_RE = re.compile(r"^\s*(?:entradas|sarrerak)\s+", re.IGNORECASE)
+_MONTHS = ("enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre|"
+           "urtarril|otsail|martxo|apiril|maiatz|ekain|uztail|abuztu|irail|urri|azaro|abendu")
+# «(10 y 11 de diciembre - Bilbao)», «(abenduak 10 - Bilbao)», «(5 de diciembre - Santana 27)»
+_DATE_SUFFIX_RE = re.compile(r"\s*\((?=[^()]*\b(?:\d{1,2}\b[^()]*\b(?:" + _MONTHS + r")|(?:" + _MONTHS + r")\w*\s+\d{1,2}))[^()]*\)\s*$",
+                             re.IGNORECASE)
+
+
+def split_status(title: str | None) -> tuple[str | None, str | None]:
+    """Separa la marca «(APLAZADO)» / «(CANCELADO)» (y sus formas en euskera) del título."""
+    title = clean_text(title)
+    if not title:
+        return None, None
+    match = _STATUS_RE.match(title)
+    if not match:
+        return title, None
+    return title[match.end():].strip() or None, _STATUS_VALUE[fold(match.group(1))[:5]]
+
+
+_TRAILING_PAREN_RE = re.compile(r"\s*\(([^()]*)\)\s*$")
+
+
+def _is_place_suffix(content: str, place: str | None) -> bool:
+    content = fold(content)
+    if re.fullmatch(r"bi+lbao", content):  # también la errata «Biilbao»
+        return True
+    place = fold(place or "")
+    return bool(place) and len(content) >= 4 and (content in place or place in content)
+
+
+def clean_kk_title(title: str | None, place: str | None = None) -> tuple[str | None, str | None]:
+    """Título de KulturKlik sin ruido: (título, estado). Estado: aplazado | cancelado | None.
+
+    Quita el prefijo «Entradas» y el sufijo entre paréntesis con la fecha o con
+    el lugar del evento («(10 y 11 de diciembre - Bilbao)», «(Santana 27)»).
+    """
+    title, status = split_status(title)
+    if not title:
+        return None, status
+    title = _TICKETS_RE.sub("", title)
+    title = _DATE_SUFFIX_RE.sub("", title).strip()
+    suffix = _TRAILING_PAREN_RE.search(title)
+    if suffix and suffix.start() > 0 and _is_place_suffix(suffix.group(1), place):
+        title = title[:suffix.start()].strip()
+    # Sin clean_title: los títulos de KulturKlik no traen frases pegadas, y separarlas rompería «"…?"»
+    return clean_text(title), status
+
+
+def kk_language(code: str | None) -> str | None:
+    """Solo los códigos documentados y con equivalente en el modelo (VI, OO, VS: sin verificar)."""
+    return {"es": "es", "eu": "eu", "bl": "bilingue"}.get((code or "").strip().lower())
+
+
+def kk_free(price: str | None) -> bool | None:
+    value = fold(clean_text(price) or "")
+    if not value:
+        return None
+    if re.search(r"\b(gratis|gratuit[oa]|doan|dohain|sarrera librea|entrada libre)\b", value):
+        return True
+    if re.search(r"\d", value) and ("€" in value or "eur" in value):
+        return False
+    return None

@@ -23,7 +23,8 @@ esac
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-DATA=site/data/agenda.json
+DATA_DIR=site/data            # índice (agenda.json) + fichas (eventos/<id>.json)
+DATA=$DATA_DIR/agenda.json
 CACHE=data/geocache.json
 SITE_URL="https://debilbao.github.io/bilbao-agenda/"
 
@@ -35,8 +36,9 @@ command -v git >/dev/null || fail "Falta git."
 
 branch="$(git branch --show-current)"
 [ "$branch" = "main" ] || fail "Estás en la rama «${branch}». Cambia a main (git switch main) y vuelve a ejecutarlo."
-git diff --quiet -- "$DATA" "$CACHE" && git diff --cached --quiet -- "$DATA" "$CACHE" \
-  || fail "Hay cambios sin guardar en $DATA o $CACHE. Revísalos antes de actualizar."
+git diff --quiet -- "$DATA_DIR" "$CACHE" && git diff --cached --quiet -- "$DATA_DIR" "$CACHE" \
+  && [ -z "$(git ls-files --others --exclude-standard -- "$DATA_DIR")" ] \
+  || fail "Hay cambios sin guardar en $DATA_DIR o $CACHE. Revísalos antes de actualizar."
 
 say "Trayendo la última versión del repositorio…"
 git pull --ff-only --quiet || fail "No se ha podido hacer git pull. Resuelve el estado del repo y vuelve a intentarlo."
@@ -56,7 +58,8 @@ say "Descargando la agenda del Ayuntamiento y generando los datos…"
 # Si el feed ES falla, el pipeline no toca agenda.json y sale con error.
 python3 pipeline/build_data.py --out "$DATA" || fail "No se han podido generar los datos. La web sigue con los anteriores."
 
-git add "$DATA" "$CACHE"
+# -A: también las fichas nuevas y las de eventos que ya no están
+git add -A -- "$DATA_DIR" "$CACHE"
 if git diff --cached --quiet; then
   say "Los datos no han cambiado: no hay nada que publicar."
   exit 0

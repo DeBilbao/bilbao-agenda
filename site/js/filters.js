@@ -3,8 +3,8 @@
 import { addDays, weekendDays } from './dates.js';
 
 export const CATEGORIES = [
-  'musica', 'teatro-danza', 'exposiciones', 'infantiles',
-  'cursos-talleres', 'conferencias', 'programas', 'otros',
+  'musica', 'teatro-danza', 'cine', 'exposiciones', 'festival', 'fiestas', 'bertsolarismo',
+  'infantiles', 'cursos-talleres', 'conferencias', 'programas', 'otros',
 ];
 export const EVENT_LANGS = ['es', 'eu', 'bilingue'];
 
@@ -17,21 +17,17 @@ export function fold(text) {
   return (text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
-function stripTags(html) {
-  return (html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-}
-
 function both(field) {
   return field ? `${field.es || ''} ${field.eu || ''}` : '';
 }
 
-// Añade a cada evento el texto de búsqueda en los dos idiomas.
+// Añade a cada evento el texto de búsqueda en los dos idiomas. Solo campos del
+// índice: las descripciones están en las fichas, que se cargan al abrir el detalle.
 export function prepareEvents(events) {
   return events.map((e) => ({
     ...e,
     _search: fold([
-      both(e.titulo), both(e.lugar), both(e.direccion), e.distrito || '',
-      stripTags(e.descripcion_html?.es), stripTags(e.descripcion_html?.eu),
+      both(e.titulo), both(e.lugar), both(e.direccion), both(e.organiza), e.distrito || '',
     ].join(' ')),
   }));
 }
