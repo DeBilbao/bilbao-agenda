@@ -1,0 +1,39 @@
+{
+ "id": "2026120109562650",
+ "descripcion_html": {
+  "es": "<p>Sus Majestades los Reyes Magos de Oriente, <strong><em>Melchor, Gaspar y Baltasar, </em></strong>ya tienen casi todo listo para su próxima visita a Bilbao. Y uno de los hitos que tienen marcados en su agenda es la <strong>recepción en el Salón Árabe del Ayuntamiento,</strong> <strong>el lunes 5 de enero, entre las 10:00 y las 14:00 horas</strong>, donde se encontrarán con las niñas y niños que quieran entregarles en persona sus cartas y contarles sus sueños y preocupaciones.</p><ul><li><strong>Entradas recepción Reyes Magos 2026 en el Teatro Arriaga Bilbao</strong></li><li><a href=\"https://www.kulturklik.euskadi.eus/evento/2026/11/24/bilbao-gabonak-2026-2027-programa-navidad-en-bilbao/webkklik00-detalle/es/\" target=\"_blank\" rel=\"noopener noreferrer\">Dentro del </a><strong><a href=\"https://www.kulturklik.euskadi.eus/evento/2026/11/24/bilbao-gabonak-2026-2027-programa-navidad-en-bilbao/webkklik00-detalle/es/\" target=\"_blank\" rel=\"noopener noreferrer\">programa de Navidad 2026-2027 en Bilbao.</a></strong></li></ul>",
+  "eu": "<p>Ekialdeko Errege Magoek, <strong><em>Meltxor, Gaspar eta Baltasar</em>,</strong> ia dena prest dute Bilbora egingo duten haien hurrengo bisitarako. Eta agendan markatuta duten mugarrietako bat da <strong>Udaletxeko Areto Arabiarrean egingo duten harrera, urtarrilaren 5ean, astelehena, 10:00etatik 14:00etara</strong>. Bertan, gutunak zuzenean eman eta ametsak eta kezkak kontatu nahi dizkieten haurrekin topo egingo dute.</p><ul><li><strong>Errege Magoei Arriaga Antzokian 2026ko harrera egiteko sarrerak</strong></li><li><a href=\"https://www.kulturklik.euskadi.eus/ekitaldia/2026/11/24/bilbao-gabonak-2026-2027-bilboko-gabonetako-egitarau-osoa/webkklik00-detalle/eu/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>2026-2027ko Gabonetako egitaraua, Bilbon.</strong></a></li></ul>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://www.kulturklik.euskadi.eus/evento/2026/11/24/bilbao-gabonak-2026-2027-programa-navidad-en-bilbao/webkklik00-detalle/es/",
+    "texto": "Dentro del"
+   },
+   {
+    "url": "https://www.kulturklik.euskadi.eus/evento/2026/11/24/bilbao-gabonak-2026-2027-programa-navidad-en-bilbao/webkklik00-detalle/es/",
+    "texto": "programa de Navidad 2026-2027 en Bilbao."
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://www.kulturklik.euskadi.eus/ekitaldia/2026/11/24/bilbao-gabonak-2026-2027-bilboko-gabonetako-egitarau-osoa/webkklik00-detalle/eu/",
+    "texto": "2026-2027ko Gabonetako egitaraua, Bilbon."
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Noticia_FA&cid=1279251764198&language=es&pageid=3000075248&pagename=Bilbaonet/BIO_Noticia_FA/BIO_Noticia",
+  "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Noticia_FA&cid=1279251764198&language=es&pageid=3000075248&pagename=Bilbaonet/BIO_Noticia_FA/BIO_Noticia"
+ },
+ "entradas_url": {
+  "es": "https://kulturabilbao.vivetix.com/es",
+  "eu": "https://kulturabilbao.vivetix.com/es"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026120109562650/es_def/images/EntradasrecepcionReyesMagos2026enAyuntamientodeBilbao.jpg"
+ ]
+}

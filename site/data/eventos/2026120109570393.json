@@ -1,0 +1,32 @@
+{
+ "id": "2026120109570393",
+ "descripcion_html": {
+  "es": "<p><em>Espectáculo de improvisación donde cuatro actores e improvisadores generarán, a partir de diferentes propuestas del público, varias historias que sucederán por primera y última vez. Espectáculo lleno de sorpresas, emociones y sobretodo mucho humor.</em></p><p><em>Reservas: judasdelaimpro@gmail.com</em></p>",
+  "eu": "<p><em>Espectáculo de improvisación donde cuatro actores e improvisadores generarán, a partir de diferentes propuestas del público, varias historias que sucederán por primera y última vez. Espectáculo lleno de sorpresas, emociones y sobretodo mucho humor.</em></p><p><em>Reservas: judasdelaimpro@gmail.com</em></p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://hikaateneo.eus/",
+    "texto": "Hika Ateneo (Bilbao)"
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://hikaateneo.eus/",
+    "texto": "Hika Ateneo (Bilbao)"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://hikaateneo.eus/egutegia/",
+  "eu": "https://hikaateneo.eus/egutegia/"
+ },
+ "entradas_url": null,
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026120109570393/es_def/images/45.jpg"
+ ]
+}

@@ -1,4 +1,26 @@
 {
  "_info": "Caché automática de Nominatim (SPECS §4.5). La genera el pipeline; no la edites a mano: cura los lugares en lugares.json.",
- "consultas": {}
+ "consultas": {
+  "avenida abandoibarra 4 48011 bilbao": {
+   "direccion": "Avenida Abandoibarra 4 48011 Bilbao",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
+   "fecha": "2026-12-11"
+  },
+  "bizkaia aretoa ehu abandoibarra 3": {
+   "direccion": "Bizkaia Aretoa (EHU). Abandoibarra, 3",
+   "coords": null,
+   "fecha": "2026-12-11"
+  },
+  "la perrera sabino arana 50": {
+   "direccion": "La Perrera. Sabino Arana, 50",
+   "coords": [
+    43.25659,
+    -2.94914
+   ],
+   "fecha": "2026-12-11"
+  }
+ }
 }

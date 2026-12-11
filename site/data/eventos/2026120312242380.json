@@ -1,0 +1,35 @@
+{
+ "id": "2026120312242380",
+ "descripcion_html": {
+  "es": "<p>El 28 de octubre se presentará el libro <strong><em>TODAS LAS NOCHES, TODAS LAS CIUDADES</em></strong>de la escritora Dolores Redondo.</p><p><strong>DOLORES REDONDO</strong> conversa con el periodista <strong>CÉSAR COCA.</strong></p>",
+  "eu": "<p>Urrairen 28an, Dolores Redondo idazlearen <strong><em>TODAS LAS NOCHES, TODAS LAS CIUDADES</em></strong> liburuaren aurkezpena egingo da.</p><p><strong>DOLORES REDONDO</strong> hizketan arituko da <strong>CÉSAR COCA</strong> kazetariarekin.</p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "http://www.facebook.com/BidebarrietaKulturgunea",
+    "texto": "Bidebarrieta Kulturgunea"
+   }
+  ],
+  "eu": [
+   {
+    "url": "http://www.facebook.com/BidebarrietaKulturgunea",
+    "texto": "Bidebarrieta Kulturgunea"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://blogbibliotekak.bilbao.eus/files//2026/11/BIBLIOTEKAK-ABENDUA-26-DICIEMBRE.pdf",
+  "eu": "https://blogbibliotekak.bilbao.eus/files//2026/11/BIBLIOTEKAK-ABENDUA-26-DICIEMBRE.pdf"
+ },
+ "entradas_url": {
+  "es": "https://kulturabilbao.vivetix.com/eu/entradas-bidebarrieta-kulturgunea-2026-todas-las-noches-todas-las-ciudades-z8la/session?token=tp0b8dSeoO9",
+  "eu": "https://kulturabilbao.vivetix.com/eu/entradas-bidebarrieta-kulturgunea-2026-todas-las-noches-todas-las-ciudades-z8la/session?token=tp0b8dSeoO9"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026120312242380/es_def/images/186.jpg"
+ ]
+}

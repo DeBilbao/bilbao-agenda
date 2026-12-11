@@ -1,0 +1,38 @@
+{
+ "id": "2026071313364037",
+ "descripcion_html": {
+  "es": "<p>El 11 de diciembre, el grupo <strong>Mala Gestión</strong> actuará en la sala Stage Live de Bilbao.</p>",
+  "eu": "<p>Abenduaren 11n, <strong>Mala Gestión</strong> taldea arituko da Bilboko Stage Live aretoan.</p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://www.stagelivebilbao.com/",
+    "texto": "Stage Live Bilbao"
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://www.stagelivebilbao.com/",
+    "texto": "Stage Live Bilbao"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": {
+  "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251732756&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+  "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251733122&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+ },
+ "web_url": {
+  "es": "https://www.stagelivebilbao.com/event/mala-gestion-en-bilbao-sala-stage-live/",
+  "eu": "https://www.stagelivebilbao.com/event/mala-gestion-en-bilbao-sala-stage-live/"
+ },
+ "entradas_url": {
+  "es": "https://lasttour.org/es/agenda/mala-gestion/?date=11-12-2026&_gl=1*1lf5pzi*_up*MQ..*_ga*MTQ2ODgzNzEwOC4xNzg2OTUzOTc5*_ga_DZ1C72Z0E9*czE3ODY5NTM5NzkkbzEkZzAkdDE3ODY5NTM5NzkkajYwJGwwJGg1MzExMDE5OA..",
+  "eu": "https://lasttour.org/es/agenda/mala-gestion/?date=11-12-2026&_gl=1*1lf5pzi*_up*MQ..*_ga*MTQ2ODgzNzEwOC4xNzg2OTUzOTc5*_ga_DZ1C72Z0E9*czE3ODY5NTM5NzkkbzEkZzAkdDE3ODY5NTM5NzkkajYwJGwwJGg1MzExMDE5OA.."
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026071313364037/es_def/images/images21.jfif"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "2026100812302641",
+ "descripcion_html": {
+  "es": "<p>Bilbao Orkestra Sinfonikoa</p><p>Sociedad Coral de Bilbao</p><p>María Espada, soprano</p><p>Alberto Miguélez Rouco, contratenor</p><p>Juan Sancho, tenor</p><p>Joan Martín-Royo, bajo</p><p>Coros participantes</p><p>Dirección/ Zuzendaria:</p><p>Mireia Barrera</p><p><br>La Orquesta Sinfónica de Bilbao y “la Caixa” organizan El Mesías Participativo Bilbao 2026.<br>Los conciertos participativos de “la Caixa” ofrecen una experiencia única que reúne a cantantes aficionados a la música coral junto con orquestas, solistas y directores de reconocido prestigio internacional para interpretar algunas de las obras del repertorio sinfónico-coral más emblemáticas de todos los tiempos.</p><p>Este año, más de 340 cantantes aficionados de Bilbao cantarán las partes corales de la obra desde sus butacas en el Palacio Euskalduna.</p><p>Después de meses de ensayos conjuntos, este proyecto musical y pedagógico culminará con una nueva y emocionante versión participativa de El Mesías, de G. F. Händel.</p>",
+  "eu": "<p>Bilbao Orkestra Sinfonikoa</p><p>Bilbaoko Koral Elkartea</p><p>María Espada, sopranoa</p><p>Alberto Miguélez Rouco, kontratenorra</p><p>Juan Sancho, tenorra</p><p>Joan Martín-Royo, baxua</p><p><br>Coros participantes</p><p><br>Dirección/ Zuzendaria:</p><p>Mireia Barrera</p><p>Bilbao Orkestra Sinfonikoak eta ”la Caixa”-k Bilboko 2026ko Mesias Partizipatiboa antolatu dute.</p><p>\"La Caixa”-k antolatzen dituen kontzertu partizipatiboak esperientzia gogoangarria izaten dira. Koru-musikaren zale diren abeslariak eta nazioartean ospe handia duten orkestra, bakarlari eta zuzendariak elkartzen ditu errepertorio sinfoniko-koraleko betiereko obrarik gailenetako bat interpretatzeko.</p><p>Aurten, Bilboko 340 abeslari amateur baino gehiago elkartuko dira Euskalduna Jauregian, bertako eserlekuetatik Mesiasen koru-zatiak abesteko.</p><p>Hilabeteak eman dituzte elkarrekin entseatzen, eta, orain, proiektu musikal eta pedagogiko honi bukaera emateko unea iritsi da eta G. F. Händelen Mesias obraren bertsio partizipatibo zirraragarri bat entzuteko.</p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://www.euskalduna.eus/",
+    "texto": "Palacio Euskalduna"
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://www.euskalduna.eus/eu/",
+    "texto": "Euskalduna Jauregia"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": {
+  "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251728255&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+  "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251728815&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+ },
+ "web_url": {
+  "es": "https://www.euskalduna.eus/es/detalle/MESIAS26@Janto_KB/PAEU1",
+  "eu": "https://www.euskalduna.eus/eu/detalle/MESIAS26@Janto_KB/PAEU1"
+ },
+ "entradas_url": {
+  "es": "https://www.euskalduna.eus/es/detalle/MESIAS26@Janto_KB/PAEU1",
+  "eu": "https://www.euskalduna.eus/eu/detalle/MESIAS26@Janto_KB/PAEU1"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026100812302641/es_def/images/emb.jpg"
+ ]
+}

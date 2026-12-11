@@ -1,0 +1,43 @@
+{
+ "id": "2026112313433668",
+ "descripcion_html": {
+  "es": "<p><strong>Del 4 al 11 de diciembre</strong> tendrá lugar el festival <strong>Gaztejazz Bilbon 2026</strong>.</p><p>Los concierto serán a las 19:00 y la entrada será gratuita, pero será necesario adquirir invitación.</p><p><strong>Programa:</strong></p><p><strong>4 de diciembre | Bilborock</strong></p><ul><li><a href=\"https://www.kulturklik.euskadi.eus/evento/2026/12/04/gaztejazz-bilbon-thalatha-+-aiama-quartet/webkklik00-detalle/es/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Thalatha + Aiama Quartet</strong></a></li></ul><p><strong>11 de diciembre | La Perrera</strong></p><ul><li><a href=\"https://www.kulturklik.euskadi.eus/evento/2026/12/11/gaztejazz-bilbon-2026-andoni-aizpuru-quartet-+-four-clovers/webkklik00-detalle/es/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Andoni Aizpuru Quartet + Four Clovers</strong></a></li></ul>",
+  "eu": "<p><strong>Abenduaren 4tik 11ra</strong> bitartean <strong>Gaztejazz Bilbon 2026</strong> jaialdia izango da.</p><p>Kontzertuak 19:00etan izango dira eta sarrera doakoa izango da, baina gonbidapena eskuratu beharko da.</p><p><strong>Programa:</strong></p><p><strong>Abenduak 4 | Bilborock</strong></p><ul><li><a href=\"https://www.kulturklik.euskadi.eus/ekitaldia/2026/12/04/gaztejazz-bilbon-thalatha-+-aiama-quartet/webkklik00-detalle/eu/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Thalatha + Aiama Quartet</strong></a></li></ul><p><strong>Abenduak 11 | La Perrera</strong></p><ul><li><a href=\"https://www.kulturklik.euskadi.eus/ekitaldia/2026/12/11/gaztejazz-bilbon-2026-andoni-aizpuru-quartet-+-four-clovers/webkklik00-detalle/eu/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Andoni Aizpuru Quartet + Four Clovers</strong></a></li></ul>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://www.kulturklik.euskadi.eus/evento/2026/12/04/gaztejazz-bilbon-thalatha-+-aiama-quartet/webkklik00-detalle/es/",
+    "texto": "Thalatha + Aiama Quartet"
+   },
+   {
+    "url": "https://www.kulturklik.euskadi.eus/evento/2026/12/11/gaztejazz-bilbon-2026-andoni-aizpuru-quartet-+-four-clovers/webkklik00-detalle/es/",
+    "texto": "Andoni Aizpuru Quartet + Four Clovers"
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://www.kulturklik.euskadi.eus/ekitaldia/2026/12/04/gaztejazz-bilbon-thalatha-+-aiama-quartet/webkklik00-detalle/eu/",
+    "texto": "Thalatha + Aiama Quartet"
+   },
+   {
+    "url": "https://www.kulturklik.euskadi.eus/ekitaldia/2026/12/11/gaztejazz-bilbon-2026-andoni-aizpuru-quartet-+-four-clovers/webkklik00-detalle/eu/",
+    "texto": "Andoni Aizpuru Quartet + Four Clovers"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://kulturabarrutik.eus/programa/gaztejazz-bilbon-2026/",
+  "eu": "https://kulturabarrutik.eus/programa/gaztejazz-bilbon-2026/"
+ },
+ "entradas_url": {
+  "es": "https://kulturabilbao.vivetix.com/es/",
+  "eu": "https://kulturabilbao.vivetix.com/eu/"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026112313433668/es_def/images/38.jpg"
+ ]
+}

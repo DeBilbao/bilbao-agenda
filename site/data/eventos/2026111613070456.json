@@ -1,0 +1,35 @@
+{
+ "id": "2026111613070456",
+ "descripcion_html": {
+  "es": "<p>El 18 de diciembre, las bandas locales <strong>ENEKO JANGZ</strong>, <strong>MONDAY POTIONS</strong> y <strong>SILKAT</strong> tocarán en la sala Bilborock.</p>",
+  "eu": "<p>Abenduaren 18an, <strong>ENEKO JANGZ</strong>, <strong>MONDAY POTIONS</strong> eta <strong>SILKAT</strong> talde lokalak Bilborock aretoan arituko dira.</p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "http://www.bilbao.eus/cs/Satellite?c=Page&cid=1279117614447&language=es&pageid=1279117614447&pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal",
+    "texto": "Bilborock"
+   }
+  ],
+  "eu": [
+   {
+    "url": "http://www.bilbao.eus/cs/Satellite?c=Page&cid=1279117614447&language=eu&pageid=1279117614447&pagename=Bilbaonet%2FPage%2FBIO_contenidoFinal",
+    "texto": "Bilborock"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://bilbaogazte.bilbao.eus/bilborock/bilborock-en-agenda/",
+  "eu": "https://bilbaogazte.bilbao.eus/bilborock/bilborock-en-agenda/"
+ },
+ "entradas_url": {
+  "es": "https://entradium.com/es/events/freskure-berezia-eneko-jangz-monday-potions-silkat",
+  "eu": "https://entradium.com/eu/events/freskure-berezia-eneko-jangz-monday-potions-silkat"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026111613070456/es_def/images/49.jpg"
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "id": "2026090809064982",
+ "descripcion_html": {
+  "es": "<p>Dentro del <strong><a href=\"https://www.kulturklik.euskadi.eus/evento/2025/09/25/bilbao-orkestra-sinfonikoa-bos-temporada-sinfonica-2026-2027/webkklik00-detalle/es/\" target=\"_blank\" rel=\"noopener noreferrer\">programa de la temporada 2026/2027 de la Bilbao Orkestra Sinfonikoa (BOS)</a></strong>.</p><p>Frederic Chopin, Fanny Mendelssohn, Florence Price &amp; George Gershwin</p><ul><li><a href=\"https://www.bilbaorkestra.eus/wp-content/uploads/2026/07/Programa-temporada-26-27.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Bilbao Orkestra Sinfonikoa (BOS): temporada 2026-2027 (pdf)</strong></a></li></ul>",
+  "eu": "<p><a href=\"https://www.kulturklik.euskadi.eus/ekitaldia/2025/09/25/bilbao-orkestra-sinfonikoa-bos-denboraldi-sinfonikoa-2026-2027/webkklik00-detalle/eu/\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Bilbao Orkestra Sinfonikoaren (BOS) 2026/2027 denboraldiko</strong></a> egitarauaren barruan.</p><p>Frederic Chopin, Fanny Mendelssohn, Florence Price &amp; George Gershwin</p><ul><li><a href=\"https://www.bilbaorkestra.eus/wp-content/uploads/2026/07/Programa-temporada-26-27.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><strong>Bilbao Orkestra Sinfonikoa (BOS): 2026-2027 denboraldia (pdf)</strong></a></li></ul>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://www.kulturklik.euskadi.eus/evento/2025/09/25/bilbao-orkestra-sinfonikoa-bos-temporada-sinfonica-2026-2027/webkklik00-detalle/es/",
+    "texto": "programa de la temporada 2026/2027 de la Bilbao Orkestra Sinfonikoa (BOS)"
+   },
+   {
+    "url": "https://www.bilbaorkestra.eus/wp-content/uploads/2026/07/Programa-temporada-26-27.pdf",
+    "texto": "Bilbao Orkestra Sinfonikoa (BOS): temporada 2026-2027 (pdf)"
+   },
+   {
+    "url": "https://www.euskalduna.eus/",
+    "texto": "Palacio Euskalduna"
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://www.kulturklik.euskadi.eus/ekitaldia/2025/09/25/bilbao-orkestra-sinfonikoa-bos-denboraldi-sinfonikoa-2026-2027/webkklik00-detalle/eu/",
+    "texto": "Bilbao Orkestra Sinfonikoaren (BOS) 2026/2027 denboraldiko"
+   },
+   {
+    "url": "https://www.bilbaorkestra.eus/wp-content/uploads/2026/07/Programa-temporada-26-27.pdf",
+    "texto": "Bilbao Orkestra Sinfonikoa (BOS): 2026-2027 denboraldia (pdf)"
+   },
+   {
+    "url": "https://www.euskalduna.eus/eu/",
+    "texto": "Euskalduna Jauregia"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://www.bilbaorkestra.eus/conciertos/grandes-solistas-en-recital-claire-huangci/",
+  "eu": "https://www.bilbaorkestra.eus/eu/kontzertuak/bakarlari-handiak-errezitaldian-claire-huangci/"
+ },
+ "entradas_url": {
+  "es": "https://www.euskalduna.eus/es/portada/bos-25-26",
+  "eu": "https://www.euskalduna.eus/eu/portada/bos-25-26"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026090809064982/es_def/images/bos21.jpg"
+ ]
+}

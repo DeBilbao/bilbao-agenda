@@ -1,0 +1,35 @@
+{
+ "id": "2026100609102018",
+ "descripcion_html": {
+  "es": "<p>Principal director invitado: José R. Pascual-Vilaplana</p><p>Coral San Juan Bautista Abesbatza (Director: Basilio Astúlez)</p><ul><li>Samuel COLERIDGE-TAYLOR – CHRISTMAS OVERTURE</li><li>Albert GUINOVART – GLORIA</li></ul>",
+  "eu": "<p>Zuzendari gonbidatu nagusia: José R. Pascual-Vilaplana</p><p>San Juan Bautista Abesbatza (Zuzendaria: Basilio Astúlez)</p><ul><li>Samuel COLERIDGE-TAYLOR – CHRISTMAS OVERTURE</li><li>Albert GUINOVART – GLORIA</li></ul>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://www.euskalduna.eus/",
+    "texto": "Palacio Euskalduna"
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://www.euskalduna.eus/eu/",
+    "texto": "Euskalduna Jauregia"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://www.euskalduna.eus/es/detalle/BANDA26273@Janto_KB/PAEU1",
+  "eu": "https://www.euskalduna.eus/eu/detalle/BANDA26273@Janto_KB/PAEU1"
+ },
+ "entradas_url": {
+  "es": "https://www.euskalduna.eus/es/detalle/BANDA26273@Janto_KB/PAEU1",
+  "eu": "https://www.euskalduna.eus/eu/detalle/BANDA26273@Janto_KB/PAEU1"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026100609102018/es_def/images/bumb.jpg"
+ ]
+}

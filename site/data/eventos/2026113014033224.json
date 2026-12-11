@@ -1,0 +1,33 @@
+{
+ "id": "2026113014033224",
+ "descripcion_html": {
+  "es": "<p>Presentación del libro <em><strong>LA REPÚBLICA</strong></em> del escritor Jorge Volpi.</p><p>JORGE VOLPI charla con la periodista ELENA SIERRA.</p>",
+  "eu": "<p>Jorge Volpi idazlearen <strong><em>LA REPÚBLICA</em> </strong>liburuaren aurkezpena egingo da.</p><p>JORGE VOLPIk hitz egingo du ELENA SIERRA kazetariarekin.</p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "http://www.facebook.com/BidebarrietaKulturgunea",
+    "texto": "Bidebarrieta Kulturgunea"
+   }
+  ],
+  "eu": [
+   {
+    "url": "http://www.facebook.com/BidebarrietaKulturgunea",
+    "texto": "Bidebarrieta Kulturgunea"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://bilbaokultura.eus/es/bidebarrieta-kulturgunea/",
+  "eu": "https://bilbaokultura.eus/bidebarrieta-kulturgunea/"
+ },
+ "entradas_url": null,
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026113014033224/es_def/images/49.jpg",
+  "https://opendata.euskadi.eus/contenidos/evento/2026113014033224/es_def/images/50.jpg"
+ ]
+}

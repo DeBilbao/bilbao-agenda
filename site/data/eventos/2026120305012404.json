@@ -1,0 +1,32 @@
+{
+ "id": "2026120305012404",
+ "descripcion_html": {
+  "es": "<p>Bertso poteoa</p><p>Bertsolariak:</p><ul><li>Etxahun Lekue</li><li>Julio Soto</li></ul><p>Gai-jartzailea: Aitor Irastorza Fadrique</p><p>Antolatzailea: Santutxuko Bertso Eskola</p><p>Kultur bitartekaria: <a href=\"https://www.lanku.eus\" target=\"_blank\" rel=\"noopener noreferrer\">Lanku Bertso Zerbitzuak</a></p>",
+  "eu": "<p>Bertso poteoa</p><p>Bertsolariak:</p><ul><li>Etxahun Lekue</li><li>Julio Soto</li></ul><p>Gai-jartzailea: Aitor Irastorza Fadrique</p><p>Antolatzailea: Santutxuko Bertso Eskola</p><p>Kultur bitartekaria: <a href=\"https://www.lanku.eus\" target=\"_blank\" rel=\"noopener noreferrer\">Lanku Bertso Zerbitzuak</a></p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "https://www.lanku.eus",
+    "texto": "Lanku Bertso Zerbitzuak"
+   }
+  ],
+  "eu": [
+   {
+    "url": "https://www.lanku.eus",
+    "texto": "Lanku Bertso Zerbitzuak"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://bdb.bertsozale.eus/web/saioa/view_agenda/2026-12-11-bilbo-plaza-librea",
+  "eu": "https://bdb.bertsozale.eus/web/saioa/view_agenda/2026-12-11-bilbo-plaza-librea"
+ },
+ "entradas_url": null,
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026120305012404/es_def/images/JulioSoto.jpg"
+ ]
+}

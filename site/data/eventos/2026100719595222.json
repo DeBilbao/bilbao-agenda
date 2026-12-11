@@ -1,0 +1,35 @@
+{
+ "id": "2026100719595222",
+ "descripcion_html": {
+  "es": "<p>El 11 de diciembre <strong>CAMELA </strong>cantará en Bilbao Arena - Miribilla dentro de su nueva gira.</p><p><strong>Camela</strong> es un grupo musical formado en Madrid que alcanzó la popularidad en los años 90. Su música mezcla el pop, el flamenco y la tecno-rumba. Sus canciones sobre el amor y la vida cotidiana les han permitido conectar con un público muy amplio a lo largo de los años.</p>",
+  "eu": "<p>Abenduaren 11n, <strong>CAMELA </strong>taldea Bilbao Arena - Miribillan arituko dira bira berriaren baitan.</p><p><strong>Camela</strong> Madrilen sortutako musika taldea da, 1990eko hamarkadan ezaguna egin zena. Bere musika poparen, flamenkoaren eta tecno-rumba estiloaren arteko nahasketa da. Maitasunari eta eguneroko bizitzari buruzko abestiek publiko zabala lortu dute urteetan zehar.</p>"
+ },
+ "enlaces": {
+  "es": [
+   {
+    "url": "http://www.bilbao.net/cs/Satellite?cid=3009273064&language=es&pagename=Bilbaonet%2FPage%2FBIO_listadoEquipamientos",
+    "texto": "Bilbao Arena - Miribilla"
+   }
+  ],
+  "eu": [
+   {
+    "url": "http://www.bilbao.net/cs/Satellite?cid=3009273064&language=eu&pagename=Bilbaonet%2FPage%2FBIO_listadoEquipamientos",
+    "texto": "Bilbao Arena - Miribilla"
+   }
+  ]
+ },
+ "telefonos": [],
+ "programa_url": null,
+ "ficha_url": null,
+ "web_url": {
+  "es": "https://www.taquilla.com/bilbao/bilbao-arena-miribilla-santa-isabel-basque-country",
+  "eu": "https://www.taquilla.com/bilbao/bilbao-arena-miribilla-santa-isabel-basque-country"
+ },
+ "entradas_url": {
+  "es": "https://www.enterticket.es/eventos/camela-en-bilbao-707986?afiliado_data=126631495",
+  "eu": "https://www.enterticket.es/eventos/camela-en-bilbao-707986?afiliado_data=126631495"
+ },
+ "imagenes": [
+  "https://opendata.euskadi.eus/contenidos/evento/2026100719595222/es_def/images/45.jpg"
+ ]
+}
