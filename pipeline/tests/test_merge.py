@@ -233,5 +233,65 @@ class FusionFixturesTest(unittest.TestCase):
             self.assertFalse(out.exists())
 
 
+class MunicipalFeedDownTest(unittest.TestCase):
+    """Feed ES caído y KulturKlik bien: KulturKlik + eventos municipales de la publicación anterior."""
+
+    KK = ("--kulturklik", str(FIXTURES / "kulturklik"))
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.out = self.dir / "agenda.json"
+        self.common = ("--out", str(self.out), "--offline", "--geocache", str(self.dir / "geocache.json"))
+        self.down = ("--es", str(self.dir / "no-existe.xml"), "--eu", "", "--json", "", "--json-eu", "")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def publish_ok_on_10th(self) -> dict:
+        self.assertEqual(run(*XML_ARGS, *self.KK, *self.common, "--today", "2026-12-10"), 0)
+        return build_data.load_agenda(self.out)
+
+    def test_reuses_saved_municipal_events_and_links(self):
+        before = self.publish_ok_on_10th()
+        self.assertEqual(before["fecha_ayuntamiento"], "2026-12-10")
+        self.assertEqual(run(*self.down, *self.KK, *self.common, "--today", "2026-12-11"), 0)
+        after = build_data.load_agenda(self.out)
+        self.assertEqual(build_data.validate_agenda(after), [])
+        self.assertEqual((after["fecha_feed"], after["fecha_ayuntamiento"]), ("2026-12-11", "2026-12-10"))
+        kept = {e["id"] for e in after["eventos"] if e["fuente"] == "ayuntamiento"}
+        expected = {e["id"] for e in before["eventos"] if e["fuente"] == "ayuntamiento" and e["fin"] >= "2026-12-11"}
+        self.assertEqual(kept, expected)
+        self.assertTrue(kept)
+        self.assertLess(len(kept), 17)  # los del 10-12 ya no están
+        # Los eventos de KulturKlik conservan la ficha municipal que les añadió el XML
+        by_id = {e["id"]: e for e in after["eventos"]}
+        enriched = [e for e in before["eventos"] if e["fuente"] == "kulturklik" and e["ficha_url"] and e["id"] in by_id]
+        self.assertGreaterEqual(len(enriched), 5)
+        for event in enriched:
+            self.assertEqual(by_id[event["id"]]["ficha_url"], event["ficha_url"], event["id"])
+            self.assertEqual(by_id[event["id"]]["lugar"], event["lugar"], event["id"])
+
+    def test_old_saved_events_are_not_reused(self):
+        self.publish_ok_on_10th()
+        self.assertEqual(run(*self.down, *self.KK, *self.common, "--today", "2026-12-18"), 0)
+        after = build_data.load_agenda(self.out)
+        self.assertIsNone(after["fecha_ayuntamiento"])
+        self.assertEqual({e["fuente"] for e in after["eventos"]}, {"kulturklik"})
+
+    def test_without_previous_publication_only_kulturklik(self):
+        self.assertEqual(run(*self.down, *self.KK, *self.common, "--today", "2026-12-11"), 0)
+        after = build_data.load_agenda(self.out)
+        self.assertIsNone(after["fecha_ayuntamiento"])
+        self.assertEqual({e["fuente"] for e in after["eventos"]}, {"kulturklik"})
+
+    def test_both_sources_down_publishes_nothing(self):
+        self.publish_ok_on_10th()
+        index = self.out.read_bytes()
+        code = run(*self.down, "--kulturklik", str(self.dir / "no-existe"), *self.common, "--today", "2026-12-11")
+        self.assertEqual(code, 1)
+        self.assertEqual(self.out.read_bytes(), index)
+
+
 if __name__ == "__main__":
     unittest.main()
