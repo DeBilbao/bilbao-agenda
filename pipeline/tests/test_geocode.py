@@ -230,7 +230,10 @@ class RepoPlacesTest(unittest.TestCase):
                                ("Abandoko Udaltegia (Barrainkua)", "centro-abando"),
                                ("Esperantza / Zazpikale (haur eta gazteentzako ekipamendua)", "zazpikale"),
                                ("Bilboko Liburutegia (Zurbaranbarri)", "biblioteca-zurbaranbarri"),
-                               ("Castañoseko Udaltegia", "centro-castanos")):
+                               ("Castañoseko Udaltegia", "centro-castanos"),
+                               ("Marra Galeria", "galeria-marra"),
+                               ("Sala Kontainer. Jon Arróspide, 11", "sala-kontainer"),
+                               ("Otxarkoaga. Los Santos Justo y Pastor parrokia", "parroquia-santos-justo-pastor")):
             self.assertEqual(find_place(event(name), index)["id"], place_id)
 
 

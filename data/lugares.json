@@ -1,5 +1,5 @@
 {
-  "_info": "Lugares curados a mano (SPECS §4.5). Cada alias se compara, sin mayúsculas, acentos ni signos, con el lugar y la dirección del feed (ES y EU). Las coordenadas se han verificado en OpenStreetMap: «osm» indica el elemento usado; si las coordenadas vienen de GeoBilbao (servicio WFS del Ayuntamiento, SPECS §12), «fuente»: «geobilbao», «capa» e «id_geobilbao» indican la capa y el elemento. coords null = pendiente de curar (no se consulta a Nominatim). Los distritos siguen la forma del feed. «nombre_eu» (opcional) es el nombre en euskera que se usa cuando el lugar se deduce del texto del evento. «deducir»: false = el nombre suele aparecer como organizador: cuenta al ver si un texto nombra varios lugares, pero nunca se elige como lugar deducido.",
+  "_info": "Lugares curados a mano (SPECS §4.5). Cada alias se compara, sin mayúsculas, acentos ni signos, con el lugar y la dirección del feed (ES y EU). Las coordenadas se han verificado en OpenStreetMap: «osm» indica el elemento usado; si las coordenadas vienen de GeoBilbao (servicio WFS del Ayuntamiento, SPECS §12), «fuente»: «geobilbao», «capa» e «id_geobilbao» indican la capa y el elemento. coords null = pendiente de curar (no se consulta a Nominatim). Los distritos siguen la forma del feed. «nombre_eu» (opcional) es el nombre en euskera que se usa cuando el lugar se deduce del texto del evento. «deducir»: false = el nombre suele aparecer como organizador: cuenta al ver si un texto nombra varios lugares, pero nunca se elige como lugar deducido. «confirmado_por»: «usuario» = lugar o dirección confirmados por el usuario, que conoce la zona.",
   "lugares": [
     {
       "id": "guggenheim",
@@ -671,6 +671,38 @@
       "capa": "CentrosCivicos",
       "id_geobilbao": "380",
       "nota": "GeoBilbao (2026-12-12): Servicios para la ciudadanía > Centros municipales"
+    },
+    {
+      "id": "galeria-marra",
+      "nombre": "Galería Marra",
+      "nombre_eu": "Marra Galeria",
+      "alias": ["Galería Marra", "Marra Galeria", "Marra Gunea"],
+      "coords": [43.25651, -2.93916],
+      "distrito": "Rekalde",
+      "osm": "node/13828457375",
+      "confirmado_por": "usuario",
+      "nota": "Nominatim/OSM (2026-12-12): «Marra Gunea», calle Labayru 19 (coincide con el portal 19). El usuario, que conoce la zona, confirma que Galería Marra es Marra Gunea"
+    },
+    {
+      "id": "sala-kontainer",
+      "nombre": "Sala Kontainer",
+      "alias": ["Sala Kontainer. Jon Arróspide, 11", "Sala Kontainer"],
+      "coords": [43.26847, -2.95232],
+      "distrito": "Deusto",
+      "osm": "way/112166173",
+      "confirmado_por": "usuario",
+      "nota": "Nominatim/OSM (2026-12-12): centro del edificio industrial de la calle Jon Arrospide 11, 1.º (unos 140 × 62 m). El nodo del portal 11 (node/5056435593) queda unos 50 m fuera del edificio; el usuario eligió el edificio. Dirección confirmada por el usuario"
+    },
+    {
+      "id": "parroquia-santos-justo-pastor",
+      "nombre": "Parroquia de los Santos Justo y Pastor (Otxarkoaga)",
+      "nombre_eu": "Santos Justo y Pastor parrokia (Otxarkoaga)",
+      "alias": ["Otxarkoaga. Los Santos Justo y Pastor parrokia"],
+      "coords": [43.25982, -2.90021],
+      "distrito": "Otxarkoaga - Txurdinaga",
+      "osm": "way/298482555",
+      "confirmado_por": "usuario",
+      "nota": "Nominatim/OSM (2026-12-12): iglesia «Santos Justo y Pastor». OSM le pone la dirección Zizeruena 2; la plaza Kepa Enbeita «Urretxindorra» 1, que da el usuario, está al lado (la parada de esa plaza queda a unos 40 m). Lugar confirmado por el usuario"
     }
   ]
 }
