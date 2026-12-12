@@ -20,7 +20,10 @@
  },
  "telefonos": [],
  "programa_url": null,
- "ficha_url": null,
+ "ficha_url": {
+  "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251808763&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+  "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251809682&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+ },
  "web_url": {
   "es": "https://www.kafeantzokia.eus/es/agenda/rox7-roxette-abendua2026-kafeantzokia-bilbao/",
   "eu": "https://www.kafeantzokia.eus/agenda/rox7-roxette-abendua2026-kafeantzokia-bilbao/"

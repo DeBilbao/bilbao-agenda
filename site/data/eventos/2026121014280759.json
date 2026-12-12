@@ -20,7 +20,10 @@
  },
  "telefonos": [],
  "programa_url": null,
- "ficha_url": null,
+ "ficha_url": {
+  "es": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251806431&language=es&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento",
+  "eu": "https://www.bilbao.eus/cs/Satellite?c=BIO_Evento_FA&cid=1279251806567&language=eu&pageid=1272990243152&pagename=Bilbaonet/BIO_Evento_FA/BIO_Evento"
+ },
  "web_url": {
   "es": "https://lafundicion.org/eventos/xi-reunion-en-danza-la-red-2026/?portfolioCats=47",
   "eu": "https://lafundicion.org/eventos/xi-reunion-en-danza-la-red-2026/?portfolioCats=47"
