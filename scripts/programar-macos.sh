@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 # Programa la actualización diaria de la agenda en un Mac que esté siempre encendido.
 # Instala un LaunchAgent que ejecuta scripts/actualizar.sh a las 7:30, 10:30 y 13:30.
+# Las dos primeras son reintentos (no hacen nada si ya se actualizó hoy); la de las
+# 13:30 usa --forzar para recoger los eventos que el Ayuntamiento añade por la mañana.
+# launchd no admite argumentos distintos por hora: lo decide --ejecutar según la hora.
 # Si a esa hora el Mac está dormido, launchd lo ejecuta al despertar.
 #
 # Tiene que ejecutarse desde un clon dedicado solo a esto, fuera de Documentos,
@@ -22,6 +25,7 @@ PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 LOG="$HOME/Library/Logs/bilbao-agenda.log"
 LOG_MAX_LINES=5000
 HOURS=("7:30" "10:30" "13:30")
+FORCE_FROM="13:30" # desde esta hora (la del Mac), la pasada usa --forzar
 SUGGESTED="$HOME/Servicios/bilbao-agenda"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
@@ -36,6 +40,9 @@ usage() { echo "Uso: $0 [--probar | --quitar]" >&2; exit 2; }
 
 is_loaded() { launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; }
 
+# ¿Toca pasada forzada? Compara HHMM (sin ceros a la izquierda: 0930 → 930).
+is_force_time() { [ "$((10#$(date +%H%M)))" -ge "$((10#${FORCE_FROM/:/}))" ]; }
+
 # ---------- Ejecución programada (la lanza launchd, no se usa a mano) ----------
 
 run_scheduled() {
@@ -44,10 +51,14 @@ run_scheduled() {
   if [ -f "$LOG" ] && [ "$(wc -l <"$LOG")" -gt "$LOG_MAX_LINES" ]; then
     tail -n "$LOG_MAX_LINES" "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
   fi
+  local args=() mode="reintento"
+  if is_force_time; then
+    args=(--forzar); mode="forzada"
+  fi
   {
-    printf '\n===== %s =====\n' "$(TZ=Europe/Madrid date '+%F %T %Z')"
+    printf '\n===== %s · pasada %s =====\n' "$(TZ=Europe/Madrid date '+%F %T %Z')" "$mode"
     status=0
-    cd "$ROOT" && GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" scripts/actualizar.sh || status=$?
+    cd "$ROOT" && GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" scripts/actualizar.sh ${args[@]+"${args[@]}"} || status=$?
     printf '===== fin (código %s) =====\n' "$status"
   } >>"$LOG" 2>&1
   exit "${status:-0}"
@@ -173,7 +184,7 @@ install() {
   if is_loaded; then launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true; fi
   launchctl bootstrap "$DOMAIN" "$PLIST" || fail "launchctl no ha podido cargar $PLIST"
   launchctl enable "$DOMAIN/$LABEL"
-  ok "Tarea $LABEL instalada: todos los días a las ${HOURS[*]}."
+  ok "Tarea $LABEL instalada: todos los días a las ${HOURS[*]} (desde las $FORCE_FROM, con --forzar)."
   ok "Registro: $LOG"
   echo
   echo "Para probarla ahora:  $SELF --probar"
@@ -186,7 +197,11 @@ probe() {
   touch "$LOG"
   local start
   start=$(($(wc -l <"$LOG") + 1))
-  say "Lanzando la tarea ahora, como lo haría launchd…"
+  if is_force_time; then
+    say "Lanzando la tarea ahora, como lo haría launchd (son más de las $FORCE_FROM: pasada forzada)…"
+  else
+    say "Lanzando la tarea ahora, como lo haría launchd (antes de las $FORCE_FROM: reintento sin forzar)…"
+  fi
   launchctl kickstart "$DOMAIN/$LABEL"
   local waited=0
   sleep 2

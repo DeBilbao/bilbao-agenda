@@ -156,7 +156,12 @@ La versión del workflow con descarga programada dos veces al día está en el h
 
 ### Programarla en un Mac
 
-En un Mac que esté siempre encendido, `scripts/programar-macos.sh` instala un LaunchAgent que ejecuta `actualizar.sh` todos los días a las **7:30, 10:30 y 13:30** (hora del Mac). Si a esa hora está dormido, launchd lo ejecuta al despertar. Como `actualizar.sh` no hace nada si ya se actualizó hoy, las dos últimas pasadas solo trabajan cuando la anterior ha fallado o se publicó sin el feed municipal.
+En un Mac que esté siempre encendido, `scripts/programar-macos.sh` instala un LaunchAgent que ejecuta `actualizar.sh` todos los días a las **7:30, 10:30 y 13:30** (hora del Mac). Si a esa hora está dormido, launchd lo ejecuta al despertar.
+
+- **7:30 y 10:30:** sin `--forzar`. La de las 10:30 es un reintento: solo trabaja si la de las 7:30 falló o se publicó sin el feed municipal.
+- **13:30:** con `--forzar`, para recoger los eventos que el Ayuntamiento añade a lo largo de la mañana.
+
+Hay una sola tarea: como launchd no admite argumentos distintos por hora, el script decide según la hora a la que se ejecuta. Si se ejecuta a las 13:30 o más tarde (también con `--probar` o cuando el Mac despierta), la pasada es forzada.
 
 Se ejecuta desde un **clon dedicado** solo a esto, que no se usa para desarrollar. Tiene que estar fuera de Documentos, Escritorio, Descargas e iCloud, porque launchd no puede leer esas carpetas:
 
@@ -177,7 +182,7 @@ Antes de instalar, el script comprueba que:
 - La tarea encontrará un `python3` ≥ 3.11. launchd usa un `PATH` mínimo, así que el script guarda en la tarea las carpetas de `python3`, `git` y `gh` que se usan en la terminal.
 - `git push` funciona **sin pedir credenciales**. Lo comprueba con un push de prueba (`--dry-run`) en el mismo entorno que tendrá launchd. Si falla, propone `gh auth login` + `gh auth setup-git`, o pasar el remoto a SSH con la clave en el llavero.
 
-El registro de cada ejecución, con fecha, hora y código de salida, se guarda en `~/Library/Logs/bilbao-agenda.log` (se queda con las últimas 5000 líneas). También se ve en la app Consola.
+El registro de cada ejecución, con fecha, hora, tipo de pasada (reintento o forzada) y código de salida, se guarda en `~/Library/Logs/bilbao-agenda.log` (se queda con las últimas 5000 líneas). También se ve en la app Consola.
 
 ## Publicación en GitHub Pages
 
