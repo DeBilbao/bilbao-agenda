@@ -1384,6 +1384,52 @@ dialog::backdrop { background: var(--backdrop); }
   .footer__sky { margin: 0; }
 }
 
+/* Barra de filtros (1024–1439 px): buscador y chips en una sola fila, fija bajo la
+   cabecera, que ocupa lista y mapa. Las alturas las mide app.js (--topbar-h,
+   --filterbar-h); el mapa y los títulos de sección empiezan debajo. */
+@media (min-width: 64em) and (max-width: 89.99em) {
+  :root { scroll-padding-top: calc(var(--topbar-h, 4rem) + var(--filterbar-h, 4.5rem) + 3rem); }
+
+  .layout { container-type: inline-size; }
+
+  .toolbar {
+    position: sticky;
+    top: var(--topbar-h, 4rem);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100cqw; /* lista + hueco + mapa */
+    padding: 0.75rem 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search { flex: 0 1 20rem; min-width: 14rem; }
+  .quickbar { flex: 1; }
+
+  .chips--scroll {
+    --fade-start: 0rem;
+    --fade-end: 0rem;
+    mask-image: linear-gradient(to right,
+      transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
+  }
+
+  .chips--scroll[data-more-start] { --fade-start: 2rem; }
+  .chips--scroll[data-more-end] { --fade-end: 2rem; }
+  .chips--scroll.is-dragging, .chips--scroll.is-dragging .chip,
+  .chips--scroll.is-dragging .chip__input { cursor: grabbing; }
+
+  .section__title { top: calc(var(--topbar-h, 4rem) + var(--filterbar-h, 4.5rem)); }
+
+  .map-panel {
+    top: calc(var(--topbar-h, 4rem) + var(--filterbar-h, 4.5rem));
+    height: calc(100vh - var(--topbar-h, 4rem) - var(--filterbar-h, 4.5rem));
+    margin-top: var(--filterbar-h, 4.5rem);
+    padding-top: 0.75rem;
+  }
+}
+
 @media (min-width: 90em) {
   .layout { grid-template-columns: 17rem minmax(24rem, 30rem) 1fr; }
 

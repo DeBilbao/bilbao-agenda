@@ -3,13 +3,16 @@
 import { detectLang, loadLang, t, plural, pick, LANGS } from './i18n.js';
 import { madridNow, madridParts, formatLong, formatShort } from './dates.js';
 import { readState, writeState, clearFilters, VIEWS } from './state.js';
-import { prepareEvents, buildView, categoryCounts, districts, viewCandidates, matches } from './filters.js';
+import {
+  prepareEvents, buildView, categoryCounts, districts, viewCandidates, matches,
+} from './filters.js';
 import {
   renderList, renderError, renderResults, renderFilterPanel, renderQuickFilters, syncFilterControls,
 } from './render.js';
 import { renderDetail, fillDetail } from './detail.js';
 import { h } from './dom.js';
 import { buildIcs, icsFilename, downloadIcs } from './ics.js';
+import { enableDragScroll, trackHeight } from './dragscroll.js';
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -36,6 +39,10 @@ const els = {
 
 // A partir de 1024 px, lista y mapa a la vez (SPECS §5.2).
 const splitLayout = window.matchMedia('(min-width: 64em)');
+// Entre 1024 y 1439 px, buscador y chips en una barra fija que ocupa lista y mapa.
+// Desde 1440 px los filtros van en el panel lateral.
+const filterBar = window.matchMedia('(min-width: 64em) and (max-width: 89.99em)');
+let quickRow = null;
 
 let state = readState();
 let data = null;
@@ -110,6 +117,7 @@ function render() {
   renderList(els.list, view, state);
   renderResults(els.results, view.total, state);
   syncFilterControls(document, state, categoryCounts(view.candidates, state));
+  quickRow?.updateFades();
   const active = activeFilterCount();
   els.filtersBadge.textContent = active || '';
   els.filtersBadge.hidden = !active;
@@ -450,6 +458,9 @@ function bindEvents() {
   els.list.addEventListener('focusin', (event) => mapCtl?.highlight(cardId(event)));
   els.list.addEventListener('focusout', () => mapCtl?.highlight(null));
   splitLayout.addEventListener('change', syncMap);
+  quickRow = enableDragScroll(els.quick, { isActive: () => filterBar.matches });
+  trackHeight($('.topbar'), '--topbar-h');
+  trackHeight($('.toolbar'), '--filterbar-h');
   systemDark.addEventListener('change', syncThemeControls);
 
   // Sin conexión: aviso discreto. Al volver, si los datos venían de la caché, se recargan.

@@ -14,6 +14,7 @@ Web estática y bilingüe (castellano / euskera) para decidir rápido **qué hac
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Desarrollo en local](#desarrollo-en-local)
 - [Actualizar la agenda (modo manual)](#actualizar-la-agenda-modo-manual)
+  - [Programarla en un Mac](#programarla-en-un-mac)
 - [Publicación en GitHub Pages](#publicación-en-github-pages)
 - [Cómo colaborar](#cómo-colaborar)
 - [Documentación del proyecto](#documentación-del-proyecto)
@@ -80,7 +81,8 @@ Las muestras reales del 10-12-2026 que usan los tests están en `pipeline/tests/
 │   └─ geocache.json         # caché de Nominatim (la genera el pipeline)
 ├─ scripts/
 │   ├─ actualizar.sh         # actualización diaria manual
-│   └─ actualizar.command    # lo mismo con doble clic en macOS
+│   ├─ actualizar.command    # lo mismo con doble clic en macOS
+│   └─ programar-macos.sh    # la programa a diario en un Mac (launchd)
 ├─ site/                     # lo que se publica en GitHub Pages
 │   ├─ index.html  manifest.webmanifest  sw.js
 │   ├─ css/  js/  i18n/  icons/  fonts/
@@ -152,6 +154,36 @@ El Ayuntamiento actualiza la agenda a lo largo de la mañana. Si se ejecuta muy 
 
 La versión del workflow con descarga programada dos veces al día está en el historial (commit `15a0991`), por si el Ayuntamiento permite el acceso en el futuro.
 
+### Programarla en un Mac
+
+En un Mac que esté siempre encendido, `scripts/programar-macos.sh` instala un LaunchAgent que ejecuta `actualizar.sh` todos los días a las **7:30, 10:30 y 13:30** (hora del Mac). Si a esa hora está dormido, launchd lo ejecuta al despertar.
+
+- **7:30 y 10:30:** sin `--forzar`. La de las 10:30 es un reintento: solo trabaja si la de las 7:30 falló o se publicó sin el feed municipal.
+- **13:30:** con `--forzar`, para recoger los eventos que el Ayuntamiento añade a lo largo de la mañana.
+
+Hay una sola tarea: como launchd no admite argumentos distintos por hora, el script decide según la hora a la que se ejecuta. Si se ejecuta a las 13:30 o más tarde (también con `--probar` o cuando el Mac despierta), la pasada es forzada.
+
+Se ejecuta desde un **clon dedicado** solo a esto, que no se usa para desarrollar. Tiene que estar fuera de Documentos, Escritorio, Descargas e iCloud, porque launchd no puede leer esas carpetas:
+
+```bash
+git clone https://github.com/DeBilbao/bilbao-agenda.git ~/Servicios/bilbao-agenda
+cd ~/Servicios/bilbao-agenda
+git config user.name "DeBilbao"
+git config user.email "33664199+DeBilbao@users.noreply.github.com"
+scripts/programar-macos.sh            # instala (o reinstala) la tarea
+scripts/programar-macos.sh --probar   # la lanza ahora, como launchd, y enseña el registro
+scripts/programar-macos.sh --quitar   # la desinstala
+```
+
+Antes de instalar, el script comprueba que:
+
+- El clon no está en una carpeta protegida.
+- Está en `main` y tiene su propia identidad de git, para no usar la global.
+- La tarea encontrará un `python3` ≥ 3.11. launchd usa un `PATH` mínimo, así que el script guarda en la tarea las carpetas de `python3`, `git` y `gh` que se usan en la terminal.
+- `git push` funciona **sin pedir credenciales**. Lo comprueba con un push de prueba (`--dry-run`) en el mismo entorno que tendrá launchd. Si falla, propone `gh auth login` + `gh auth setup-git`, o pasar el remoto a SSH con la clave en el llavero.
+
+El registro de cada ejecución, con fecha, hora, tipo de pasada (reintento o forzada) y código de salida, se guarda en `~/Library/Logs/bilbao-agenda.log` (se queda con las últimas 5000 líneas). También se ve en la app Consola.
+
 ## Publicación en GitHub Pages
 
 El workflow [`.github/workflows/update.yml`](.github/workflows/update.yml) («Publicar») pasa los tests y publica `site/` en Pages en cada push a `main`. También se puede lanzar a mano desde **Actions → Publicar → Run workflow**.
@@ -167,7 +199,7 @@ En una cuenta gratuita de GitHub, Pages solo funciona con repositorios **públic
 3. **Permisos de Actions.** En **Settings → Actions → General**, comprueba que Actions está permitido. El workflow declara sus propios permisos (`pages: write` e `id-token: write`).
 4. **URL pública.** Cambia la URL en `site/index.html` (los `hreflang`, `og:url` y `og:image`), en `SITE_URL` de `scripts/actualizar.sh` y en el `User-Agent` de `pipeline/sources.py`.
 5. **Primera ejecución.** Ve a **Actions → Publicar → Run workflow** (rama `main`). Al terminar, el job `deploy` muestra la URL de la web.
-6. **Datos.** Ejecuta `scripts/actualizar.sh` cada día.
+6. **Datos.** Ejecuta `scripts/actualizar.sh` cada día, o prográmalo en un Mac con `scripts/programar-macos.sh` (ver [Programarla en un Mac](#programarla-en-un-mac)).
 
 ### Si se renombra el repositorio
 

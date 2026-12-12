@@ -6,6 +6,12 @@ export const CATEGORIES = [
   'musica', 'teatro-danza', 'cine', 'exposiciones', 'festival', 'fiestas', 'bertsolarismo',
   'infantiles', 'cursos-talleres', 'conferencias', 'programas', 'otros',
 ];
+// Orden de la fila de chips, por utilidad («Gratis» va siempre delante).
+// El panel completo sigue el orden de CATEGORIES.
+export const QUICK_ORDER = [
+  'musica', 'teatro-danza', 'cine', 'exposiciones', 'infantiles', 'festival', 'fiestas',
+  'cursos-talleres', 'conferencias', 'bertsolarismo', 'programas', 'otros',
+];
 export const EVENT_LANGS = ['es', 'eu', 'bilingue'];
 
 const TIME_RE = /(\d{1,2}):(\d{2})/g;

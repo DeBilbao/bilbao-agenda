@@ -1,0 +1,237 @@
+#!/usr/bin/env bash
+# Programa la actualización diaria de la agenda en un Mac que esté siempre encendido.
+# Instala un LaunchAgent que ejecuta scripts/actualizar.sh a las 7:30, 10:30 y 13:30.
+# Las dos primeras son reintentos (no hacen nada si ya se actualizó hoy); la de las
+# 13:30 usa --forzar para recoger los eventos que el Ayuntamiento añade por la mañana.
+# launchd no admite argumentos distintos por hora: lo decide --ejecutar según la hora.
+# Si a esa hora el Mac está dormido, launchd lo ejecuta al despertar.
+#
+# Tiene que ejecutarse desde un clon dedicado solo a esto, fuera de Documentos,
+# Escritorio, Descargas e iCloud (launchd no puede leer esas carpetas). Por ejemplo:
+#
+#   git clone https://github.com/DeBilbao/bilbao-agenda.git ~/Servicios/bilbao-agenda
+#   ~/Servicios/bilbao-agenda/scripts/programar-macos.sh
+#
+# Uso:  scripts/programar-macos.sh            # instala (o reinstala) la tarea
+#       scripts/programar-macos.sh --probar   # la lanza ahora y enseña el registro
+#       scripts/programar-macos.sh --quitar   # la desinstala (el registro se conserva)
+#
+# Registro: ~/Library/Logs/bilbao-agenda.log
+
+set -euo pipefail
+
+LABEL="io.github.debilbao.bilbao-agenda"
+PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+LOG="$HOME/Library/Logs/bilbao-agenda.log"
+LOG_MAX_LINES=5000
+HOURS=("7:30" "10:30" "13:30")
+FORCE_FROM="13:30" # desde esta hora (la del Mac), la pasada usa --forzar
+SUGGESTED="$HOME/Servicios/bilbao-agenda"
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+SELF="$ROOT/scripts/programar-macos.sh"
+DOMAIN="gui/$(id -u)"
+
+say() { printf '▶ %s\n' "$*"; }
+ok() { printf '  ✔ %s\n' "$*"; }
+fail() { printf '✖ %s\n' "$*" >&2; exit 1; }
+
+usage() { echo "Uso: $0 [--probar | --quitar]" >&2; exit 2; }
+
+is_loaded() { launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; }
+
+# ¿Toca pasada forzada? Compara HHMM (sin ceros a la izquierda: 0930 → 930).
+is_force_time() { [ "$((10#$(date +%H%M)))" -ge "$((10#${FORCE_FROM/:/}))" ]; }
+
+# ---------- Ejecución programada (la lanza launchd, no se usa a mano) ----------
+
+run_scheduled() {
+  mkdir -p "$(dirname "$LOG")"
+  # El registro no crece sin límite: se quedan las últimas líneas.
+  if [ -f "$LOG" ] && [ "$(wc -l <"$LOG")" -gt "$LOG_MAX_LINES" ]; then
+    tail -n "$LOG_MAX_LINES" "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+  fi
+  local args=() mode="reintento"
+  if is_force_time; then
+    args=(--forzar); mode="forzada"
+  fi
+  {
+    printf '\n===== %s · pasada %s =====\n' "$(TZ=Europe/Madrid date '+%F %T %Z')" "$mode"
+    status=0
+    cd "$ROOT" && GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" scripts/actualizar.sh ${args[@]+"${args[@]}"} || status=$?
+    printf '===== fin (código %s) =====\n' "$status"
+  } >>"$LOG" 2>&1
+  exit "${status:-0}"
+}
+
+# ---------- Comprobaciones ----------
+
+check_location() {
+  case "$ROOT/" in
+    "$HOME/Documents/"*|"$HOME/Desktop/"*|"$HOME/Downloads/"*|"$HOME/Library/Mobile Documents/"*|"$HOME/Library/CloudStorage/"*)
+      fail "El clon está en $ROOT, y launchd no puede leer esa carpeta. Clona el repositorio en una carpeta dedicada:
+    git clone $(git -C "$ROOT" remote get-url origin) $SUGGESTED
+    $SUGGESTED/scripts/programar-macos.sh" ;;
+  esac
+  ok "Clon fuera de las carpetas protegidas: $ROOT"
+  [ "$ROOT" = "$SUGGESTED" ] || echo "    (Se recomienda $SUGGESTED, pero vale cualquier carpeta fuera de las protegidas.)"
+}
+
+check_repo() {
+  [ "$(git -C "$ROOT" branch --show-current)" = "main" ] \
+    || fail "El clon está en la rama «$(git -C "$ROOT" branch --show-current)». Este clon es solo para la actualización: debe estar en main (git switch main)."
+  ok "El clon está en main."
+  git -C "$ROOT" config --local user.name >/dev/null && git -C "$ROOT" config --local user.email >/dev/null \
+    || fail "El clon no tiene identidad de git propia y usaría la global. Configúrala en el clon:
+    git -C \"$ROOT\" config user.name \"DeBilbao\"
+    git -C \"$ROOT\" config user.email \"33664199+DeBilbao@users.noreply.github.com\""
+  ok "Identidad de git del clon: $(git -C "$ROOT" config --local user.name)."
+}
+
+# PATH con el que correrá la tarea: el de launchd es mínimo y no incluye Homebrew.
+# Va primero el python3 que se usa en la terminal (el de /usr/bin suele ser antiguo).
+agent_path() {
+  local dirs=() tool dir
+  for tool in python3 git gh; do
+    if dir="$(dirname "$(command -v "$tool" 2>/dev/null)")" && [ "$dir" != "." ]; then
+      case " ${dirs[*]-} /usr/bin /bin /usr/sbin /sbin " in *" $dir "*) ;; *) dirs+=("$dir") ;; esac
+    fi
+  done
+  local path
+  path="$(IFS=:; echo "${dirs[*]-}")"
+  echo "${path:+$path:}/usr/bin:/bin:/usr/sbin:/sbin"
+}
+
+check_tools() {
+  command -v git >/dev/null || fail "Falta git."
+  command -v python3 >/dev/null || fail "Falta python3."
+  env -i HOME="$HOME" PATH="$AGENT_PATH" python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' \
+    || fail "La tarea usaría $(env -i PATH="$AGENT_PATH" /bin/sh -c 'command -v python3; python3 --version' 2>&1 | paste -sd' ' -), y hace falta Python ≥ 3.11."
+  ok "python3 ≥ 3.11 y git disponibles para la tarea."
+}
+
+# Prueba el push sin terminal y con el mismo entorno que tendrá launchd.
+check_push() {
+  local out
+  # Se compara con el main remoto recién traído, así el push de prueba no tiene nada que
+  # subir y solo falla si GitHub no acepta las credenciales.
+  git -C "$ROOT" fetch --quiet origin main || fail "No se ha podido hacer git fetch desde $ROOT."
+  if out="$(cd "$ROOT" && env -i HOME="$HOME" USER="$USER" LOGNAME="$LOGNAME" PATH="$AGENT_PATH" \
+      GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND="ssh -o BatchMode=yes" \
+      git push --dry-run --porcelain origin refs/remotes/origin/main:refs/heads/main 2>&1)"; then
+    ok "git push funciona sin pedir credenciales."
+    return
+  fi
+  printf '%s\n' "$out" | sed 's/^/    /' >&2
+  fail "git push pide credenciales (o falla), y la tarea no podría publicar. Configúralo y vuelve a ejecutar este script:
+    · Con GitHub CLI:  gh auth login   y después   gh auth setup-git
+    · O por SSH:       git -C \"$ROOT\" remote set-url origin git@github.com:DeBilbao/bilbao-agenda.git
+                       (con una clave SSH sin frase o guardada en el llavero: ssh-add --apple-use-keychain)"
+}
+
+# ---------- Instalar, probar y quitar ----------
+
+write_plist() {
+  local intervals="" h m
+  for t in "${HOURS[@]}"; do
+    h="${t%%:*}"; m="${t##*:}"
+    intervals+="    <dict><key>Hour</key><integer>$h</integer><key>Minute</key><integer>$((10#$m))</integer></dict>
+"
+  done
+  mkdir -p "$(dirname "$PLIST")" "$(dirname "$LOG")"
+  cat >"$PLIST" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$LABEL</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>$SELF</string>
+    <string>--ejecutar</string>
+  </array>
+  <key>WorkingDirectory</key><string>$ROOT</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>$AGENT_PATH</string>
+    <key>LANG</key><string>es_ES.UTF-8</string>
+  </dict>
+  <key>StartCalendarInterval</key>
+  <array>
+$intervals  </array>
+  <key>RunAtLoad</key><false/>
+  <key>ProcessType</key><string>Background</string>
+  <key>StandardOutPath</key><string>$LOG</string>
+  <key>StandardErrorPath</key><string>$LOG</string>
+</dict>
+</plist>
+EOF
+  plutil -lint -s "$PLIST" || fail "El plist generado no es válido: $PLIST"
+}
+
+install() {
+  say "Comprobando el clon…"
+  check_location
+  check_repo
+  AGENT_PATH="$(agent_path)"
+  check_tools
+  say "Comprobando que git push no pide credenciales…"
+  check_push
+
+  say "Instalando la tarea programada…"
+  write_plist
+  if is_loaded; then launchctl bootout "$DOMAIN/$LABEL" 2>/dev/null || true; fi
+  launchctl bootstrap "$DOMAIN" "$PLIST" || fail "launchctl no ha podido cargar $PLIST"
+  launchctl enable "$DOMAIN/$LABEL"
+  ok "Tarea $LABEL instalada: todos los días a las ${HOURS[*]} (desde las $FORCE_FROM, con --forzar)."
+  ok "Registro: $LOG"
+  echo
+  echo "Para probarla ahora:  $SELF --probar"
+  echo "Para quitarla:        $SELF --quitar"
+}
+
+probe() {
+  is_loaded || fail "La tarea no está instalada. Ejecuta primero: $SELF"
+  mkdir -p "$(dirname "$LOG")"
+  touch "$LOG"
+  local start
+  start=$(($(wc -l <"$LOG") + 1))
+  if is_force_time; then
+    say "Lanzando la tarea ahora, como lo haría launchd (son más de las $FORCE_FROM: pasada forzada)…"
+  else
+    say "Lanzando la tarea ahora, como lo haría launchd (antes de las $FORCE_FROM: reintento sin forzar)…"
+  fi
+  launchctl kickstart "$DOMAIN/$LABEL"
+  local waited=0
+  sleep 2
+  while launchctl print "$DOMAIN/$LABEL" 2>/dev/null | grep -q 'state = running'; do
+    if [ "$waited" -ge 600 ]; then
+      echo "La tarea sigue en marcha tras 10 minutos. Mira el registro: tail -f \"$LOG\""
+      exit 1
+    fi
+    sleep 2
+    waited=$((waited + 2))
+  done
+  say "Registro de esta ejecución ($LOG):"
+  tail -n "+$start" "$LOG"
+  local code
+  code="$(launchctl print "$DOMAIN/$LABEL" | awk -F' = ' '/last exit code/ {print $2; exit}')"
+  case "$code" in ''|0|*[!0-9-]*) ;; *) fail "La tarea ha terminado con código $code." ;; esac
+}
+
+uninstall() {
+  if is_loaded; then launchctl bootout "$DOMAIN/$LABEL" && ok "Tarea descargada."; fi
+  if [ -f "$PLIST" ]; then rm "$PLIST" && ok "Borrado $PLIST."; fi
+  ok "Tarea quitada. El registro se conserva en $LOG."
+}
+
+[ "$(uname -s)" = "Darwin" ] || fail "Este script es solo para macOS."
+
+case "${1:-}" in
+  "") install ;;
+  --probar) probe ;;
+  --quitar) uninstall ;;
+  --ejecutar) run_scheduled ;;
+  *) usage ;;
+esac
