@@ -40,7 +40,8 @@ from normalize import (  # noqa: E402
     extract_phones,
     fold,
     html_to_text,
-    is_umbrella_title,
+    is_parade_title,
+    is_route_title,
     kk_category,
     kk_free,
     kk_language,
@@ -364,28 +365,30 @@ def _sort_key(event: dict) -> tuple:
 
 
 def is_multi_venue(event: dict) -> bool:
-    """Sin un lugar único, y no por falta de datos: las entradas «Programa …» de KulturKlik
-    que se clasifican como festival y los programas municipales sin lugar ni dirección
-    (la Red de Caminantes)."""
+    """Sin un lugar único, y no por falta de datos. Solo si no tiene lugar ni dirección:
+    los festivales, los desfiles y recorridos («Desfile Olentzero …») y los programas
+    municipales (la Red de Caminantes)."""
     if event["lugar"] or event["direccion"]:
         return False
-    if event["fuente"] == "kulturklik":
-        titles = event["titulo"] or {}
-        return event["categoria"] == "festival" and any(is_umbrella_title(titles.get(k)) for k in ("es", "eu"))
-    return event["categoria"] == "programas"
+    if any(is_parade_title(t) for t in (event["titulo"] or {}).values()):
+        return True
+    if event["categoria"] == "festival":
+        return True
+    return event["fuente"] == "ayuntamiento" and event["categoria"] == "programas"
 
 
 def locate_events(events: list[dict], geocoder: Geocoder, report: Report) -> None:
     """Lugar y coordenadas de cada evento (SPECS §4.5).
 
     Un evento de KulturKlik sin lugar toma el lugar curado que nombre su título o su
-    descripción, si nombran exactamente uno (y queda marcado como deducido). Los festivales
-    no: suelen repartirse por varios sitios y nombrar uno no dice dónde es cada sesión.
+    descripción, si nombran exactamente uno (y queda marcado como deducido). No en los de
+    varios lugares ni en las rutas, cuyo texto nombra sitios de paso.
     """
     for event in events:
         event["varios_lugares"] = is_multi_venue(event)
+        titles = (event["titulo"] or {}).values()
         if (event["fuente"] == "kulturklik" and not event["lugar"] and not event["varios_lugares"]
-                and event["categoria"] != "festival"):
+                and not any(is_route_title(t) for t in titles)):
             texts = [t for field_ in ("titulo", "descripcion_html") for t in (event[field_] or {}).values() if t]
             place = deduce_place([html_to_text(t) for t in texts], geocoder.places)
             if place:

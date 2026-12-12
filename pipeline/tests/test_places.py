@@ -54,16 +54,30 @@ def locate(*events):
 
 
 class MultiVenueTest(unittest.TestCase):
-    def test_kulturklik_programs_classified_as_festival(self):
+    def test_festivals_without_place(self):
         self.assertTrue(build_data.is_multi_venue(event("1", "Programa Mendi Film Festival 2026", categoria="festival")))
         self.assertTrue(build_data.is_multi_venue(event("2", "Egitaraua Zinetika 2026", categoria="festival")))
-        # Un festival que no es una entrada «Programa …» no se marca
-        self.assertFalse(build_data.is_multi_venue(event("3", "Zinetxiki 2026 - Festival", categoria="festival")))
-        # Las fiestas «Programa …» no se clasifican como festival: tampoco se marcan
+        # Cualquier festival sin lugar, empiece o no por «Programa»
+        self.assertTrue(build_data.is_multi_venue(event("3", "Zinetxiki 2026 - Festival", categoria="festival")))
+        self.assertTrue(build_data.is_multi_venue(event("3b", "FAKA 2026 - Feria de Fanzine", categoria="festival")))
+        # Las fiestas «Programa …» no son festival: no se marcan
         self.assertFalse(build_data.is_multi_venue(event("4", "Programa de Santo Tomás", categoria="fiestas")))
+        # Una exposición dentro de un festival tampoco
+        self.assertFalse(build_data.is_multi_venue(
+            event("4b", 'Mendi Film Festival 2026: "CVCEPHOTO CONTEST 2026"', categoria="exposiciones")))
         # Con lugar, no son «varios lugares»
         self.assertFalse(build_data.is_multi_venue(event("5", "Programa Gizazinea 2026", categoria="festival",
                                                          lugar="Bilborock")))
+
+    def test_parades_but_not_routes(self):
+        parade = "Desfile Olentzero y Mari Domingi 2026 en Bilbao (recorrido y recepción)"
+        self.assertTrue(build_data.is_multi_venue(event("1", parade, categoria="otros")))
+        self.assertTrue(build_data.is_multi_venue(event("2", "Olentzeroren kalejira", categoria="otros")))
+        # Cada entrada de la Ruta de los Belenes es una parada: no se marca
+        self.assertFalse(build_data.is_multi_venue(
+            event("3", "Ruta de los Belenes por Bilbao 2026/27: La Encarnación de Atxuri", categoria="otros")))
+        # Con lugar, no
+        self.assertFalse(build_data.is_multi_venue(event("4", "Desfile de moda", categoria="otros", lugar="Bilborock")))
 
     def test_municipal_programs_without_place(self):
         self.assertTrue(build_data.is_multi_venue(
@@ -113,6 +127,16 @@ class DeducedPlaceTest(unittest.TestCase):
         e = event("1", "CANDLELIGHT Bilbao", "<p>Conciertos a la luz de las velas.</p>")
         report = locate(e)
         self.assertEqual((e["lugar"], e["coords"], e["lugar_deducido"]), (None, None, False))
+        self.assertEqual(report.deduced, [])
+
+    def test_no_deduction_for_parades_and_routes(self):
+        parade = event("1", "Desfile Olentzero y Mari Domingi 2026 en Bilbao (recorrido y recepción)",
+                       "<p>Recepción en Bilborock.</p>", categoria="otros")
+        route = event("2", "Ruta de los Belenes: La Encarnación de Atxuri", "<p>Antes, en Bilborock.</p>",
+                      categoria="otros")
+        report = locate(parade, route)
+        self.assertEqual((parade["lugar"], parade["varios_lugares"]), (None, True))
+        self.assertEqual((route["lugar"], route["varios_lugares"], route["coords"]), (None, False, None))
         self.assertEqual(report.deduced, [])
 
     def test_only_kulturklik_without_place_and_not_festivals(self):

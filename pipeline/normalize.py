@@ -434,11 +434,27 @@ def is_umbrella_title(title: str | None) -> bool:
     return bool(_UMBRELLA_RE.match(title or ""))
 
 
+# Desfiles y recorridos: el evento se mueve por la ciudad («Desfile Olentzero … (recorrido y recepción)»).
+_PARADE_RE = re.compile(r"\b(desfile\w*|recorridos?|kalejira\w*)\b", re.IGNORECASE)
+# Rutas: cada entrada puede ser una parada con su propio lugar («Ruta de los Belenes: La Encarnación»).
+_ROUTE_RE = re.compile(r"\b(rutas?|ibilbide\w*)\b", re.IGNORECASE)
+
+
+def is_parade_title(title: str | None) -> bool:
+    """Desfile, recorrido o kalejira: un evento itinerante, en varios lugares."""
+    return bool(_PARADE_RE.search(title or ""))
+
+
+def is_route_title(title: str | None) -> bool:
+    """Desfile, recorrido o ruta: no se deduce su lugar del texto, que nombra sitios de paso."""
+    return is_parade_title(title) or bool(_ROUTE_RE.search(title or ""))
+
+
 def kk_category(type_code: int | None, title: str | None, place: str | None) -> str:
     """Categoría de un evento de KulturKlik. Las entradas paraguas sin lugar
     («Programa Gaztejazz Bilbon 2026») son un festival, no un evento suelto."""
     category = KK_TYPE_CATEGORY.get(type_code, FALLBACK_CATEGORY) if type_code is not None else FALLBACK_CATEGORY
-    if not place and category != "fiestas" and _UMBRELLA_RE.match(title or ""):
+    if not place and category != "fiestas" and is_umbrella_title(title):
         return "festival"
     return category
 
