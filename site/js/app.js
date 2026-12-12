@@ -4,7 +4,7 @@ import { detectLang, loadLang, t, plural, pick, LANGS } from './i18n.js';
 import { madridNow, madridParts, formatLong, formatShort } from './dates.js';
 import { readState, writeState, clearFilters, VIEWS } from './state.js';
 import {
-  prepareEvents, buildView, categoryCounts, districts, viewCandidates, matches, CATEGORIES, QUICK_ORDER,
+  prepareEvents, buildView, categoryCounts, districts, viewCandidates, matches,
 } from './filters.js';
 import {
   renderList, renderError, renderResults, renderFilterPanel, renderQuickFilters, syncFilterControls,
@@ -189,16 +189,7 @@ function renderFilterUIs() {
   const districtList = districts(events);
   renderFilterPanel(els.sidebar, districtList);
   renderFilterPanel(els.sheetPanel, districtList);
-  renderQuickFilters(els.quick, filterBar.matches ? QUICK_ORDER : CATEGORIES);
-}
-
-function onFilterBarChange() {
-  if (!data) return;
-  const focused = document.activeElement;
-  const restore = els.quick.contains(focused) ? focused.dataset.filter && `input[data-filter="${focused.dataset.filter}"][value="${CSS.escape(focused.value)}"]` : null;
-  renderQuickFilters(els.quick, filterBar.matches ? QUICK_ORDER : CATEGORIES);
-  render();
-  if (restore) els.quick.querySelector(restore)?.focus();
+  renderQuickFilters(els.quick);
 }
 
 // ---------- Ficha de detalle ----------
@@ -467,7 +458,6 @@ function bindEvents() {
   els.list.addEventListener('focusin', (event) => mapCtl?.highlight(cardId(event)));
   els.list.addEventListener('focusout', () => mapCtl?.highlight(null));
   splitLayout.addEventListener('change', syncMap);
-  filterBar.addEventListener('change', onFilterBarChange);
   quickRow = enableDragScroll(els.quick, { isActive: () => filterBar.matches });
   trackHeight($('.topbar'), '--topbar-h');
   trackHeight($('.toolbar'), '--filterbar-h');

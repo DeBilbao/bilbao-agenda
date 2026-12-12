@@ -3,7 +3,7 @@
 import { h, icon, clear } from './dom.js';
 import { t, plural, pick } from './i18n.js';
 import { formatLong, formatUntil, capitalize } from './dates.js';
-import { CATEGORIES, EVENT_LANGS, dayTimes } from './filters.js';
+import { CATEGORIES, QUICK_ORDER, EVENT_LANGS, dayTimes } from './filters.js';
 import { stateToUrl, hasFilters } from './state.js';
 
 // ---------- Tarjeta ----------
@@ -148,11 +148,11 @@ export function renderFilterPanel(container, districtList) {
 }
 
 // Fila de chips rápida (móvil y tablet).
-export function renderQuickFilters(container, order = CATEGORIES) {
+export function renderQuickFilters(container) {
   clear(container);
   container.append(
     chip({ name: 'gratis', value: '1', label: t('filters.free') }),
-    ...order.map((c) => chip({ name: 'cat', value: c, cat: c, label: t(`cat.${c}`), iconName: `cat-${c}`, count: true })),
+    ...QUICK_ORDER.map((c) => chip({ name: 'cat', value: c, cat: c, label: t(`cat.${c}`), iconName: `cat-${c}`, count: true })),
   );
 }
 

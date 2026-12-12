@@ -6,8 +6,8 @@ export const CATEGORIES = [
   'musica', 'teatro-danza', 'cine', 'exposiciones', 'festival', 'fiestas', 'bertsolarismo',
   'infantiles', 'cursos-talleres', 'conferencias', 'programas', 'otros',
 ];
-// Orden de los chips en la barra de filtros de escritorio (1024–1439 px), por utilidad.
-// «Gratis» va siempre delante; el panel completo sigue el orden de CATEGORIES.
+// Orden de la fila de chips, por utilidad («Gratis» va siempre delante).
+// El panel completo sigue el orden de CATEGORIES.
 export const QUICK_ORDER = [
   'musica', 'teatro-danza', 'cine', 'exposiciones', 'infantiles', 'festival', 'fiestas',
   'cursos-talleres', 'conferencias', 'bertsolarismo', 'programas', 'otros',
