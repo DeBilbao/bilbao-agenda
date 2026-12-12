@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generado": "2026-12-12T10:53:43+01:00",
+ "generado": "2026-12-12T13:30:32+01:00",
  "fecha_feed": "2026-12-12",
  "fecha_ayuntamiento": "2026-12-12",
  "fuente": {
@@ -428,7 +428,10 @@
     "es": "Biblioteca de Bilbao (Begoña)",
     "eu": "Bilboko Liburutegia (Begoña)"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Calle Circo Amateur Del Club Deportivo 2 48004 Bilbao",
+    "eu": "Kalea Club Deportivoren Zirko Amateurraren 2 48004 Bilbao"
+   },
    "distrito": "Begoña",
    "coords": [
     43.24986,
@@ -468,7 +471,10 @@
     "es": "Biblioteca de Bilbao (Deusto)",
     "eu": "Bilboko Liburutegia (Deusto)"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Avenida Aguirre Lehendakari 42 48014 Bilbao",
+    "eu": "Etorbidea Agirre Lehendakariaren 42 48014 Bilbao"
+   },
    "distrito": "Deusto",
    "coords": [
     43.2723,
@@ -2712,7 +2718,10 @@
     "es": "Museo Guggenheim Bilbao",
     "eu": "Guggenheim Bilbao Museoa"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Avenida Abandoibarra 2 48009 Bilbao",
+    "eu": "Etorbidea Abandoibarra 2 48009 Bilbao"
+   },
    "distrito": "Abando",
    "coords": [
     43.26843,
@@ -4359,7 +4368,10 @@
     "es": "Museo de Bellas Artes de Bilbao",
     "eu": "Bilboko Arte Eder Museoa"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Plaza Museo 2 48009 Bilbao",
+    "eu": "Plaza Museo 2 48009 Bilbao"
+   },
    "distrito": "Abando",
    "coords": [
     43.26546,
@@ -4494,6 +4506,43 @@
     "es": "25 / 30 €",
     "eu": "25 / 30 €"
    }
+  },
+  {
+   "id": "1279251804737",
+   "id_eu": "1279251806111",
+   "categoria": "teatro-danza",
+   "titulo": {
+    "es": "Mentalismo. Guillermo Ruiz.",
+    "eu": "Mentalismo. Guillermo Ruiz."
+   },
+   "lugar": {
+    "es": "Sala Kontainer. Jon Arróspide, 11",
+    "eu": "Sala Kontainer. Jon Arróspide, 11"
+   },
+   "direccion": {
+    "es": "Sala Kontainer. Jon Arróspide, 11",
+    "eu": "Sala Kontainer. Jon Arróspide, 11"
+   },
+   "distrito": "Deusto",
+   "coords": [
+    43.26847,
+    -2.95232
+   ],
+   "inicio": "2026-12-12",
+   "fin": "2026-12-12",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "organiza": null,
+   "estado": null,
+   "precio": null,
+   "varios_lugares": false,
+   "lugar_deducido": false,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "2026120110511509",
@@ -4760,7 +4809,10 @@
     "es": "La Fundición",
     "eu": "La Fundición"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Calle Macia Francesc 1 48014 Bilbao",
+    "eu": "Kalea Macia Francesc 1 48014 Bilbao"
+   },
    "distrito": "Deusto",
    "coords": [
     43.26965,
@@ -5080,6 +5132,43 @@
     "es": "15 / 16,50 €",
     "eu": "15 / 16,50 €"
    }
+  },
+  {
+   "id": "1279251810683",
+   "id_eu": "1279251810968",
+   "categoria": "teatro-danza",
+   "titulo": {
+    "es": "Euskal Museoa. Klaustroa. Erromeria. Euskal dantzak. Aiko Taldea. 18 eta 30 urte bitarteko gazteentzako, dohainik. Gainontzekoek, 3 €.",
+    "eu": "Euskal Museoa. Klaustroa. Erromeria. Euskal dantzak. Aiko Taldea. 18 eta 30 urte bitarteko gazteentzako, dohainik. Gainontzekoek, 3 €."
+   },
+   "lugar": {
+    "es": "Museo Vasco",
+    "eu": "Museo Vasco"
+   },
+   "direccion": {
+    "es": "Plaza Unamuno Miguel 4 48006 Bilbao",
+    "eu": "Plaza Unamuno Miguel 4 48006 Bilbao"
+   },
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.25803,
+    -2.92185
+   ],
+   "inicio": "2026-12-12",
+   "fin": "2026-12-12",
+   "permanente": false,
+   "hora_texto": "19:30",
+   "hora_inicio": "19:30",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "eu",
+   "organiza": null,
+   "estado": null,
+   "precio": null,
+   "varios_lugares": false,
+   "lugar_deducido": false,
+   "fuente": "ayuntamiento"
   },
   {
    "id": "2026120914542935",
@@ -5954,7 +6043,10 @@
     "es": "Santana 27 - Fever",
     "eu": "Santana 27 - Fever"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Calle Telleria 27 48004 Bilbao",
+    "eu": "Kalea Telleria 27 48004 Bilbao"
+   },
    "distrito": "Begoña",
    "coords": [
     43.25026,
@@ -6102,7 +6194,10 @@
     "es": "Santana 27 - Fever",
     "eu": "Santana 27 - Fever"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Calle Telleria 27 48004 Bilbao",
+    "eu": "Kalea Telleria 27 48004 Bilbao"
+   },
    "distrito": "Begoña",
    "coords": [
     43.25026,
@@ -6928,10 +7023,16 @@
     "es": "Conciertos Corales de Navidad 2026: IUBILO BILBAO ABESBATZA + AKELARRE ABESBATZA",
     "eu": "Gabonetako Abesbatza Kontzertuak 2026: IUBILO BILBAO ABESBATZA + AKELARRE ABESBATZA"
    },
-   "lugar": null,
+   "lugar": {
+    "es": "Otxarkoaga. Los Santos Justo y Pastor parrokia",
+    "eu": "Otxarkoaga. Los Santos Justo y Pastor parrokia"
+   },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
+   "distrito": "Otxarkoaga - Txurdinaga",
+   "coords": [
+    43.25982,
+    -2.90021
+   ],
    "inicio": "2026-12-12",
    "fin": "2026-12-12",
    "permanente": false,
@@ -7417,7 +7518,10 @@
     "es": "Palacio Euskalduna",
     "eu": "Euskalduna Jauregia"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Avenida Abandoibarra 4 48011 Bilbao",
+    "eu": "Etorbidea Abandoibarra 4 48011 Bilbao"
+   },
    "distrito": "Abando",
    "coords": [
     43.26703,
@@ -7827,7 +7931,10 @@
     "es": "Museo Guggenheim Bilbao",
     "eu": "Guggenheim Bilbao Museoa"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Avenida Abandoibarra 2 48009 Bilbao",
+    "eu": "Etorbidea Abandoibarra 2 48009 Bilbao"
+   },
    "distrito": "Abando",
    "coords": [
     43.26843,
@@ -7938,7 +8045,10 @@
     "es": "Bilboko Kafe Antzokia",
     "eu": "Bilboko Kafe Antzokia"
    },
-   "direccion": null,
+   "direccion": {
+    "es": "Calle San Vicente 2 48001 Bilbao",
+    "eu": "Kalea Done Bikendi 2 48001 Bilbao"
+   },
    "distrito": "Abando",
    "coords": [
     43.26377,

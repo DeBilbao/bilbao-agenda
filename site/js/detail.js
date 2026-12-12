@@ -62,10 +62,17 @@ export function directionsUrl(event, userAgent = navigator.userAgent) {
   return address ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}` : null;
 }
 
+// Primero el enlace de la lengua de la interfaz; si no, el de la otra.
+function localized(value) {
+  return value?.[getLang()] || pick(value);
+}
+
 function actions(event) {
   const lang = getLang();
+  const tickets = event.estado === 'cancelado' ? null : localized(event.entradas_url);
   const items = [
-    h('button', { class: 'button', type: 'button', 'data-action': 'calendar' }, icon('i-calendar-plus', 'icon icon--sm'), h('span', {}, t('detail.calendar'))),
+    tickets ? externalLink(tickets, t('detail.tickets'), 'i-ticket', 'button') : null,
+    h('button', { class: tickets ? 'button button--ghost' : 'button', type: 'button', 'data-action': 'calendar' }, icon('i-calendar-plus', 'icon icon--sm'), h('span', {}, t('detail.calendar'))),
     h('button', { class: 'button button--ghost', type: 'button', 'data-action': 'share' }, icon('i-share', 'icon icon--sm'), h('span', {}, t('detail.share'))),
   ];
   const directions = directionsUrl(event);
@@ -81,7 +88,7 @@ function actions(event) {
     items.push(h('a', { class: 'button button--ghost', href: `tel:${tel}` },
       icon('i-phone', 'icon icon--sm'), h('span', {}, t('detail.call', { tel: formatPhone(tel) }))));
   }
-  return items.length ? h('div', { class: 'detail__actions' }, items) : null;
+  return h('div', { class: 'detail__actions' }, items.filter(Boolean));
 }
 
 function links(event) {
@@ -92,6 +99,26 @@ function links(event) {
     h('h3', { class: 'detail__heading' }, t('detail.links')),
     h('ul', { class: 'detail__links', role: 'list' }, list.map((l) =>
       h('li', {}, externalLink(l.url, l.texto || l.url, 'i-external', 'detail__link')))));
+}
+
+// Imagen de KulturKlik (SPECS §7.1.4, paso 5): solo de opendata.euskadi.eus, con carga diferida.
+// Si no carga, se quita la figura entera para no dejar un hueco roto.
+const IMAGE_ORIGIN = 'https://opendata.euskadi.eus/';
+function image(event) {
+  const src = (event.imagenes || []).find((url) => url.startsWith(IMAGE_ORIGIN));
+  if (!src) return null;
+  const figure = h('figure', { class: 'detail__image' });
+  const img = h('img', { src, alt: t('detail.imageAlt', { titulo: pick(event.titulo) }), loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+  img.addEventListener('error', () => figure.remove(), { once: true });
+  img.addEventListener('load', () => figure.classList.add('is-loaded'), { once: true });
+  figure.append(img);
+  return figure;
+}
+
+function statusNotice(event) {
+  if (!event.estado) return null;
+  return h('p', { class: `detail__notice detail__notice--${event.estado}`, role: 'note' },
+    icon('i-alert', 'icon icon--sm'), h('span', {}, t(`estado.${event.estado}.notice`)));
 }
 
 // Zona que depende de la ficha. `details`: undefined = cargando, null = no se ha podido cargar.
@@ -109,25 +136,27 @@ export function fillDetail(container, event, details) {
 
   if (details === undefined) {
     more.setAttribute('aria-busy', 'true');
-    more.append(actions(event), h('p', { class: 'muted detail__status', role: 'status' }, t('detail.loading')), organizer);
+    more.append(...[actions(event), h('p', { class: 'muted detail__status', role: 'status' }, t('detail.loading')), organizer].filter(Boolean));
   } else if (details === null) {
-    more.append(actions(event),
+    more.append(...[actions(event),
       h('div', { class: 'detail__status detail__status--error', role: 'status' },
         h('p', {}, t('detail.loadError')),
         h('button', { class: 'button button--ghost', type: 'button', 'data-action': 'retry-detail' }, t('error.retry'))),
-      organizer);
+      organizer].filter(Boolean));
   } else {
     const full = { ...event, ...details };
     const description = pick(full.descripcion_html);
     const descriptionEl = description ? h('div', { class: 'detail__description prose' }) : null;
     // Única inserción de HTML: descripcion_html llega saneado del pipeline (SPECS §6).
     if (descriptionEl) descriptionEl.innerHTML = description;
-    more.append(
+    // append() escribiría «null» como texto: se quitan las partes que no hay.
+    more.append(...[
       actions(full),
+      image(full),
       descriptionEl ? h('section', { class: 'detail__section' }, h('h3', { class: 'detail__heading' }, t('detail.description')), descriptionEl) : null,
       organizer,
       links(full),
-    );
+    ].filter(Boolean));
   }
   if (focused) more.querySelector(`[data-action="${focused}"]`)?.focus();
 }
@@ -152,10 +181,12 @@ export function renderDetail(container, event, details) {
       close),
     h('div', { class: 'detail__content' },
       h('h2', { class: 'detail__title', id: 'detail-title' }, pick(event.titulo)),
-      badges(event, null),
+      statusNotice(event),
+      badges(event, null, { withPrice: false }),
       h('dl', { class: 'detail__facts' },
         row(t('detail.when'), dates(event)),
         row(t('detail.schedule'), event.hora_texto || h('span', { class: 'muted' }, t('time.variable'))),
+        pick(event.precio) ? row(t('detail.price'), pick(event.precio)) : null,
         row(t('detail.where'), place(event))),
       mapBox,
       h('div', { class: 'detail__more' }),

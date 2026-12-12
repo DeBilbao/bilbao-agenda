@@ -30,21 +30,21 @@ Web estática y bilingüe (castellano / euskera) para decidir rápido **qué hac
 
 ## Qué ofrece
 
-- **Vistas de tiempo:** Hoy, Mañana, Fin de semana y Siempre disponible. «Hoy» se agrupa por franjas (mañana, tarde, noche, todo el día) y pliega lo que ya ha empezado.
+- **Vistas de tiempo:** Hoy, Mañana, Fin de semana y Siempre disponible. «Hoy» se agrupa por franjas (mañana, tarde, noche, todo el día), deja las exposiciones en su propia sección y pliega lo que ya ha empezado.
 - **Eventos con antelación:** «Mañana» y «Fin de semana» muestran la agenda completa de esos días, porque KulturKlik publica los eventos con hasta un mes de adelanto.
 - **Filtros y búsqueda:** categorías (música, teatro y danza, cine, exposiciones, festivales, bertsolarismo…), gratis, idioma del evento y distrito. La búsqueda no distingue mayúsculas ni acentos y mira en los dos idiomas.
 - **Barra de filtros cómoda en cualquier pantalla:** en el ordenador, los chips de categoría se arrastran con el ratón o se desplazan con la rueda.
 - **Mapa** con Leaflet y OpenStreetMap. A partir de 1024 px, lista y mapa se ven a la vez y están sincronizados.
 - **«Varios lugares»:** los festivales, programas y desfiles que se reparten por la ciudad lo dicen en vez de aparecer como «sin ubicación».
-- **Ficha de cada evento** con URL propia: añadir al calendario (`.ics`), cómo llegar, compartir, llamar y enlace a la ficha oficial.
+- **Ficha de cada evento** con URL propia: imagen del evento, precio, botón para comprar entradas, añadir al calendario (`.ics`), cómo llegar, compartir, llamar y enlace a la ficha oficial.
+- **Precio a la vista:** la tarjeta muestra el precio cuando es un importe breve («15 €», «15 / 18 €»); si no, está en la ficha.
+- **Avisos de «Aplazado» y «Cancelado»** en la tarjeta y en la ficha. Un evento cancelado no muestra el botón de entradas.
 - **Bilingüe de verdad:** interfaz, categorías y fechas en castellano y en euskera.
 - **Modo claro y oscuro**, que sigue al sistema y se puede cambiar a mano.
 - **PWA instalable** que funciona sin conexión tras la primera visita.
 - **Estado en la URL:** cualquier vista con filtros se puede compartir y el botón «atrás» funciona.
-- **Privacidad:** sin cookies, sin analítica y sin recursos de terceros, salvo las teselas del mapa.
+- **Privacidad:** sin cookies, sin analítica y sin recursos de terceros, salvo las teselas del mapa y las imágenes de los eventos, que se cargan desde Open Data Euskadi solo al abrir una ficha y sin enviar de qué página vienen.
 - **Estilo «botxero»:** rojo La Salve, logo del botxo y skyline de la ría, todo de dibujo propio.
-
-**En camino:** KulturKlik también trae el precio, el enlace para comprar entradas, imágenes y avisos de evento aplazado o cancelado. El pipeline ya los descarga, pero la web todavía no los muestra (SPECS §7.1.4, pasos 4 y 5).
 
 ## Cómo funciona
 
@@ -293,7 +293,7 @@ Para cambios de código:
 
 - Lee antes [`SPECS.md`](SPECS.md) (qué se construye y por qué) y [`AGENTS.md`](AGENTS.md) (convenciones).
 - **Sin dependencias nuevas:** el pipeline usa solo la librería estándar de Python; el frontend es HTML, CSS y JS vanilla. La única excepción es Leaflet.
-- **Nada de terceros en tiempo de ejecución:** sin CDNs, Google Fonts, analítica ni cookies.
+- **Nada de terceros en tiempo de ejecución:** sin CDNs, Google Fonts, analítica ni cookies. Las excepciones son las teselas de OpenStreetMap y las imágenes de KulturKlik.
 - Los textos de la interfaz van solo en `site/i18n/*.json`, nunca en el código.
 - Las fechas se calculan siempre en Europe/Madrid.
 - Una rama por cambio (`fix/<tema>`), commits en castellano y en imperativo, y los tests tienen que pasar antes de cada commit.
@@ -320,6 +320,7 @@ El proyecto se ha desarrollado con agentes de IA siguiendo esas instrucciones:
    - «Varios lugares» para festivales, programas y desfiles, y lugar deducido del texto.
    - Lugares nuevos de OpenStreetMap, de GeoBilbao y confirmados por el usuario: los eventos de hoy sin ubicación bajaron de 21 a 5.
    - Créditos de las dos fuentes en la web y este README.
+5. **Cierre de la fase 6:** precio, entradas, avisos de aplazado o cancelado, imágenes de KulturKlik y sección propia para las exposiciones en «Hoy».
 
 El registro detallado de cada decisión está en [`SPECS.md`](SPECS.md) §12.
 

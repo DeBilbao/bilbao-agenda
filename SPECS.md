@@ -78,7 +78,7 @@ Cada `<evento>` trae: `tipo, titulo, direccion, lugar, organiza, fechaDesde, fec
 | `programa` | Solo en 1 evento (un PDF) | `programa_url` o `null` |
 | `parametros` | Siempre trae la URL de la ficha oficial | Se guarda como `ficha_url.es` y `ficha_url.eu` |
 
-**No hay imágenes, precios concretos, coordenadas ni descripciones largas.** El atractivo visual se apoya en el diseño: color e icono por categoría, tipografía y jerarquía.
+**No hay imágenes, precios concretos, coordenadas ni descripciones largas.** El atractivo visual se apoya en el diseño: color e icono por categoría, tipografía y jerarquía. (Esto vale para el XML. Desde la fase 6, KulturKlik aporta precio, entradas e imágenes: §7.1.)
 
 ### 3.2 Emparejar los eventos ES y EU
 
@@ -400,7 +400,7 @@ La raíz lleva también `"fecha_ayuntamiento"`: la fecha del XML municipal usado
 | Navegadores | Las dos últimas versiones de Chrome, Firefox, Safari y Edge, más Safari iOS 16+ y Chrome Android |
 | Responsive | Se prueba a 360, 768, 1024 y 1440 px de ancho, en vertical y en horizontal |
 | PWA | `manifest` con iconos e instalable. El service worker guarda en caché la estructura de la app (*cache-first*) y pide `agenda.json` a la red primero (*network-first*), usando la caché como respaldo |
-| Privacidad | Sin cookies, analítica ni recursos de terceros, salvo las teselas OSM y los enlaces que abre el usuario |
+| Privacidad | Sin cookies, analítica ni recursos de terceros, salvo las teselas OSM, las imágenes de KulturKlik (solo de `opendata.euskadi.eus`, al abrir una ficha y con `referrerpolicy="no-referrer"`) y los enlaces que abre el usuario |
 | SEO / compartir | `<title>`, `description`, Open Graph e `hreflang` es/eu |
 | Seguridad | La única inserción de HTML es `descripcion_html`, ya saneado en el pipeline. Hay CSP vía `<meta>` lo más estricta posible |
 
@@ -479,7 +479,7 @@ Cada paso es pequeño, va con tests, y al cerrarlo el agente **para para que el 
 3. **Categorías:** mapeo de los 16 tipos (nuevas: `cine`, `bertsolarismo`, `fiestas`, `festival`), con color e icono que pasen AA.
 4. **Frontend:**
    - Las exposiciones salen de la línea de tiempo de «Hoy».
-   - Vista «Próximos días».
+   - Vista «Próximos días». *(Pendiente: se deja para un PR propio, decisión del usuario del 12-12-2026.)*
    - Precio y botón de entradas.
    - Aviso de aplazado o cancelado.
    - Se reescribe la nota de «solo se publica lo de hoy» (§2.1).
@@ -625,4 +625,11 @@ Cada paso es pequeño, va con tests, y al cerrarlo el agente **para para que el 
 | 2026-12-12 | `app.description` (meta, `manifest.webmanifest`) cita las dos fuentes: «… Datos abiertos de KulturKlik (Gobierno Vasco) y del Ayuntamiento de Bilbao. Web no oficial.» El manifest lleva el texto en castellano, como su `lang` |
 | 2026-12-12 | Nota de «Mañana» y «Fin de semana» (`note.limited`): ya no dice que solo se conoce lo de hoy, porque KulturKlik trae 30 días. Pasa a ser una nota discreta (`note--plain`, sin icono ni enlace a «Siempre disponible»): «Aquí está todo lo anunciado hasta hoy. Algunas actividades del Ayuntamiento se publican el mismo día, así que puede haber alguna más.» Se quitan `note.goSiempre` y sus estilos. `sw.js` pasa a `VERSION` v5 |
 | 2026-12-12 | README reescrito para las dos fuentes: captura en `docs/captura.png` (fuera de `site/`, 1600 px y paleta de 160 colores: 395 KB), una subsección por fuente, fusión, origen de las coordenadas (OSM, GeoBilbao y lugares confirmados por el usuario) y actualización automática en el Mac. El precio, las entradas, las imágenes y los avisos de aplazado o cancelado figuran como «en camino»: el pipeline los descarga, pero la web aún no los muestra (§7.1.4, pasos 4 y 5) |
+| 2026-12-12 | Cierre de la fase 6 (paso 4, 2.ª tanda, y paso 5). «Próximos días» se deja para otro PR (decisión del usuario: una pestaña más cambia la navegación del móvil y merece su propio diseño) |
+| 2026-12-12 | **Precio.** En la ficha, fila «Precio» con el texto tal cual (desde el índice, sin esperar a la ficha). En la tarjeta, etiqueta solo si es un importe breve en euros (hasta 14 caracteres, con cifra y «€»: «15 €», «15 / 18 €») y el evento no es gratis, porque «Gratis» ya tiene su etiqueta; «Consultar», «Tarifas del museo» o las tarifas largas solo se ven en la ficha. La etiqueta lleva «Precio:» oculto para lectores de pantalla |
+| 2026-12-12 | **Entradas.** Botón «Comprar entradas» / «Erosi sarrerak», el primero de las acciones de la ficha y con el estilo principal (el de «Añadir al calendario» pasa a secundario cuando hay entradas). Usa `entradas_url` de la lengua de la interfaz y, si falta, la otra. Un evento cancelado no muestra el botón |
+| 2026-12-12 | **Aplazado / Cancelado.** Etiqueta en la tarjeta y en la ficha, la primera de la fila y con texto (no solo color): aplazado en los colores de aviso (`--warn-*`), cancelado en rojo lleno. La ficha añade un aviso bajo el título: «Evento aplazado. Consulta la nueva fecha en la web del organizador.» / «Evento cancelado.» Icono nuevo `i-alert` (dibujo propio) |
+| 2026-12-12 | **Imágenes (paso 5).** La ficha muestra la primera imagen de `imagenes` que empiece por `https://opendata.euskadi.eus/`, tras las acciones y antes de la descripción, entera (`object-fit: contain`, alto máximo 24rem). `loading="lazy"`, `decoding="async"` y `referrerpolicy="no-referrer"`. Texto alternativo «Imagen del evento «título»», porque KulturKlik no da descripción de la imagen. Si no carga, se quita la figura entera. La CSP añade `https://opendata.euskadi.eus` a `img-src`; el service worker no la cachea (solo atiende su propio origen). AGENTS.md regla 5 recoge la excepción |
+| 2026-12-12 | **Exposiciones en «Hoy».** Salen de las franjas y van en su propia sección, «Exposiciones» / «Erakusketak», tras las franjas y antes de «Ya empezados», ordenadas por fecha de fin (decisión del usuario). En «Mañana» y «Fin de semana» no cambia nada |
+| 2026-12-12 | La ficha escribía «null» como texto cuando faltaban la descripción, el organizador o los enlaces (`Element.append` convierte `null` en texto). Ya pasaba antes; ahora se filtran las partes vacías. `sw.js` pasa a `VERSION` v6. `build_data.py --help` describe el comportamiento actual cuando falla el feed municipal. En `eu.json`, `note.limited` dice «baliteke beste batzuk egotea» y pierden la marca `_revisar` esa clave, `app.description` y `footer.unofficial` (revisadas por el usuario) |
 | 2026-12-12 | Nueva captura del README (`docs/captura.png`, de las 11:31): 1600 × 725 px y paleta de 256 colores, 310 KB. Mismo contenido (lista de hoy, barra de filtros y mapa), así que el texto alternativo no cambia |
