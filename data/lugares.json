@@ -1,5 +1,5 @@
 {
-  "_info": "Lugares curados a mano (SPECS §4.5). Cada alias se compara, sin mayúsculas, acentos ni signos, con el lugar y la dirección del feed (ES y EU). Las coordenadas se han verificado en OpenStreetMap: «osm» indica el elemento usado. coords null = pendiente de curar (no se consulta a Nominatim). Los distritos siguen la forma del feed.",
+  "_info": "Lugares curados a mano (SPECS §4.5). Cada alias se compara, sin mayúsculas, acentos ni signos, con el lugar y la dirección del feed (ES y EU). Las coordenadas se han verificado en OpenStreetMap: «osm» indica el elemento usado; si las coordenadas vienen de GeoBilbao (servicio WFS del Ayuntamiento, SPECS §12), «fuente»: «geobilbao», «capa» e «id_geobilbao» indican la capa y el elemento. coords null = pendiente de curar (no se consulta a Nominatim). Los distritos siguen la forma del feed. «nombre_eu» (opcional) es el nombre en euskera que se usa cuando el lugar se deduce del texto del evento. «deducir»: false = el nombre suele aparecer como organizador: cuenta al ver si un texto nombra varios lugares, pero nunca se elige como lugar deducido.",
   "lugares": [
     {
       "id": "guggenheim",
@@ -77,6 +77,7 @@
       "id": "ayuntamiento",
       "nombre": "Ayuntamiento de Bilbao",
       "alias": ["Bilboko Udala / Ayuntamiento de Bilbao", "Bilboko Udala", "Bilboko Udal", "Ayuntamiento de Bilbao"],
+      "deducir": false,
       "coords": [43.26421, -2.92348],
       "distrito": "Uribarri",
       "osm": "node/14136538187"
@@ -157,10 +158,11 @@
     {
       "id": "hika-ateneo",
       "nombre": "Hika Ateneo",
-      "alias": ["Hika Ateneo"],
-      "coords": null,
+      "alias": ["Hika Ateneo", "Hika Ateneo (Bilbao)"],
+      "coords": [43.2547, -2.92235],
       "distrito": "Ibaiondo",
-      "nota": "No está en OSM; pendiente de verificar la dirección"
+      "osm": "node/2759508762",
+      "nota": "Nominatim/OSM (2026-12-12): «Hikaateneo Bilbao», Muelle Ibeni 1 (Atxuri)"
     },
     {
       "id": "alea",
@@ -547,6 +549,128 @@
       "distrito": "Abando",
       "osm": "node/4761972760",
       "nota": "Nominatim/OSM (2026-12-11): Calle María Díaz de Haro"
+    },
+    {
+      "id": "zazpikale",
+      "nombre": "La Esperanza / Zazpikale",
+      "nombre_eu": "Esperantza / Zazpikale",
+      "alias": ["La Esperanza / Zazpikale (equipamiento infantil y juvenil)", "Esperantza / Zazpikale (haur eta gazteentzako ekipamendua)"],
+      "coords": [43.26045, -2.92218],
+      "distrito": "Ibaiondo",
+      "osm": "node/12036600761",
+      "nota": "Nominatim/OSM (2026-12-12): «Zazpikaleak - Biblioteca infantil», calle La Esperanza 4"
+    },
+    {
+      "id": "arenal",
+      "nombre": "El Arenal",
+      "nombre_eu": "Areatza",
+      "alias": ["Arenal", "Areatza", "El Arenal"],
+      "deducir": false,
+      "coords": [43.26079, -2.9234],
+      "distrito": "Ibaiondo",
+      "osm": "way/28225532",
+      "nota": "Nominatim/OSM (2026-12-12): «Areatza parkea»"
+    },
+    {
+      "id": "centro-santutxu",
+      "nombre": "Centro Municipal de Santutxu",
+      "nombre_eu": "Santutxuko Udaltegia",
+      "alias": ["Centro Municipal de Santutxu", "Santutxuko Udaltegia"],
+      "coords": [43.25402, -2.91482],
+      "distrito": "Begoña",
+      "osm": "way/1453089806",
+      "nota": "Nominatim/OSM (2026-12-12): «Centro Municipal Santutxu», calle Fagoaga Tenor"
+    },
+    {
+      "id": "centro-abando",
+      "nombre": "Centro Municipal de Abando (Barrainkua)",
+      "nombre_eu": "Abandoko Udaltegia (Barrainkua)",
+      "alias": ["Centro Municipal de Abando (Barrainkua)", "Abandoko Udaltegia (Barrainkua)"],
+      "coords": [43.26615, -2.93296],
+      "distrito": "Abando",
+      "osm": "way/1496246488",
+      "nota": "Nominatim/OSM (2026-12-12): «Oficina Municipal de Distrito Abando», calle Barrainkua 5"
+    },
+    {
+      "id": "institut-francais",
+      "nombre": "Institut français de Bilbao",
+      "alias": ["Institut français de Bilbao", "Institut français", "Instituto Francés de Bilbao", "Instituto Francés", "Frantses Institutua"],
+      "coords": [43.26714, -2.92685],
+      "distrito": "Uribarri",
+      "osm": "node/5763866180",
+      "nota": "Nominatim/OSM (2026-12-12): Campo Volantín 23. Añadido para deducir el lugar de eventos de KulturKlik sin lugar"
+    },
+    {
+      "id": "biblioteca-begona",
+      "nombre": "Biblioteca de Bilbao (Begoña)",
+      "nombre_eu": "Bilboko Liburutegia (Begoña)",
+      "alias": ["Biblioteca de Bilbao (Begoña)", "Bilboko Liburutegia (Begoña)"],
+      "coords": [43.24986, -2.90806],
+      "distrito": "Begoña",
+      "fuente": "geobilbao",
+      "capa": "Bibliotecas",
+      "id_geobilbao": "25232",
+      "nota": "GeoBilbao (2026-12-12): Turismo y Ocio > Cultura > Bibliotecas. Calle Circo Amateur del Club Deportivo 2 (centroide del edificio)"
+    },
+    {
+      "id": "biblioteca-otxarkoaga",
+      "nombre": "Biblioteca de Bilbao (Otxarkoaga)",
+      "nombre_eu": "Bilboko Liburutegia (Otxarkoaga)",
+      "alias": ["Biblioteca de Bilbao (Otxarkoaga)", "Bilboko Liburutegia (Otxarkoaga)"],
+      "coords": [43.25787, -2.89879],
+      "distrito": "Otxarkoaga - Txurdinaga",
+      "fuente": "geobilbao",
+      "capa": "Bibliotecas",
+      "id_geobilbao": "89518",
+      "nota": "GeoBilbao (2026-12-12): Turismo y Ocio > Cultura > Bibliotecas. Avenida Pau Casals 19 (centroide del edificio)"
+    },
+    {
+      "id": "biblioteca-zurbaranbarri",
+      "nombre": "Biblioteca de Bilbao (Zurbaranbarri)",
+      "nombre_eu": "Bilboko Liburutegia (Zurbaranbarri)",
+      "alias": ["Biblioteca de Bilbao (Zurbaranbarri)", "Bilboko Liburutegia (Zurbaranbarri)"],
+      "coords": [43.2646, -2.91264],
+      "distrito": "Uribarri",
+      "fuente": "geobilbao",
+      "capa": "Bibliotecas",
+      "id_geobilbao": "22696",
+      "nota": "GeoBilbao (2026-12-12): Turismo y Ocio > Cultura > Bibliotecas. Barrio Zurbaranbarri 3 (centroide del edificio)"
+    },
+    {
+      "id": "centro-rekalde",
+      "nombre": "Centro Municipal de Rekalde",
+      "nombre_eu": "Errekaldeko Udaltegia",
+      "alias": ["Centro Municipal de Rekalde", "Errekaldeko Udaltegia"],
+      "coords": [43.25463, -2.94372],
+      "distrito": "Rekalde",
+      "fuente": "geobilbao",
+      "capa": "CentrosCivicos",
+      "id_geobilbao": "562",
+      "nota": "GeoBilbao (2026-12-12): Servicios para la ciudadanía > Centros municipales"
+    },
+    {
+      "id": "centro-san-francisco",
+      "nombre": "Centro Municipal de San Francisco",
+      "nombre_eu": "San Frantziskoko Udaltegia",
+      "alias": ["Centro Municipal de San Francisco", "San Frantziskoko Udaltegia"],
+      "coords": [43.2563, -2.92669],
+      "distrito": "Ibaiondo",
+      "fuente": "geobilbao",
+      "capa": "CentrosCivicos",
+      "id_geobilbao": "27",
+      "nota": "GeoBilbao (2026-12-12): Servicios para la ciudadanía > Centros municipales"
+    },
+    {
+      "id": "centro-castanos",
+      "nombre": "Centro Municipal de Castaños",
+      "nombre_eu": "Castañoseko Udaltegia",
+      "alias": ["Centro Municipal de Castaños", "Castañoseko Udaltegia"],
+      "coords": [43.26812, -2.92636],
+      "distrito": "Uribarri",
+      "fuente": "geobilbao",
+      "capa": "CentrosCivicos",
+      "id_geobilbao": "380",
+      "nota": "GeoBilbao (2026-12-12): Servicios para la ciudadanía > Centros municipales"
     }
   ]
 }

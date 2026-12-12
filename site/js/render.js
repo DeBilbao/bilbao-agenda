@@ -28,6 +28,10 @@ export function badges(event, day) {
 }
 
 function placeLine(event) {
+  // Programas e itinerantes: no tienen un lugar único y no es un fallo de los datos.
+  if (event.varios_lugares && !event.lugar) {
+    return h('p', { class: 'card__place' }, icon('i-route', 'icon icon--sm'), h('span', {}, t('place.various')));
+  }
   const parts = [pick(event.lugar), event.distrito].filter(Boolean);
   const noMap = event.coords ? null : h('span', { class: 'card__nomap' }, t('map.noLocation'));
   if (!parts.length) {
