@@ -228,7 +228,9 @@ class RepoPlacesTest(unittest.TestCase):
         # Alias exactos del feed de los lugares añadidos el 12-12
         for name, place_id in (("Hika Ateneo (Bilbao)", "hika-ateneo"), ("Areatza", "arenal"),
                                ("Abandoko Udaltegia (Barrainkua)", "centro-abando"),
-                               ("Esperantza / Zazpikale (haur eta gazteentzako ekipamendua)", "zazpikale")):
+                               ("Esperantza / Zazpikale (haur eta gazteentzako ekipamendua)", "zazpikale"),
+                               ("Bilboko Liburutegia (Zurbaranbarri)", "biblioteca-zurbaranbarri"),
+                               ("Castañoseko Udaltegia", "centro-castanos")):
             self.assertEqual(find_place(event(name), index)["id"], place_id)
 
 

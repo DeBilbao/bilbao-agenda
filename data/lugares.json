@@ -1,5 +1,5 @@
 {
-  "_info": "Lugares curados a mano (SPECS §4.5). Cada alias se compara, sin mayúsculas, acentos ni signos, con el lugar y la dirección del feed (ES y EU). Las coordenadas se han verificado en OpenStreetMap: «osm» indica el elemento usado. coords null = pendiente de curar (no se consulta a Nominatim). Los distritos siguen la forma del feed. «nombre_eu» (opcional) es el nombre en euskera que se usa cuando el lugar se deduce del texto del evento. «deducir»: false = el nombre suele aparecer como organizador: cuenta al ver si un texto nombra varios lugares, pero nunca se elige como lugar deducido.",
+  "_info": "Lugares curados a mano (SPECS §4.5). Cada alias se compara, sin mayúsculas, acentos ni signos, con el lugar y la dirección del feed (ES y EU). Las coordenadas se han verificado en OpenStreetMap: «osm» indica el elemento usado; si las coordenadas vienen de GeoBilbao (servicio WFS del Ayuntamiento, SPECS §12), «fuente»: «geobilbao», «capa» e «id_geobilbao» indican la capa y el elemento. coords null = pendiente de curar (no se consulta a Nominatim). Los distritos siguen la forma del feed. «nombre_eu» (opcional) es el nombre en euskera que se usa cuando el lugar se deduce del texto del evento. «deducir»: false = el nombre suele aparecer como organizador: cuenta al ver si un texto nombra varios lugares, pero nunca se elige como lugar deducido.",
   "lugares": [
     {
       "id": "guggenheim",
@@ -599,6 +599,78 @@
       "distrito": "Uribarri",
       "osm": "node/5763866180",
       "nota": "Nominatim/OSM (2026-12-12): Campo Volantín 23. Añadido para deducir el lugar de eventos de KulturKlik sin lugar"
+    },
+    {
+      "id": "biblioteca-begona",
+      "nombre": "Biblioteca de Bilbao (Begoña)",
+      "nombre_eu": "Bilboko Liburutegia (Begoña)",
+      "alias": ["Biblioteca de Bilbao (Begoña)", "Bilboko Liburutegia (Begoña)"],
+      "coords": [43.24986, -2.90806],
+      "distrito": "Begoña",
+      "fuente": "geobilbao",
+      "capa": "Bibliotecas",
+      "id_geobilbao": "25232",
+      "nota": "GeoBilbao (2026-12-12): Turismo y Ocio > Cultura > Bibliotecas. Calle Circo Amateur del Club Deportivo 2 (centroide del edificio)"
+    },
+    {
+      "id": "biblioteca-otxarkoaga",
+      "nombre": "Biblioteca de Bilbao (Otxarkoaga)",
+      "nombre_eu": "Bilboko Liburutegia (Otxarkoaga)",
+      "alias": ["Biblioteca de Bilbao (Otxarkoaga)", "Bilboko Liburutegia (Otxarkoaga)"],
+      "coords": [43.25787, -2.89879],
+      "distrito": "Otxarkoaga - Txurdinaga",
+      "fuente": "geobilbao",
+      "capa": "Bibliotecas",
+      "id_geobilbao": "89518",
+      "nota": "GeoBilbao (2026-12-12): Turismo y Ocio > Cultura > Bibliotecas. Avenida Pau Casals 19 (centroide del edificio)"
+    },
+    {
+      "id": "biblioteca-zurbaranbarri",
+      "nombre": "Biblioteca de Bilbao (Zurbaranbarri)",
+      "nombre_eu": "Bilboko Liburutegia (Zurbaranbarri)",
+      "alias": ["Biblioteca de Bilbao (Zurbaranbarri)", "Bilboko Liburutegia (Zurbaranbarri)"],
+      "coords": [43.2646, -2.91264],
+      "distrito": "Uribarri",
+      "fuente": "geobilbao",
+      "capa": "Bibliotecas",
+      "id_geobilbao": "22696",
+      "nota": "GeoBilbao (2026-12-12): Turismo y Ocio > Cultura > Bibliotecas. Barrio Zurbaranbarri 3 (centroide del edificio)"
+    },
+    {
+      "id": "centro-rekalde",
+      "nombre": "Centro Municipal de Rekalde",
+      "nombre_eu": "Errekaldeko Udaltegia",
+      "alias": ["Centro Municipal de Rekalde", "Errekaldeko Udaltegia"],
+      "coords": [43.25463, -2.94372],
+      "distrito": "Rekalde",
+      "fuente": "geobilbao",
+      "capa": "CentrosCivicos",
+      "id_geobilbao": "562",
+      "nota": "GeoBilbao (2026-12-12): Servicios para la ciudadanía > Centros municipales"
+    },
+    {
+      "id": "centro-san-francisco",
+      "nombre": "Centro Municipal de San Francisco",
+      "nombre_eu": "San Frantziskoko Udaltegia",
+      "alias": ["Centro Municipal de San Francisco", "San Frantziskoko Udaltegia"],
+      "coords": [43.2563, -2.92669],
+      "distrito": "Ibaiondo",
+      "fuente": "geobilbao",
+      "capa": "CentrosCivicos",
+      "id_geobilbao": "27",
+      "nota": "GeoBilbao (2026-12-12): Servicios para la ciudadanía > Centros municipales"
+    },
+    {
+      "id": "centro-castanos",
+      "nombre": "Centro Municipal de Castaños",
+      "nombre_eu": "Castañoseko Udaltegia",
+      "alias": ["Centro Municipal de Castaños", "Castañoseko Udaltegia"],
+      "coords": [43.26812, -2.92636],
+      "distrito": "Uribarri",
+      "fuente": "geobilbao",
+      "capa": "CentrosCivicos",
+      "id_geobilbao": "380",
+      "nota": "GeoBilbao (2026-12-12): Servicios para la ciudadanía > Centros municipales"
     }
   ]
 }
