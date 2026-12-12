@@ -9,7 +9,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from geocode import (  # noqa: E402
-    Geocoder, accept_result, address_queries, find_place, in_bilbao, load_places, place_key, postcode_of,
+    Geocoder, accept_result, address_queries, deduce_place, find_place, in_bilbao, load_places, place_key,
+    places_in_text, postcode_of,
 )
 
 REPO_PLACES = Path(__file__).resolve().parents[2] / "data" / "lugares.json"
@@ -154,12 +155,81 @@ class GeocoderTest(unittest.TestCase):
         self.assertEqual(geocoder.unresolved, [])
 
 
+DEDUCE_PLACES = {
+    "lugares": [
+        {"id": "arriaga", "nombre": "Teatro Arriaga", "alias": ["Arriaga Antzokia"], "coords": [43.25947, -2.92501]},
+        {"id": "conservatorio", "nombre": "Conservatorio de Música Juan Crisóstomo de Arriaga",
+         "alias": [], "coords": [43.27066, -2.94418]},
+        {"id": "bilborock", "nombre": "Bilborock", "alias": [], "coords": [43.25576, -2.92875]},
+        {"id": "ayuntamiento", "nombre": "Ayuntamiento de Bilbao", "alias": ["Bilboko Udala"],
+         "coords": [43.26421, -2.92348], "deducir": False},
+    ]
+}
+
+
+def deduce_index():
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "lugares.json"
+        path.write_text(json.dumps(DEDUCE_PLACES), encoding="utf-8")
+        return load_places(path)
+
+
+class DeducePlaceTest(unittest.TestCase):
+    """Lugar deducido del título o la descripción (eventos de KulturKlik sin lugar)."""
+
+    def setUp(self):
+        self.index = deduce_index()
+
+    def deduce(self, *texts):
+        place = deduce_place(list(texts), self.index)
+        return place["id"] if place else None
+
+    def test_one_place_is_used(self):
+        self.assertEqual(self.deduce("Concierto de Navidad", "El TEATRO ARRIAGA acogerá el concierto."), "arriaga")
+        self.assertEqual(self.deduce("Bilborock: jam session"), "bilborock")
+        # El mismo lugar nombrado varias veces o en las dos lenguas sigue siendo uno
+        self.assertEqual(self.deduce("En el Teatro Arriaga…", "Arriaga Antzokian… Arriaga Antzokia"), "arriaga")
+
+    def test_several_places_leave_it_without_place(self):
+        self.assertIsNone(self.deduce("Gira: Bilborock el 12 y el Teatro Arriaga el 20"))
+        self.assertIsNone(self.deduce("Bilborock", "Después, en el Teatro Arriaga"))
+
+    def test_no_place_leaves_it_without_place(self):
+        self.assertIsNone(self.deduce("Conciertos corales en los barrios de la villa"))
+        self.assertIsNone(self.deduce(""))
+        self.assertIsNone(deduce_place([], self.index))
+
+    def test_only_whole_words(self):
+        self.assertIsNone(self.deduce("Los bilborockeros de siempre"))
+
+    def test_alias_inside_a_longer_one_does_not_count(self):
+        text = "Recital en el Conservatorio de Música Juan Crisóstomo de Arriaga"
+        self.assertEqual([p["id"] for p in places_in_text([text], self.index)], ["conservatorio"])
+        self.assertEqual(self.deduce(text), "conservatorio")
+
+    def test_organizer_place_counts_but_is_never_chosen(self):
+        self.assertIsNone(self.deduce("El Ayuntamiento de Bilbao organiza el ciclo"))
+        # Con otro lugar, son dos: no se sabe cuál es (organizador o lugar)
+        self.assertIsNone(self.deduce("Recepción en el Ayuntamiento de Bilbao", "Entradas: Teatro Arriaga"))
+
+
 class RepoPlacesTest(unittest.TestCase):
     def test_seed_file_is_valid_and_inside_bilbao(self):
         index = load_places(REPO_PLACES)  # lanza ValueError si hay coords fuera de Bilbao
         self.assertIn("guggenheim bilbao museoa", index)
         self.assertEqual(find_place(event("Museo Vasco"), index)["id"], "euskal-museoa")
         self.assertEqual(find_place(event(None, "Kaia Mesedeetako 1 48003 Bilbao"), index)["id"], "bilborock")
+
+    def test_repo_places_for_deduction(self):
+        index = load_places(REPO_PLACES)
+        text = "En el marco de Zinetxiki Zinemaldia, el Instituto Francés acogerá el 12 de diciembre una sesión especial."
+        self.assertEqual(deduce_place([text], index)["id"], "institut-francais")
+        self.assertIsNone(deduce_place(["El Ayuntamiento de Bilbao organiza de nuevo el ciclo"], index))
+        # Alias exactos del feed de los lugares añadidos el 12-12
+        for name, place_id in (("Hika Ateneo (Bilbao)", "hika-ateneo"), ("Areatza", "arenal"),
+                               ("Abandoko Udaltegia (Barrainkua)", "centro-abando"),
+                               ("Esperantza / Zazpikale (haur eta gazteentzako ekipamendua)", "zazpikale")):
+            self.assertEqual(find_place(event(name), index)["id"], place_id)
 
 
 if __name__ == "__main__":

@@ -429,6 +429,11 @@ KK_TYPE_CATEGORY: dict[int, str] = {
 _UMBRELLA_RE = re.compile(r"^\s*(programa|egitaraua)\b", re.IGNORECASE)
 
 
+def is_umbrella_title(title: str | None) -> bool:
+    """«Programa …» / «Egitaraua …»: entrada paraguas de un festival o un ciclo."""
+    return bool(_UMBRELLA_RE.match(title or ""))
+
+
 def kk_category(type_code: int | None, title: str | None, place: str | None) -> str:
     """Categoría de un evento de KulturKlik. Las entradas paraguas sin lugar
     («Programa Gaztejazz Bilbon 2026») son un festival, no un evento suelto."""

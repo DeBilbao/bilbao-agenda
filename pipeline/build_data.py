@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from geocode import Geocoder, in_bilbao  # noqa: E402
+from geocode import Geocoder, deduce_place, in_bilbao  # noqa: E402
 import kulturklik  # noqa: E402
 from match import match_events, match_sources  # noqa: E402
 from normalize import (  # noqa: E402
@@ -40,6 +40,7 @@ from normalize import (  # noqa: E402
     extract_phones,
     fold,
     html_to_text,
+    is_umbrella_title,
     kk_category,
     kk_free,
     kk_language,
@@ -102,6 +103,8 @@ class Report:
     kk_published: int = 0
     matches: list[tuple[str, list[str]]] = field(default_factory=list)  # título XML → títulos KulturKlik
     municipal_only: list[str] = field(default_factory=list)
+    multi_venue: int = 0
+    deduced: list[tuple[str, str]] = field(default_factory=list)  # título → lugar deducido del texto
     saved_municipal: tuple[str, int, int] | None = None  # feed ES caído: (fecha, reutilizados, terminados)
     warnings: list[str] = field(default_factory=list)
 
@@ -127,6 +130,9 @@ class Report:
             out += [f"  - «{m}» → {' · '.join(f'«{k}»' for k in kk)}" for m, kk in self.matches]
             out.append(f"- Solo en el XML (se publican tal cual): {len(self.municipal_only)}")
             out += [f"  - «{m}»" for m in self.municipal_only]
+            out.append(f"- En varios lugares (programas e itinerantes): {self.multi_venue}")
+            out.append(f"- Lugar deducido del título o la descripción: {len(self.deduced)}")
+            out += [f"  - «{t}» → {p}" for t, p in self.deduced]
         if self.saved_municipal:
             day, kept, expired = self.saved_municipal
             out.append(f"- ⚠️ Sin feed municipal: se reutilizan {kept} eventos municipales de la publicación "
@@ -155,6 +161,8 @@ def _description(event: dict, json_extra: dict) -> tuple[str | None, list[dict[s
 
 # Campos añadidos en la fase 6 (SPECS §7.1). Los eventos municipales los llevan vacíos.
 _EXTRA_FIELDS_DEFAULT = {"estado": None, "precio": None, "entradas_url": None, "web_url": None, "imagenes": []}
+# Los calcula locate_events: varios lugares (sin lugar único) y lugar deducido del texto.
+_PLACE_FLAGS_DEFAULT = {"varios_lugares": False, "lugar_deducido": False}
 
 
 def build_event(es: dict, eu: dict | None, extras_es: dict, extras_eu: dict, report: Report) -> dict | None:
@@ -213,6 +221,7 @@ def build_event(es: dict, eu: dict | None, extras_es: dict, extras_eu: dict, rep
         "programa_url": repair_url(es["programa"]),
         "ficha_url": _bilingual(repair_url(es["parametros"]), repair_url(eu.get("parametros"))),
         **_EXTRA_FIELDS_DEFAULT,
+        **_PLACE_FLAGS_DEFAULT,
         "fuente": "ayuntamiento",
     }
 
@@ -278,6 +287,7 @@ def build_kk_event(item: dict, report: Report) -> dict | None:
         "organiza": _bilingual(clean_text(item.get("companyEs")), clean_text(item.get("companyEu"))),
         "programa_url": None,
         "ficha_url": None,  # se rellena con la ficha municipal si el evento empareja con el XML
+        **_PLACE_FLAGS_DEFAULT,
         "fuente": "kulturklik",
         "estado": status_es or status_eu,
         "precio": _bilingual(price_es, price_eu),
@@ -342,7 +352,8 @@ def saved_municipal(out: Path, today: date, report: Report) -> SavedMunicipal | 
         return None
     municipal = [e for e in previous["eventos"] if e.get("fuente") == "ayuntamiento"]
     events = [e for e in municipal if e["fin"] >= today.isoformat()]
-    extras = {e["id"]: {k: e.get(k) for k in _MUNICIPAL_EXTRAS}
+    # Un lugar deducido del texto no lo aportó el XML: se vuelve a deducir en cada ejecución.
+    extras = {e["id"]: {k: None if k == "lugar" and e.get("lugar_deducido") else e.get(k) for k in _MUNICIPAL_EXTRAS}
               for e in previous["eventos"] if e.get("fuente") == "kulturklik" and e.get("ficha_url")}
     report.saved_municipal = (day, len(events), len(municipal) - len(events))
     return SavedMunicipal(day, events, extras)
@@ -350,6 +361,39 @@ def saved_municipal(out: Path, today: date, report: Report) -> SavedMunicipal | 
 
 def _sort_key(event: dict) -> tuple:
     return (event["permanente"], event["hora_inicio"] or "99:99", fold(event["titulo"]["es"] if event["titulo"] else ""), event["id"])
+
+
+def is_multi_venue(event: dict) -> bool:
+    """Sin un lugar único, y no por falta de datos: las entradas «Programa …» de KulturKlik
+    que se clasifican como festival y los programas municipales sin lugar ni dirección
+    (la Red de Caminantes)."""
+    if event["lugar"] or event["direccion"]:
+        return False
+    if event["fuente"] == "kulturklik":
+        titles = event["titulo"] or {}
+        return event["categoria"] == "festival" and any(is_umbrella_title(titles.get(k)) for k in ("es", "eu"))
+    return event["categoria"] == "programas"
+
+
+def locate_events(events: list[dict], geocoder: Geocoder, report: Report) -> None:
+    """Lugar y coordenadas de cada evento (SPECS §4.5).
+
+    Un evento de KulturKlik sin lugar toma el lugar curado que nombre su título o su
+    descripción, si nombran exactamente uno (y queda marcado como deducido). Los festivales
+    no: suelen repartirse por varios sitios y nombrar uno no dice dónde es cada sesión.
+    """
+    for event in events:
+        event["varios_lugares"] = is_multi_venue(event)
+        if (event["fuente"] == "kulturklik" and not event["lugar"] and not event["varios_lugares"]
+                and event["categoria"] != "festival"):
+            texts = [t for field_ in ("titulo", "descripcion_html") for t in (event[field_] or {}).values() if t]
+            place = deduce_place([html_to_text(t) for t in texts], geocoder.places)
+            if place:
+                event["lugar"] = _bilingual(place["nombre"], place.get("nombre_eu") or place["nombre"])
+                event["lugar_deducido"] = True
+                report.deduced.append((event["titulo"]["es"] if event["titulo"] else event["id"], place["nombre"]))
+        event["coords"], event["distrito"] = geocoder.locate(event)
+    report.multi_venue = sum(1 for e in events if e["varios_lugares"])
 
 
 def build_agenda(
@@ -404,8 +448,7 @@ def build_agenda(
         sources = [KK_SOURCE_INFO, SOURCE_INFO]
 
     if geocoder:
-        for event in events:
-            event["coords"], event["distrito"] = geocoder.locate(event)
+        locate_events(events, geocoder, report)
 
     events.sort(key=_sort_key)
     report.published = len(events)
@@ -479,6 +522,9 @@ def validate_agenda(agenda: dict) -> list[str]:
             errors.append(f"{eid}: gratuito no válido")
         if event.get("fuente") not in ("ayuntamiento", "kulturklik"):
             errors.append(f"{eid}: fuente no válida")
+        for name in _PLACE_FLAGS_DEFAULT:
+            if event.get(name, False) not in (True, False):
+                errors.append(f"{eid}: «{name}» debe ser true o false")
         if event.get("estado") not in ("aplazado", "cancelado", None):
             errors.append(f"{eid}: estado no válido")
         images = event.get("imagenes")
