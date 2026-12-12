@@ -1,30 +1,41 @@
 # Agenda Bilbao
 
-Web estática y bilingüe (castellano / euskera) para decidir rápido **qué hacer hoy, mañana o el fin de semana en Bilbao**. Muestra la agenda municipal del Ayuntamiento de Bilbao (Open Data) de forma cómoda en móvil, tablet y ordenador.
+Web estática y bilingüe (castellano / euskera) para decidir rápido **qué hacer hoy, mañana o el fin de semana en Bilbao**. Reúne la agenda cultural de **KulturKlik** (Open Data Euskadi, del Gobierno Vasco), que publica los eventos con un mes de antelación, y la **agenda municipal del Ayuntamiento de Bilbao** (Open Data), que aporta la oferta permanente y los programas municipales. Se usa cómodamente en el móvil, la tablet y el ordenador.
 
 **Web:** <https://debilbao.github.io/bilbao-agenda/>
 
-> Web no oficial, sin relación con el Ayuntamiento de Bilbao. Datos: Ayuntamiento de Bilbao — Open Data ([CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/)).
+[![Agenda Bilbao en el ordenador: lista de eventos de hoy a la izquierda, barra de filtros arriba y mapa de Bilbao con los eventos a la derecha](docs/captura.png)](https://debilbao.github.io/bilbao-agenda/)
+
+> Web no oficial, sin relación con el Ayuntamiento de Bilbao ni con el Gobierno Vasco. Datos: [KulturKlik — Gobierno Vasco](https://opendata.euskadi.eus/catalogo/-/kulturklik-agenda-cultural/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es)) y [Ayuntamiento de Bilbao — Open Data](https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural) ([CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/)).
 
 ## Índice
 
 - [Qué ofrece](#qué-ofrece)
 - [Cómo funciona](#cómo-funciona)
 - [Los datos y sus límites](#los-datos-y-sus-límites)
+  - [KulturKlik (Gobierno Vasco)](#kulturklik-gobierno-vasco)
+  - [Agenda municipal (Ayuntamiento de Bilbao)](#agenda-municipal-ayuntamiento-de-bilbao)
+  - [Cómo se juntan las dos fuentes](#cómo-se-juntan-las-dos-fuentes)
+  - [De dónde salen las ubicaciones del mapa](#de-dónde-salen-las-ubicaciones-del-mapa)
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Desarrollo en local](#desarrollo-en-local)
-- [Actualizar la agenda (modo manual)](#actualizar-la-agenda-modo-manual)
-  - [Programarla en un Mac](#programarla-en-un-mac)
+- [Actualizar la agenda](#actualizar-la-agenda)
+  - [Automática, en un Mac](#automática-en-un-mac)
+  - [A mano](#a-mano)
 - [Publicación en GitHub Pages](#publicación-en-github-pages)
 - [Cómo colaborar](#cómo-colaborar)
 - [Documentación del proyecto](#documentación-del-proyecto)
+  - [Historia del proyecto](#historia-del-proyecto)
 - [Créditos y licencias](#créditos-y-licencias)
 
 ## Qué ofrece
 
 - **Vistas de tiempo:** Hoy, Mañana, Fin de semana y Siempre disponible. «Hoy» se agrupa por franjas (mañana, tarde, noche, todo el día) y pliega lo que ya ha empezado.
-- **Filtros y búsqueda:** categorías, gratis, idioma del evento y distrito; búsqueda sin distinguir mayúsculas ni acentos, en los dos idiomas.
+- **Eventos con antelación:** «Mañana» y «Fin de semana» muestran la agenda completa de esos días, porque KulturKlik publica los eventos con hasta un mes de adelanto.
+- **Filtros y búsqueda:** categorías (música, teatro y danza, cine, exposiciones, festivales, bertsolarismo…), gratis, idioma del evento y distrito. La búsqueda no distingue mayúsculas ni acentos y mira en los dos idiomas.
+- **Barra de filtros cómoda en cualquier pantalla:** en el ordenador, los chips de categoría se arrastran con el ratón o se desplazan con la rueda.
 - **Mapa** con Leaflet y OpenStreetMap. A partir de 1024 px, lista y mapa se ven a la vez y están sincronizados.
+- **«Varios lugares»:** los festivales, programas y desfiles que se reparten por la ciudad lo dicen en vez de aparecer como «sin ubicación».
 - **Ficha de cada evento** con URL propia: añadir al calendario (`.ics`), cómo llegar, compartir, llamar y enlace a la ficha oficial.
 - **Bilingüe de verdad:** interfaz, categorías y fechas en castellano y en euskera.
 - **Modo claro y oscuro**, que sigue al sistema y se puede cambiar a mano.
@@ -33,37 +44,76 @@ Web estática y bilingüe (castellano / euskera) para decidir rápido **qué hac
 - **Privacidad:** sin cookies, sin analítica y sin recursos de terceros, salvo las teselas del mapa.
 - **Estilo «botxero»:** rojo La Salve, logo del botxo y skyline de la ría, todo de dibujo propio.
 
+**En camino:** KulturKlik también trae el precio, el enlace para comprar entradas, imágenes y avisos de evento aplazado o cancelado. El pipeline ya los descarga, pero la web todavía no los muestra (SPECS §7.1.4, pasos 4 y 5).
+
 ## Cómo funciona
 
 ```
-Ordenador (scripts/actualizar.sh, una vez al día)
-  └─ pipeline Python (solo librería estándar)
-       descarga XML ES + XML EU (+ JSON ES/EU para recuperar formato)
-       → normaliza → empareja ES/EU → geocodifica (con caché) → valida
-       → escribe site/data/agenda.json → commit y push a main
+Mac siempre encendido (launchd, 7:30 · 10:30 · 13:30)
+  └─ scripts/actualizar.sh → pipeline Python (solo librería estándar)
+       ├─ KulturKlik (API de Open Data Euskadi): eventos de hoy a 30 días
+       └─ Ayuntamiento: XML ES + XML EU (+ JSON para recuperar formato)
+       → normaliza cada fuente
+       → fusiona: si un evento está en las dos, se queda el de KulturKlik
+         con el enlace a la ficha municipal; si solo está en el XML, se añade
+       → ubica los eventos (lugares.json → caché → Nominatim) → valida
+       → escribe site/data/ (índice + una ficha por evento) → commit y push a main
 GitHub Actions (en cada push a main)
   └─ pasa los tests y publica site/ en GitHub Pages
 Navegador
   └─ site/ estático (HTML + CSS + JS vanilla, módulos ES, sin build)
        lee data/agenda.json → filtra y pinta → Leaflet para el mapa
+       al abrir un evento, lee data/eventos/<id>.json
 ```
 
-El navegador **nunca** lee el feed del Ayuntamiento: su servidor no permite CORS. Solo lee `site/data/agenda.json`, que se genera con el pipeline.
+El navegador **nunca** lee las fuentes directamente: solo lee los ficheros que genera el pipeline en `site/data/`.
 
-La descarga se hace desde un ordenador y no desde GitHub Actions porque el servidor del Ayuntamiento bloquea las IPs de los runners de GitHub (ver [Actualizar la agenda](#actualizar-la-agenda-modo-manual)).
+Los datos se descargan desde un ordenador y no desde GitHub Actions porque el servidor del Ayuntamiento bloquea las IPs de GitHub (ver [Actualizar la agenda](#actualizar-la-agenda)).
 
 ## Los datos y sus límites
 
-Fuente: [Agenda Municipal de Bilbao](https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural), portal Open Data del Ayuntamiento de Bilbao, licencia [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/).
+La web junta dos fuentes abiertas. El pie de la web y el mapa citan las dos con su licencia. El detalle completo está en [`SPECS.md`](SPECS.md) §2, §3 y §7.1.
 
-- **El feed solo trae los eventos activos hoy.** «Mañana» y «Fin de semana» solo pueden mostrar los eventos de varios días que siguen en marcha; los de un solo día no se conocen hasta ese día. La web lo explica en esas vistas.
-- El XML en castellano es la fuente de verdad (fechas y horas). El XML en euskera aporta los textos, pero sus ids son distintos y sus fechas pueden venir mal, así que los eventos se emparejan por contenido.
-- El JSON tiene un error de arrastre (un evento hereda la descripción del anterior). Solo se usa para recuperar formato y siempre validado contra el XML.
-- Las descripciones HTML se sanean en el pipeline (etiquetas permitidas y reparación de URLs rotas).
+### KulturKlik (Gobierno Vasco)
 
-El detalle completo está en [`SPECS.md`](SPECS.md) §2 y §3.
+[KulturKlik — Agenda cultural](https://opendata.euskadi.eus/catalogo/-/kulturklik-agenda-cultural/), en Open Data Euskadi. Licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Es la **fuente principal**.
 
-Las muestras reales del 10-12-2026 que usan los tests están en `pipeline/tests/fixtures/`. Se guardan byte a byte, con sus `\r\n` originales: no las reformatees.
+- **Qué aporta:** casi todos los eventos (unos 330 entre hoy y dentro de 30 días), con antelación, en castellano y en euskera, cada uno por separado (un ciclo de conciertos llega como un evento por concierto). También trae precio, entradas, imágenes y si el evento está aplazado o cancelado.
+- **Límites:**
+  - **No trae las coordenadas del recinto:** sus coordenadas son las del centro del municipio y no se usan nunca. El lugar se ubica por su nombre (ver [más abajo](#de-dónde-salen-las-ubicaciones-del-mapa)).
+  - A veces no trae el lugar. Si el título o la descripción nombran **un solo** lugar conocido, se toma ese y se marca como deducido. Si nombran varios o ninguno, el evento se queda sin ubicación: mejor sin ubicación que en el sitio equivocado.
+  - Usa códigos de idioma que no están documentados (`VI`, `OO`, `VS`). Esos eventos se publican sin idioma.
+- Si KulturKlik falla, no se publica nada y la web sigue con los últimos datos buenos.
+
+### Agenda municipal (Ayuntamiento de Bilbao)
+
+[Agenda Municipal de Bilbao](https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural), en el portal Open Data del Ayuntamiento. Licencia [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/). **Complementa** a KulturKlik.
+
+- **Qué aporta:** lo que KulturKlik no tiene, sobre todo la oferta permanente (Gabarra Athletic, funicular, grúa Carola…) y los programas municipales (Red de Caminantes). También el enlace a la ficha municipal de los eventos que están en las dos fuentes.
+- **Límites:**
+  - **Solo trae lo que está en marcha hoy.** Una actividad municipal de un solo día que no esté en KulturKlik no aparece hasta ese día. Por eso, en «Mañana» y «Fin de semana» la web avisa de que puede haber alguna más.
+  - **Bloquea a GitHub Actions:** su servidor responde con un error 403 a las IPs de GitHub, así que se descarga desde un ordenador.
+  - El XML en euskera tiene ids distintos y a veces fechas erróneas: las fechas se toman siempre del XML en castellano y los dos se emparejan por contenido.
+  - El JSON tiene un error de arrastre (un evento hereda la descripción del anterior). Solo se usa para recuperar formato y siempre comprobado contra el XML.
+  - Las descripciones llegan en HTML y se limpian en el pipeline (solo etiquetas permitidas y URLs rotas reparadas).
+- Si el feed municipal falla, se publica igualmente con KulturKlik y con los eventos municipales de la última publicación que siguen vigentes (si tiene menos de 7 días).
+
+### Cómo se juntan las dos fuentes
+
+Un mismo concierto puede estar en las dos fuentes con títulos algo distintos («Bajo nieve» / «Rojo Nieve»). El pipeline los empareja por **fecha, hora y lugar** y después por el **parecido del título**. Si un evento está en las dos, se queda el de KulturKlik, que recibe el enlace a la ficha municipal y, si le faltan, el lugar y la dirección del XML. Si solo está en el XML, se publica tal cual. El registro de cada actualización lista los emparejados y los que no.
+
+### De dónde salen las ubicaciones del mapa
+
+1. **`data/lugares.json`:** unos 80 lugares revisados a mano, con los textos exactos con los que aparecen en las fuentes (en castellano y en euskera). Cada uno indica de dónde salen sus coordenadas:
+   - **OpenStreetMap**, la mayoría, con el elemento de OSM (`osm`).
+   - **[GeoBilbao](https://www.geobilbao.eus)**, el geoportal del Ayuntamiento, para bibliotecas y centros municipales que no están en OSM (`fuente`, `capa` e `id_geobilbao`).
+   - Algunos los ha **confirmado el usuario**, que conoce la zona (`confirmado_por`).
+2. **`data/geocache.json`:** respuestas guardadas de Nominatim.
+3. **Nominatim** (el buscador de OpenStreetMap), como último recurso: como mucho una petición por segundo y siempre con caché.
+
+Los festivales, programas y desfiles sin un lugar concreto salen como **«Varios lugares»** y no cuentan como «sin ubicación». Los eventos que quedan sin ubicación se ven en la lista, con su marca, y el mapa dice cuántos son.
+
+Las muestras reales que usan los tests están en `pipeline/tests/fixtures/`: las del Ayuntamiento son del 10-12-2026 y las de KulturKlik, del 11-12-2026. Se guardan byte a byte, con sus `\r\n` originales: no las reformatees.
 
 ## Estructura del repositorio
 
@@ -72,22 +122,26 @@ Las muestras reales del 10-12-2026 que usan los tests están en `pipeline/tests/
 ├─ pipeline/                 # Python, solo librería estándar
 │   ├─ build_data.py         # CLI de entrada
 │   ├─ sources.py            # descarga de los feeds (una petición por feed)
+│   ├─ kulturklik.py         # descarga y normalización de KulturKlik
 │   ├─ normalize.py          # fechas, horas, títulos, HTML, categorías
-│   ├─ match.py              # emparejamiento ES/EU
+│   ├─ match.py              # emparejamiento ES/EU y XML/KulturKlik
 │   ├─ geocode.py            # lugares.json → caché → Nominatim
 │   └─ tests/                # unittest + fixtures reales
 ├─ data/
-│   ├─ lugares.json          # lugares curados a mano
+│   ├─ lugares.json          # lugares curados a mano (OSM y GeoBilbao)
 │   └─ geocache.json         # caché de Nominatim (la genera el pipeline)
 ├─ scripts/
-│   ├─ actualizar.sh         # actualización diaria manual
+│   ├─ actualizar.sh         # actualización de los datos
 │   ├─ actualizar.command    # lo mismo con doble clic en macOS
-│   └─ programar-macos.sh    # la programa a diario en un Mac (launchd)
+│   └─ programar-macos.sh    # la programa en un Mac (launchd)
+├─ docs/captura.png          # captura del README (no se publica)
 ├─ site/                     # lo que se publica en GitHub Pages
 │   ├─ index.html  manifest.webmanifest  sw.js
 │   ├─ css/  js/  i18n/  icons/  fonts/
 │   ├─ vendor/leaflet/       # Leaflet 1.9.4 copiado en local
-│   └─ data/agenda.json      # generado por el pipeline (se versiona)
+│   └─ data/                 # generado por el pipeline (se versiona):
+│       ├─ agenda.json       #   índice ligero de todos los eventos
+│       └─ eventos/<id>.json #   ficha de cada evento, se lee al abrirla
 └─ .github/workflows/update.yml   # tests + publicación en Pages
 ```
 
@@ -105,9 +159,10 @@ python3 pipeline/build_data.py \
   --eu pipeline/tests/fixtures/AgendaMunicipal_eu.xml \
   --json pipeline/tests/fixtures/EventosInfoBilbao.json \
   --json-eu pipeline/tests/fixtures/EventosInfoBilbao_eu.json \
+  --kulturklik pipeline/tests/fixtures/kulturklik \
   --out site/data/agenda.json --offline --today 2026-12-10
 
-# Generar los datos con los feeds reales (una petición por feed; úsalo con moderación)
+# Generar los datos con las fuentes reales (una petición por feed o página; úsalo con moderación)
 python3 pipeline/build_data.py --out site/data/agenda.json --offline
 
 # Servir la web
@@ -120,11 +175,12 @@ Opciones del pipeline (`python3 pipeline/build_data.py --help`):
 |---|---|
 | `--es`, `--eu` | XML en castellano y en euskera (URL o fichero). Por defecto, los feeds reales |
 | `--json`, `--json-eu` | JSON para recuperar formato. `''` para omitirlos |
+| `--kulturklik` | `api` (por defecto), una carpeta con las páginas guardadas, o `''` para omitirlo |
 | `--out` | Fichero de salida (por defecto `site/data/agenda.json`) |
 | `--offline` | No consulta Nominatim: usa solo `lugares.json` y la caché |
 | `--today` | Fecha de referencia `AAAA-MM-DD` (por defecto, hoy en Europe/Madrid) |
 
-Si el XML en castellano falla, no se puede leer o trae 0 eventos, el pipeline **no sobrescribe** `agenda.json` y sale con error.
+Si KulturKlik falla, el pipeline **no sobrescribe** los datos y sale con error. Si falla el XML municipal, publica con KulturKlik y los eventos municipales guardados (ver [Los datos y sus límites](#agenda-municipal-ayuntamiento-de-bilbao)).
 
 Trucos para probar la web:
 
@@ -132,31 +188,22 @@ Trucos para probar la web:
 - Para probar con las fixtures a una hora concreta: `?ahora=2026-12-10T19:45`.
 - El service worker cachea la app: si cambias la lista de ficheros, sube `VERSION` en `site/sw.js`. Para ver cambios al momento, usa una ventana privada o «Update on reload» en las DevTools.
 
-## Actualizar la agenda (modo manual)
+## Actualizar la agenda
 
-El servidor del Ayuntamiento **bloquea las IPs de GitHub Actions** (HTTP 403 en todo el dominio, sea cual sea el User-Agent). No se intenta saltar ese bloqueo, así que los datos se descargan desde un ordenador una vez al día:
+El servidor del Ayuntamiento **bloquea las IPs de GitHub Actions** (HTTP 403 en todo el dominio, sea cual sea el User-Agent). No se intenta saltar ese bloqueo, así que los datos se descargan desde un ordenador. GitHub Actions sí llega a KulturKlik, pero de momento las dos fuentes se descargan juntas, desde el mismo sitio.
 
-```bash
-scripts/actualizar.sh            # o doble clic en scripts/actualizar.command (macOS)
-scripts/actualizar.sh --forzar   # regenera aunque ya se haya hecho hoy
-```
-
-El script, que debe ejecutarse desde `main`:
+Todo lo hace `scripts/actualizar.sh`, que debe ejecutarse desde `main`:
 
 1. Hace `git pull`.
-2. Si `agenda.json` ya se generó hoy (hora de Madrid), no hace nada. Así, el primero que lo ejecuta actualiza la agenda para todos.
-3. Si no, pasa los tests, descarga los feeds (una petición por feed), regenera los datos, hace commit y push.
+2. Si los datos ya se generaron hoy (hora de Madrid) con el feed municipal, no hace nada. Así, el primero que lo ejecuta actualiza la agenda para todos.
+3. Si no, pasa los tests, descarga las fuentes (una petición por feed o página), regenera los datos, hace commit y push.
 4. El push a `main` lanza el workflow, que publica la web en un par de minutos.
 
-Su salida resume el número de eventos, los eventos sin pareja en euskera, los lugares sin coordenadas y las categorías desconocidas.
+Su salida resume el número de eventos, los emparejamientos entre fuentes, los lugares sin coordenadas y las categorías desconocidas. Si una fuente falla, el script no estropea los datos publicados.
 
-El Ayuntamiento actualiza la agenda a lo largo de la mañana. Si se ejecuta muy temprano, puede que falten eventos: más tarde se puede repetir con `--forzar`. Si el feed falla, el script no toca los datos y la web sigue con los anteriores.
+### Automática, en un Mac
 
-La versión del workflow con descarga programada dos veces al día está en el historial (commit `15a0991`), por si el Ayuntamiento permite el acceso en el futuro.
-
-### Programarla en un Mac
-
-En un Mac que esté siempre encendido, `scripts/programar-macos.sh` instala un LaunchAgent que ejecuta `actualizar.sh` todos los días a las **7:30, 10:30 y 13:30** (hora del Mac). Si a esa hora está dormido, launchd lo ejecuta al despertar.
+Es el modo normal. En un Mac que esté siempre encendido, `scripts/programar-macos.sh` instala una tarea de launchd (el programador de tareas de macOS) que ejecuta `actualizar.sh` todos los días a las **7:30, 10:30 y 13:30** (hora del Mac). Si a esa hora está dormido, launchd lo ejecuta al despertar.
 
 - **7:30 y 10:30:** sin `--forzar`. La de las 10:30 es un reintento: solo trabaja si la de las 7:30 falló o se publicó sin el feed municipal.
 - **13:30:** con `--forzar`, para recoger los eventos que el Ayuntamiento añade a lo largo de la mañana.
@@ -184,6 +231,21 @@ Antes de instalar, el script comprueba que:
 
 El registro de cada ejecución, con fecha, hora, tipo de pasada (reintento o forzada) y código de salida, se guarda en `~/Library/Logs/bilbao-agenda.log` (se queda con las últimas 5000 líneas). También se ve en la app Consola.
 
+Como esta tarea hace commits en `main` varias veces al día, antes de trabajar en otro clon haz `git pull`.
+
+### A mano
+
+Si no hay un Mac encendido, o para repetir una actualización en el momento:
+
+```bash
+scripts/actualizar.sh            # o doble clic en scripts/actualizar.command (macOS)
+scripts/actualizar.sh --forzar   # regenera aunque ya se haya hecho hoy
+```
+
+El Ayuntamiento actualiza su agenda a lo largo de la mañana. Si se ejecuta muy temprano, puede que falten eventos municipales: más tarde se puede repetir con `--forzar`.
+
+La versión del workflow con descarga programada dos veces al día está en el historial (commit `15a0991`), por si el Ayuntamiento permite el acceso en el futuro.
+
 ## Publicación en GitHub Pages
 
 El workflow [`.github/workflows/update.yml`](.github/workflows/update.yml) («Publicar») pasa los tests y publica `site/` en Pages en cada push a `main`. También se puede lanzar a mano desde **Actions → Publicar → Run workflow**.
@@ -199,7 +261,7 @@ En una cuenta gratuita de GitHub, Pages solo funciona con repositorios **públic
 3. **Permisos de Actions.** En **Settings → Actions → General**, comprueba que Actions está permitido. El workflow declara sus propios permisos (`pages: write` e `id-token: write`).
 4. **URL pública.** Cambia la URL en `site/index.html` (los `hreflang`, `og:url` y `og:image`), en `SITE_URL` de `scripts/actualizar.sh` y en el `User-Agent` de `pipeline/sources.py`.
 5. **Primera ejecución.** Ve a **Actions → Publicar → Run workflow** (rama `main`). Al terminar, el job `deploy` muestra la URL de la web.
-6. **Datos.** Ejecuta `scripts/actualizar.sh` cada día, o prográmalo en un Mac con `scripts/programar-macos.sh` (ver [Programarla en un Mac](#programarla-en-un-mac)).
+6. **Datos.** Programa la actualización en un Mac con `scripts/programar-macos.sh` (ver [Automática, en un Mac](#automática-en-un-mac)), o ejecuta `scripts/actualizar.sh` cada día.
 
 ### Si se renombra el repositorio
 
@@ -224,7 +286,7 @@ Ojo: si el nombre nuevo coincide con el **antiguo nombre de otro repo** tuyo, Gi
 Hay tres formas sencillas de ayudar:
 
 - **Revisar el euskera.** Las traducciones marcadas con `"_revisar": true` en `site/i18n/eu.json` necesitan que las revise un hablante.
-- **Curar lugares.** El log de cada actualización lista los lugares sin coordenadas. Para añadir uno a `data/lugares.json`, verifica sus coordenadas en OpenStreetMap, anota el elemento en `osm` y pon como `alias` el texto exacto del feed (lugar o dirección, en ES y EU). `data/geocache.json` lo genera el pipeline: no lo edites a mano.
+- **Curar lugares.** El registro de cada actualización lista los lugares sin coordenadas. Para añadir uno a `data/lugares.json`, verifica sus coordenadas en OpenStreetMap (anota el elemento en `osm`) o en GeoBilbao (anota `fuente`, `capa` e `id_geobilbao`), y pon como `alias` el texto exacto con el que aparece en las fuentes (lugar o dirección, en ES y EU). Si no hay un punto claro, mejor dejarlo fuera. `data/geocache.json` lo genera el pipeline: no lo edites a mano.
 - **Avisar de errores** abriendo un issue.
 
 Para cambios de código:
@@ -245,13 +307,31 @@ Para cambios de código:
 | [`AGENTS.md`](AGENTS.md) | Instrucciones y convenciones para cualquier agente de IA (y útiles para personas) |
 | [`CLAUDE.md`](CLAUDE.md) | Complemento específico para Claude Code: flujo de git y verificación |
 
-El proyecto se ha desarrollado con agentes de IA siguiendo esas instrucciones, en cinco fases: pipeline de datos, frontend, mapa, extras de UX y publicación. Después se le dio la identidad visual «botxera» y se pasó a la actualización manual por el bloqueo del Ayuntamiento.
+### Historia del proyecto
+
+El proyecto se ha desarrollado con agentes de IA siguiendo esas instrucciones:
+
+1. **Fases 1 a 5:** pipeline de datos, frontend, mapa, extras de UX y publicación en GitHub Pages.
+2. **Identidad «botxera»** y paso a la actualización desde un ordenador, por el bloqueo del Ayuntamiento a GitHub Actions.
+3. **Fase 6, KulturKlik:** pasa a ser la fuente principal y el XML municipal la complementa. Trajo la fusión de las dos fuentes, categorías nuevas (cine, bertsolarismo, fiestas y festivales), el índice ligero con una ficha por evento y unos 40 lugares nuevos.
+4. **Arreglos del 12-12-2026:**
+   - Barra de filtros en una sola fila y arrastrable en el ordenador.
+   - Actualización automática en un Mac con launchd.
+   - «Varios lugares» para festivales, programas y desfiles, y lugar deducido del texto.
+   - Lugares nuevos de OpenStreetMap, de GeoBilbao y confirmados por el usuario: los eventos de hoy sin ubicación bajaron de 21 a 5.
+   - Créditos de las dos fuentes en la web y este README.
+
+El registro detallado de cada decisión está en [`SPECS.md`](SPECS.md) §12.
 
 ## Créditos y licencias
 
 - **Código y dibujos propios:** licencia [MIT](LICENSE). No cubre los datos ni los componentes de terceros, que mantienen sus licencias:
-- **Datos:** Ayuntamiento de Bilbao — Open Data, [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/). La web cita la fuente en el pie.
+- **Datos de eventos:**
+  - [KulturKlik — Gobierno Vasco](https://opendata.euskadi.eus/catalogo/-/kulturklik-agenda-cultural/) (Open Data Euskadi), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es).
+  - [Ayuntamiento de Bilbao — Open Data](https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural), [CC BY 3.0 ES](https://creativecommons.org/licenses/by/3.0/es/).
+  - La web cita las dos fuentes en el pie y en el mapa.
 - **Mapa:** © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL). Geocodificación con [Nominatim](https://nominatim.org/), con caché y como máximo una petición por segundo.
+- **Coordenadas de equipamientos municipales:** [GeoBilbao](https://www.geobilbao.eus), el geoportal del Ayuntamiento de Bilbao (capas de bibliotecas y centros municipales), anotadas lugar por lugar en `data/lugares.json`.
 - **[Leaflet](https://leafletjs.com) 1.9.4:** licencia BSD-2-Clause, en `site/vendor/leaflet/LICENSE`.
 - **Big Shoulders Display:** SIL Open Font License 1.1, en `site/fonts/OFL.txt`.
-- **Logo, iconos y skyline:** dibujos propios (MIT). No se usan el escudo, el logo ni la marca del Ayuntamiento.
+- **Logo, iconos y skyline:** dibujos propios (MIT). No se usan el escudo, el logo ni la marca del Ayuntamiento ni del Gobierno Vasco.
