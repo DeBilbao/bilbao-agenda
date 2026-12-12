@@ -1,8 +1,8 @@
 {
  "version": 2,
- "generado": "2026-12-11T13:01:20+01:00",
- "fecha_feed": "2026-12-11",
- "fecha_ayuntamiento": "2026-12-11",
+ "generado": "2026-12-12T10:08:23+01:00",
+ "fecha_feed": "2026-12-12",
+ "fecha_ayuntamiento": "2026-12-12",
  "fuente": {
   "nombre": "Ayuntamiento de Bilbao — Open Data",
   "url": "https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural",
@@ -49,35 +49,6 @@
     "es": "Gratis (con invitación)",
     "eu": "Doan (gonbidapenarekin)"
    }
-  },
-  {
-   "id": "1279251722906",
-   "id_eu": "1279251723084",
-   "categoria": "conferencias",
-   "titulo": {
-    "es": "Topaketa / Encuentro. “El futuro de nuestra alimentación: retos del sector primario, territorio, producción y sostenibilidad”. / Liburuaren aurkezpena / Presentación del libro. “La Tribu es medicina”. Jonás Outomuro.",
-    "eu": "Topaketa / Encuentro. “El futuro de nuestra alimentación: retos del sector primario, territorio, producción y sostenibilidad”. / Liburuaren aurkezpena / Presentación del libro. “La Tribu es medicina”. Jonás Outomuro."
-   },
-   "lugar": {
-    "es": "BBK Sasoiko",
-    "eu": "BBK Sasoiko"
-   },
-   "direccion": null,
-   "distrito": "Ibaiondo",
-   "coords": null,
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "10:00/18:00",
-   "hora_inicio": "10:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": "es",
-   "organiza": null,
-   "estado": null,
-   "precio": null,
-   "fuente": "ayuntamiento"
   },
   {
    "id": "2026120311545361",
@@ -1720,38 +1691,6 @@
     "es": "17,50 €",
     "eu": "17,50 €"
    }
-  },
-  {
-   "id": "1279251699285",
-   "id_eu": "1279251699533",
-   "categoria": "conferencias",
-   "titulo": {
-    "es": "Solarpunk irakurketa taldea / Club de lectura. “Solapunk: ecological and fantastical stories in a sustainable world (G. Lodi-Ribero)”. Bego R. Orbezua.",
-    "eu": "Solarpunk irakurketa taldea / Club de lectura. “Solapunk: ecological and fantastical stories in a sustainable world (G. Lodi-Ribero)”. Bego R. Orbezua."
-   },
-   "lugar": {
-    "es": "Librería Naubis",
-    "eu": "Librería Naubis"
-   },
-   "direccion": null,
-   "distrito": "Begoña",
-   "coords": [
-    43.2503,
-    -2.9126
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "17:00",
-   "hora_inicio": "17:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": "es",
-   "organiza": null,
-   "estado": null,
-   "precio": null,
-   "fuente": "ayuntamiento"
   },
   {
    "id": "2026111613042284",
@@ -3650,35 +3589,6 @@
    }
   },
   {
-   "id": "2026120707561180",
-   "id_eu": null,
-   "categoria": "conferencias",
-   "titulo": {
-    "es": "\"Presentación de ''COMO ARENA ENTRE LOS DEDOS' en las Veladas Literarias del Centro Extremeño Bilbao\"",
-    "eu": "\"Presentación de ''COMO ARENA ENTRE LOS DEDOS' en las Veladas Literarias del Centro Extremeño Bilbao\""
-   },
-   "lugar": null,
-   "direccion": null,
-   "distrito": null,
-   "coords": null,
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:00",
-   "hora_inicio": "19:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": "es",
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "Gratis",
-    "eu": "Doan"
-   }
-  },
-  {
    "id": "2026111109471942",
    "id_eu": null,
    "categoria": "musica",
@@ -4133,82 +4043,6 @@
    }
   },
   {
-   "id": "2026112313455186",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "Gaztejazz Bilbon 2026: Andoni Aizpuru Quartet + Four Clovers (Kultur Gabonak 2026-2027)",
-    "eu": "Gaztejazz Bilbon 2026: Andoni Aizpuru Quartet + Four Clovers (Kultur Gabonak 2026-2027)"
-   },
-   "lugar": {
-    "es": "LA PERRERA",
-    "eu": "LA PERRERA"
-   },
-   "direccion": {
-    "es": "La Perrera. Sabino Arana, 50",
-    "eu": "La Perrera. Sabino Arana, 50"
-   },
-   "distrito": "Basurto - Zorroza",
-   "coords": [
-    43.25659,
-    -2.94914
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:00",
-   "hora_inicio": "19:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": "es",
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "Gratis (con invitación)",
-    "eu": "Doan (gonbidapenarekin)"
-   }
-  },
-  {
-   "id": "2026112409163447",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "Kalakan",
-    "eu": "Kalakan"
-   },
-   "lugar": {
-    "es": "Bizkaia Aretoa",
-    "eu": "Bizkaia Aretoa"
-   },
-   "direccion": {
-    "es": "Bizkaia Aretoa (EHU). Abandoibarra, 3",
-    "eu": "Bizkaia Aretoa (EHU). Abandoibarra, 3"
-   },
-   "distrito": "Abando",
-   "coords": [
-    43.26857,
-    -2.93781
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:00",
-   "hora_inicio": "19:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": "eu",
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "Gratis (inscripción)",
-    "eu": "Doan (izen-ematea)"
-   }
-  },
-  {
    "id": "2026093014110685",
    "id_eu": null,
    "categoria": "cine",
@@ -4314,32 +4148,6 @@
    }
   },
   {
-   "id": "1279251725525",
-   "id_eu": "1279251725935",
-   "categoria": "conferencias",
-   "titulo": {
-    "es": "Liburuaren aurkezpena / Presentación del libro. “Cuadernos de mareas”. Aurk. / Pres.: Valentina Sagredo.",
-    "eu": "Liburuaren aurkezpena / Presentación del libro. “Cuadernos de mareas”. Aurk. / Pres.: Valentina Sagredo."
-   },
-   "lugar": null,
-   "direccion": null,
-   "distrito": null,
-   "coords": null,
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:00",
-   "hora_inicio": "19:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": "es",
-   "organiza": null,
-   "estado": null,
-   "precio": null,
-   "fuente": "ayuntamiento"
-  },
-  {
    "id": "2026090213542635",
    "id_eu": null,
    "categoria": "musica",
@@ -4407,44 +4215,6 @@
    "precio": {
     "es": "25 / 30 €",
     "eu": "25 / 30 €"
-   }
-  },
-  {
-   "id": "2026100812302641",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "Navidad 2026-2027 en Euskalduna: Bilbao Orkestra Sinfonikoa (BOS) + Sociedad Coral de Bilbao: \"El Mesías de G.F. Händel\" (Conciertos participativos)",
-    "eu": "2026-2027ko Gabonak Euskaldunan: Bilbao Orkestra Sinfonikoa (BOS) + Bilbaoko Koral Elkartea: \"El Mesías de G.F. Händel\" (Kontzertu parte-hartzaileak)"
-   },
-   "lugar": {
-    "es": "Palacio Euskalduna",
-    "eu": "Euskalduna Jauregia"
-   },
-   "direccion": {
-    "es": "Avenida Abandoibarra 4 48011 Bilbao",
-    "eu": "Etorbidea Abandoibarra 4 48011 Bilbao"
-   },
-   "distrito": "Abando",
-   "coords": [
-    43.26703,
-    -2.94428
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:00",
-   "hora_inicio": "19:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": null,
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "27€ / 13,5€",
-    "eu": "27€ / 13,5€"
    }
   },
   {
@@ -4588,6 +4358,38 @@
    }
   },
   {
+   "id": "2026120111520238",
+   "id_eu": null,
+   "categoria": "conferencias",
+   "titulo": {
+    "es": "Presentación de libro: \"Gracias, la siguiente\" (Romina Mena)",
+    "eu": "Liburu-aurkezpena: \"Gracias, la siguiente\" (Romina Mena)"
+   },
+   "lugar": {
+    "es": "La Sinsorga, kulturgune feminista",
+    "eu": "La Sinsorga, kulturgune feminista"
+   },
+   "direccion": null,
+   "distrito": "Ibaiondo",
+   "coords": [
+    43.2596,
+    -2.92196
+   ],
+   "inicio": "2027-01-11",
+   "fin": "2027-01-11",
+   "permanente": false,
+   "hora_texto": "19:00",
+   "hora_inicio": "19:00",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": null,
+   "idioma": "es",
+   "organiza": null,
+   "fuente": "kulturklik",
+   "estado": null,
+   "precio": null
+  },
+  {
    "id": "2026113014033224",
    "id_eu": null,
    "categoria": "conferencias",
@@ -4607,41 +4409,6 @@
    ],
    "inicio": "2026-12-17",
    "fin": "2026-12-17",
-   "permanente": false,
-   "hora_texto": "19:00",
-   "hora_inicio": "19:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": "es",
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "Gratis",
-    "eu": "Doan"
-   }
-  },
-  {
-   "id": "2026110211034374",
-   "id_eu": null,
-   "categoria": "conferencias",
-   "titulo": {
-    "es": "Presentación de libro: \"Por mujer, una historia desigual\" (Cristina Gutiérrez Meurs)",
-    "eu": "Liburu-aurkezpena: \"Por mujer, una historia desigual\" (Cristina Gutiérrez Meurs)"
-   },
-   "lugar": {
-    "es": "La Sinsorga, kulturgune feminista",
-    "eu": "La Sinsorga, kulturgune feminista"
-   },
-   "direccion": null,
-   "distrito": "Ibaiondo",
-   "coords": [
-    43.2596,
-    -2.92196
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
    "permanente": false,
    "hora_texto": "19:00",
    "hora_inicio": "19:00",
@@ -4871,30 +4638,39 @@
    }
   },
   {
-   "id": "2026120305012404",
+   "id": "2026090809083832",
    "id_eu": null,
-   "categoria": "bertsolarismo",
+   "categoria": "musica",
    "titulo": {
-    "es": "Bertso saioa: Etxahun Lekue, Julio Soto",
-    "eu": "Bertso saioa: Etxahun Lekue, Julio Soto"
+    "es": "Bilbao Orkestra Sinfonikoa (BOS): \"El cuarteto con piano romántico\"",
+    "eu": "Bilbao Orkestra Sinfonikoa (BOS): \"Hari laukotea eta piano erromantikoa\""
    },
-   "lugar": null,
+   "lugar": {
+    "es": "Palacio Euskalduna",
+    "eu": "Euskalduna Jauregia"
+   },
    "direccion": null,
-   "distrito": null,
-   "coords": null,
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
+   "distrito": "Abando",
+   "coords": [
+    43.26703,
+    -2.94428
+   ],
+   "inicio": "2027-01-11",
+   "fin": "2027-01-11",
    "permanente": false,
    "hora_texto": "19:30",
    "hora_inicio": "19:30",
    "hora_fin": null,
    "horas_dia": null,
-   "gratuito": null,
-   "idioma": "eu",
+   "gratuito": false,
+   "idioma": null,
    "organiza": null,
    "fuente": "kulturklik",
    "estado": null,
-   "precio": null
+   "precio": {
+    "es": "12€",
+    "eu": "12€"
+   }
   },
   {
    "id": "2026120112054066",
@@ -4924,44 +4700,6 @@
    "gratuito": false,
    "idioma": null,
    "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "12 €",
-    "eu": "12 €"
-   }
-  },
-  {
-   "id": "2026120112001407",
-   "id_eu": null,
-   "categoria": "teatro-danza",
-   "titulo": {
-    "es": "Ciclo Emergentes 2026: \"Rojo Nieve\"",
-    "eu": "Emergenteak Zikloa 2026: \"Rojo Nieve\""
-   },
-   "lugar": {
-    "es": "Sede de la Compañía Joven Pabellón 6",
-    "eu": "Pabellón 6 Gazte Konpainiaren egoitza"
-   },
-   "direccion": null,
-   "distrito": "Deusto",
-   "coords": [
-    43.26733,
-    -2.96045
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:30",
-   "hora_inicio": "19:30",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": "es",
-   "organiza": {
-    "es": "Musaloka kolektiboa",
-    "eu": "Musaloka kolektiboa"
-   },
    "fuente": "kulturklik",
    "estado": null,
    "precio": {
@@ -5140,41 +4878,6 @@
     "es": "10€",
     "eu": "10€"
    }
-  },
-  {
-   "id": "1279251731789",
-   "id_eu": "1279251732245",
-   "categoria": "musica",
-   "titulo": {
-    "es": "Kontzertua. En Claves.",
-    "eu": "Kontzertua. En Claves."
-   },
-   "lugar": {
-    "es": "Museo de Bellas Artes de Bilbao",
-    "eu": "Museo de Bellas Artes de Bilbao"
-   },
-   "direccion": {
-    "es": "Plaza Museo 2 48009 Bilbao",
-    "eu": "Plaza Museo 2 48009 Bilbao"
-   },
-   "distrito": "Abando",
-   "coords": [
-    43.26546,
-    -2.9381
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:30",
-   "hora_inicio": "19:30",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": "es",
-   "organiza": null,
-   "estado": null,
-   "precio": null,
-   "fuente": "ayuntamiento"
   },
   {
    "id": "2026101412414033",
@@ -5387,41 +5090,6 @@
    }
   },
   {
-   "id": "2026120215040547",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "THALATHA",
-    "eu": "THALATHA"
-   },
-   "lugar": {
-    "es": "JAZZON Aretoa",
-    "eu": "JAZZON Aretoa"
-   },
-   "direccion": null,
-   "distrito": "Ibaiondo",
-   "coords": [
-    43.25383,
-    -2.92291
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "19:30 + 20:30 + 21:30",
-   "hora_inicio": "19:30",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": null,
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "10 / 12 €",
-    "eu": "10 / 12 €"
-   }
-  },
-  {
    "id": "2026121011283268",
    "id_eu": null,
    "categoria": "cine",
@@ -5489,79 +5157,6 @@
    "precio": {
     "es": "17 €",
     "eu": "17 €"
-   }
-  },
-  {
-   "id": "2026071411565189",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "\"BUBLÉ CHRISTMAS TRIBUTE\"",
-    "eu": "\"BUBLÉ CHRISTMAS TRIBUTE\""
-   },
-   "lugar": {
-    "es": "Teatro Campos Elíseos",
-    "eu": "Campos Elíseos Antzokia"
-   },
-   "direccion": null,
-   "distrito": "Abando",
-   "coords": [
-    43.25958,
-    -2.93152
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "20:00",
-   "hora_inicio": "20:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": null,
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "48 / 56 €",
-    "eu": "48 / 56 €"
-   }
-  },
-  {
-   "id": "2026110908334957",
-   "id_eu": null,
-   "categoria": "teatro-danza",
-   "titulo": {
-    "es": "\"Galería: Carmen Amaia\"",
-    "eu": "\"Galería: Carmen Amaia\""
-   },
-   "lugar": {
-    "es": "D8 Sorkuntza Faktoria",
-    "eu": "D8 Sorkuntza Faktoria"
-   },
-   "direccion": null,
-   "distrito": "Basurto - Zorroza",
-   "coords": [
-    43.27408,
-    -2.97443
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "20:00",
-   "hora_inicio": "20:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": "es",
-   "organiza": {
-    "es": "José Maldonado",
-    "eu": "José Maldonado"
-   },
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "15 / 25 €",
-    "eu": "15 / 25 €"
    }
   },
   {
@@ -5729,41 +5324,6 @@
    "coords": null,
    "inicio": "2026-12-22",
    "fin": "2026-12-22",
-   "permanente": false,
-   "hora_texto": "20:00",
-   "hora_inicio": "20:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": null,
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "Gratis",
-    "eu": "Doan"
-   }
-  },
-  {
-   "id": "2026112610243428",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "Conciertos Corales de Navidad 2026: MIKEL DEUNA ABESBATZA + AGRUPACIÓN CORAL DE OTXARKOAGA",
-    "eu": "Gabonetako Abesbatza Kontzertuak 2026: MIKEL DEUNA ABESBATZA + AGRUPACIÓN CORAL DE OTXARKOAGA"
-   },
-   "lugar": {
-    "es": "Zorrotza. La Milagrosa parrokia",
-    "eu": "Zorrotza. La Milagrosa parrokia"
-   },
-   "direccion": null,
-   "distrito": "Basurto - Zorroza",
-   "coords": [
-    43.27707,
-    -2.97406
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
    "permanente": false,
    "hora_texto": "20:00",
    "hora_inicio": "20:00",
@@ -6946,44 +6506,6 @@
    }
   },
   {
-   "id": "2026090810332059",
-   "id_eu": null,
-   "categoria": "teatro-danza",
-   "titulo": {
-    "es": "Chares y Teresa: \"Aquí hay match\"",
-    "eu": "Chares y Teresa: \"Aquí hay match\""
-   },
-   "lugar": {
-    "es": "Teatro Campos Elíseos",
-    "eu": "Campos Elíseos Antzokia"
-   },
-   "direccion": null,
-   "distrito": "Abando",
-   "coords": [
-    43.25958,
-    -2.93152
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "20:30",
-   "hora_inicio": "20:30",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": "es",
-   "organiza": {
-    "es": "Producciones Casanz",
-    "eu": "Producciones Casanz"
-   },
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "20 €",
-    "eu": "20 €"
-   }
-  },
-  {
    "id": "2026112610263488",
    "id_eu": null,
    "categoria": "musica",
@@ -7255,41 +6777,6 @@
    }
   },
   {
-   "id": "2026100719595222",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "Camela",
-    "eu": "Camela"
-   },
-   "lugar": {
-    "es": "Bilbao Arena - Miribilla",
-    "eu": "Bilbao Arena - Miribilla"
-   },
-   "direccion": null,
-   "distrito": "Ibaiondo",
-   "coords": [
-    43.25222,
-    -2.92604
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "21:00",
-   "hora_inicio": "21:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": "es",
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "38 / 65 €",
-    "eu": "38 / 65 €"
-   }
-  },
-  {
    "id": "2026040709334721",
    "id_eu": null,
    "categoria": "musica",
@@ -7473,76 +6960,6 @@
    "precio": {
     "es": "18 €",
     "eu": "18 €"
-   }
-  },
-  {
-   "id": "2025122319500609",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "Hard GZ",
-    "eu": "HARD GZ"
-   },
-   "lugar": {
-    "es": "Santana 27 - Fever",
-    "eu": "Santana 27 - Fever"
-   },
-   "direccion": null,
-   "distrito": "Begoña",
-   "coords": [
-    43.25026,
-    -2.89994
-   ],
-   "inicio": "2026-12-10",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "21:00",
-   "hora_inicio": "21:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": false,
-   "idioma": "es",
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "27 / 32 € (viernes AGOTADAS)",
-    "eu": "27 / 32 € (ostirala AGORTUTA)"
-   }
-  },
-  {
-   "id": "2026071313364037",
-   "id_eu": null,
-   "categoria": "musica",
-   "titulo": {
-    "es": "Mala Gestión",
-    "eu": "Mala Gestión"
-   },
-   "lugar": {
-    "es": "Stage Live Bilbao",
-    "eu": "Stage Live Bilbao"
-   },
-   "direccion": null,
-   "distrito": "Abando",
-   "coords": [
-    43.26423,
-    -2.92761
-   ],
-   "inicio": "2026-12-11",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": "21:00",
-   "hora_inicio": "21:00",
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": null,
-   "idioma": "es",
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "Agotadas",
-    "eu": "Agortuta"
    }
   },
   {
@@ -7861,6 +7278,41 @@
    "precio": {
     "es": "15 / 18 €",
     "eu": "15 / 18 €"
+   }
+  },
+  {
+   "id": "2026121113403201",
+   "id_eu": null,
+   "categoria": "musica",
+   "titulo": {
+    "es": "Parabellum + Arpaviejas",
+    "eu": "Parabellum + Arpaviejas"
+   },
+   "lugar": {
+    "es": "Bilboko Kafe Antzokia",
+    "eu": "Bilboko Kafe Antzokia"
+   },
+   "direccion": null,
+   "distrito": "Abando",
+   "coords": [
+    43.26377,
+    -2.92781
+   ],
+   "inicio": "2027-01-05",
+   "fin": "2027-01-05",
+   "permanente": false,
+   "hora_texto": "21:30",
+   "hora_inicio": "21:30",
+   "hora_fin": null,
+   "horas_dia": null,
+   "gratuito": false,
+   "idioma": "es",
+   "organiza": null,
+   "fuente": "kulturklik",
+   "estado": null,
+   "precio": {
+    "es": "18 / 23 €",
+    "eu": "18 / 23 €"
    }
   },
   {
@@ -9186,35 +8638,6 @@
    "fuente": "kulturklik",
    "estado": null,
    "precio": null
-  },
-  {
-   "id": "2026112313433668",
-   "id_eu": null,
-   "categoria": "festival",
-   "titulo": {
-    "es": "Programa Gaztejazz Bilbon 2026",
-    "eu": "Gaztejazz Bilbon 2026: egitaraua"
-   },
-   "lugar": null,
-   "direccion": null,
-   "distrito": null,
-   "coords": null,
-   "inicio": "2026-12-04",
-   "fin": "2026-12-11",
-   "permanente": false,
-   "hora_texto": null,
-   "hora_inicio": null,
-   "hora_fin": null,
-   "horas_dia": null,
-   "gratuito": true,
-   "idioma": null,
-   "organiza": null,
-   "fuente": "kulturklik",
-   "estado": null,
-   "precio": {
-    "es": "Gratis (con invitación)",
-    "eu": "Doan (gonbidapenarekin)"
-   }
   },
   {
    "id": "2026120310244077",
