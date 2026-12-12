@@ -19,9 +19,20 @@ function cardTime(event, day) {
   return h('p', { class: 'card__time' }, h('time', {}, main), exact ? null : h('span', { class: 'card__time-note' }, event.hora_texto));
 }
 
-export function badges(event, day) {
+// Precio breve para la tarjeta: solo un importe en euros corto («15 €», «15 / 18 €»).
+// Los textos largos o sin importe («Consultar», «Tarifas del museo») se ven en la ficha.
+export function shortPrice(event) {
+  const price = pick(event.precio);
+  if (!price || event.gratuito === true) return null;
+  return price.length <= 14 && /\d/.test(price) && price.includes('€') ? price : null;
+}
+
+export function badges(event, day, { withPrice = true } = {}) {
   const items = [];
+  if (event.estado) items.push(h('li', { class: `badge badge--status badge--${event.estado}` }, t(`estado.${event.estado}`)));
   if (event.gratuito === true) items.push(h('li', { class: 'badge badge--free' }, t('badge.free')));
+  const price = withPrice ? shortPrice(event) : null;
+  if (price) items.push(h('li', { class: 'badge badge--price' }, h('span', { class: 'sr-only' }, `${t('detail.price')}: `), price));
   if (event.idioma) items.push(h('li', { class: 'badge' }, t(`idioma.${event.idioma}`)));
   if (day && !event.permanente && event.fin > day) items.push(h('li', { class: 'badge badge--until' }, formatUntil(event.fin)));
   return items.length ? h('ul', { class: 'badges' }, items) : null;
@@ -42,7 +53,7 @@ function placeLine(event) {
 }
 
 function card(event, day) {
-  return h('li', { class: 'card', 'data-cat': event.categoria, 'data-id': event.id },
+  return h('li', { class: 'card', 'data-cat': event.categoria, 'data-id': event.id, 'data-estado': event.estado || null },
     cardTime(event, day),
     h('div', { class: 'card__body' },
       h('p', { class: 'card__cat' }, icon(`cat-${event.categoria}`, 'icon icon--sm'), t(`cat.${event.categoria}`)),
