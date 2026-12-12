@@ -173,7 +173,8 @@ function syncMap() {
 
   els.mapPerm.hidden = state.vista === 'siempre';
   els.mapPermInput.checked = state.perm;
-  const missing = mapItems.filter((e) => !e.coords).length;
+  // Los de «Varios lugares» no cuentan: no les falta nada.
+  const missing = mapItems.filter((e) => !e.coords && !e.varios_lugares).length;
   els.mapNote.replaceChildren(missing ? plural('map.missing', missing) : '');
   if (missing && mapMode) {
     els.mapNote.append(' ', h('button', { class: 'link-button link-button--inline', type: 'button', 'data-mode': 'lista' }, t('map.showList')));

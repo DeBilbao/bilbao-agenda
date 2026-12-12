@@ -105,6 +105,7 @@
   "view.list": "Zerrenda",
   "view.map": "Mapa",
   "map.label": "Ekitaldien mapa",
+  "place.various": "Hainbat leku",
   "map.noLocation": {"texto": "Mapan kokatu gabe", "_revisar": true},
   "map.missing.one": {"texto": "Ekitaldi bat ez dago mapan kokatuta.", "_revisar": true},
   "map.missing.other": {"texto": "{n} ekitaldi ez daude mapan kokatuta.", "_revisar": true},

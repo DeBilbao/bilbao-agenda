@@ -76,10 +76,12 @@ class BuildFixturesTest(unittest.TestCase):
         jazz = self.find("Jazz kontzertua")  # curado solo por nombre, sin dirección en el feed
         self.assertEqual(jazz["coords"], [43.25383, -2.92291])
 
-    def test_unverified_places_stay_without_coords(self):
-        jam = self.find("Jam session")  # Hika Ateneo: coords null en lugares.json
-        self.assertIsNone(jam["coords"])
-        self.assertEqual(jam["distrito"], "Ibaiondo")  # el del feed se conserva
+    def test_place_verified_later_gets_coords(self):
+        # Hika Ateneo estuvo sin verificar (coords null) hasta el 12-12 (SPECS §12). Los lugares
+        # pendientes de curar se prueban en test_geocode (test_pending_curated_place_is_not_queried).
+        jam = self.find("Jam session")
+        self.assertEqual(jam["coords"], [43.2547, -2.92235])
+        self.assertEqual(jam["distrito"], "Ibaiondo")
 
     def test_carryover_bug_not_reproduced(self):
         ra_asensi = self.find("Ra Asensi")

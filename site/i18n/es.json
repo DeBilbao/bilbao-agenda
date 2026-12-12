@@ -105,6 +105,7 @@
   "view.list": "Lista",
   "view.map": "Mapa",
   "map.label": "Mapa de eventos",
+  "place.various": "Varios lugares",
   "map.noLocation": "Sin ubicación en el mapa",
   "map.missing.one": "1 evento no tiene ubicación en el mapa.",
   "map.missing.other": "{n} eventos no tienen ubicación en el mapa.",

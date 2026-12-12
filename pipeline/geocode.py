@@ -74,6 +74,41 @@ def find_place(event: dict, index: dict[str, dict]) -> dict | None:
     return None
 
 
+def places_in_text(texts: list[str], index: dict[str, dict]) -> list[dict]:
+    """Lugares curados cuyo nombre o alias aparece, como palabras completas, en los textos.
+
+    Si un alias cae dentro de otro más largo («Arriaga» dentro de «Conservatorio … de
+    Arriaga»), solo cuenta el largo.
+    """
+    found: list[dict] = []
+    for text in texts:
+        key = place_key(text)
+        if not key:
+            continue
+        hits: list[tuple[int, int, dict]] = []
+        for alias, place in index.items():
+            for match in re.finditer(rf"(?<![a-z0-9ñ]){re.escape(alias)}(?![a-z0-9ñ])", key):
+                hits.append((match.start(), match.end(), place))
+        for start, end, place in hits:
+            inside_longer = any(s <= start and end <= e and e - s > end - start for s, e, _ in hits)
+            if not inside_longer and all(place is not other for other in found):
+                found.append(place)
+    return found
+
+
+def deduce_place(texts: list[str], index: dict[str, dict]) -> dict | None:
+    """El lugar del evento si los textos nombran exactamente uno; si nombran varios o
+    ninguno, None. Mejor sin ubicación que en el sitio equivocado.
+
+    Un lugar con "deducir": false (el Ayuntamiento, que suele salir como organizador)
+    cuenta al ver si hay varios, pero nunca se elige.
+    """
+    found = places_in_text(texts, index)
+    if len(found) == 1 and found[0].get("deducir") is not False:
+        return found[0]
+    return None
+
+
 _POSTCODE_RE = re.compile(r"\b(48\d{3})\b")
 # «Muelle Merced de la 1 48003 Bilbao» → «Muelle de la Merced 1, 48003 Bilbao»
 _MUNICIPAL_RE = re.compile(

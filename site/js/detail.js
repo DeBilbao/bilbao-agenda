@@ -40,6 +40,7 @@ function row(label, ...content) {
 function place(event) {
   const lugar = pick(event.lugar);
   const direccion = pick(event.direccion);
+  if (event.varios_lugares && !lugar && !direccion) return h('span', {}, t('place.various'));
   if (!lugar && !direccion && !event.distrito) return h('span', { class: 'muted' }, t('detail.noPlace'));
   return [
     lugar ? h('span', { class: 'detail__strong' }, lugar) : null,
