@@ -7,9 +7,15 @@ Uso (SPECS §4.2, §7.1):
       [--kulturklik api|<directorio>|'']
       --out site/data/agenda.json [--offline] [--today AAAA-MM-DD]
 
-Si el feed ES o KulturKlik fallan, o el feed ES no trae eventos, no se escribe
-nada y se sale con código 1, para que la web siga mostrando los últimos datos
-buenos (SPECS §4.3).
+Si falla KulturKlik, no se escribe nada y se sale con código 1, para que la web
+siga mostrando los últimos datos buenos (SPECS §4.3).
+
+Si falla el feed ES, o no trae eventos, se publica igualmente con KulturKlik y
+con los eventos municipales de la última publicación que siguen vigentes, si
+esa publicación es de hace 7 días o menos; si no, solo con KulturKlik. La raíz
+guarda la fecha de esos datos municipales en `fecha_ayuntamiento` (SPECS §12,
+11-12-2026). Sin KulturKlik (--kulturklik ''), un fallo del feed ES también
+sale con código 1.
 """
 
 from __future__ import annotations

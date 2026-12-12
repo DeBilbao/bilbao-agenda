@@ -12,7 +12,7 @@ Una web estática y bilingüe (castellano / euskera) que muestra la agenda munic
 2. **Si algo no está en SPECS o es ambiguo, pregunta** antes de decidir. Cuando haya una decisión nueva, añádela a SPECS §12, «Registro de decisiones».
 3. **UX primero.** Ante la duda, elige lo que haga la web más rápida, clara y accesible en el móvil.
 4. **Sin dependencias nuevas sin permiso.** El pipeline usa solo la librería estándar de Python. El frontend es HTML, CSS y JS vanilla (módulos ES), sin bundler ni npm. La única excepción aprobada es **Leaflet**, que se copia en `site/vendor/`.
-5. **Nada de terceros en tiempo de ejecución:** sin CDNs, Google Fonts, analítica ni cookies. La única excepción son las teselas de OpenStreetMap.
+5. **Nada de terceros en tiempo de ejecución:** sin CDNs, Google Fonts, analítica ni cookies. Las únicas excepciones son las teselas de OpenStreetMap y las imágenes de los eventos de KulturKlik, solo desde `opendata.euskadi.eus` (SPECS §7.1.4, paso 5).
 6. **No te hagas pasar por el Ayuntamiento:** no uses su escudo, su logo ni su marca. Cita siempre la fuente y la licencia (CC BY 3.0 ES) e indica «Web no oficial».
 7. **Sé respetuoso con los servicios externos:** pide cada feed una sola vez por ejecución. Con Nominatim, como máximo 1 petición por segundo y siempre con caché. Usa un `User-Agent` con el nombre del proyecto y la URL del repo, **nunca datos personales** (ni emails ni nombres).
 8. **No hagas push, no publiques y no cambies la configuración de GitHub** sin que el usuario lo pida expresamente. No hagas commit de secretos.
