@@ -8,7 +8,7 @@
 // - Teselas de OSM y otros orígenes: no pasan por aquí.
 // Sube VERSION al cambiar la lista SHELL o el formato de los datos.
 
-const VERSION = 'v3'; // v3: agenda.json partido en índice + fichas (fase 6)
+const VERSION = 'v4'; // v4: js/dragscroll.js (barra de filtros)
 const SHELL_CACHE = `agenda-shell-${VERSION}`;
 const DATA_CACHE = 'agenda-data';
 const DATA_PATH = 'data/agenda.json';
@@ -24,6 +24,7 @@ const SHELL = [
   'js/dates.js',
   'js/detail.js',
   'js/dom.js',
+  'js/dragscroll.js',
   'js/filters.js',
   'js/i18n.js',
   'js/ics.js',

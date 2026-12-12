@@ -148,11 +148,11 @@ export function renderFilterPanel(container, districtList) {
 }
 
 // Fila de chips rápida (móvil y tablet).
-export function renderQuickFilters(container) {
+export function renderQuickFilters(container, order = CATEGORIES) {
   clear(container);
   container.append(
     chip({ name: 'gratis', value: '1', label: t('filters.free') }),
-    ...CATEGORIES.map((c) => chip({ name: 'cat', value: c, cat: c, label: t(`cat.${c}`), iconName: `cat-${c}`, count: true })),
+    ...order.map((c) => chip({ name: 'cat', value: c, cat: c, label: t(`cat.${c}`), iconName: `cat-${c}`, count: true })),
   );
 }
 
