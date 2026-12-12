@@ -146,9 +146,16 @@ export function buildView(events, state, today, now, lang) {
   let sections;
 
   if (state.vista === 'hoy') {
-    const started = filtered.filter((e) => hasStarted(e, today, now));
-    const pending = filtered.filter((e) => !started.includes(e));
+    // Las exposiciones no tienen pase: van en su propia sección, tras las franjas (SPECS §7.1.4).
+    const exhibitions = filtered.filter((e) => e.categoria === 'exposiciones');
+    const rest = filtered.filter((e) => e.categoria !== 'exposiciones');
+    const started = rest.filter((e) => hasStarted(e, today, now));
+    const pending = rest.filter((e) => !started.includes(e));
     sections = groupBySlot(pending, today, lang);
+    if (exhibitions.length) {
+      const byEnd = (a, b) => a.fin.localeCompare(b.fin) || fold(a.titulo?.[lang]).localeCompare(fold(b.titulo?.[lang]));
+      sections.push({ key: 'exhibitions', titleKey: 'slot.exhibitions', day: today, items: [...exhibitions].sort(byEnd) });
+    }
     if (started.length) {
       sections.push({ key: 'started', titleKey: 'slot.started', day: today, items: sortByTime(started, today, lang), collapsed: true });
     }

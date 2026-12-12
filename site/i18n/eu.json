@@ -2,7 +2,7 @@
   "app.name": "Bilboko Agenda",
   "app.tagline": {"texto": "Zer egin gaur botxoan", "_revisar": true},
   "app.title": "Bilboko Agenda — Zer egin gaur Bilbon",
-  "app.description": {"texto": "Bilboko kultur agenda: zer egin gaur, bihar eta asteburuan. KulturKlik-en (Eusko Jaurlaritza) eta Bilboko Udalaren datu irekiak. Web ez-ofiziala.", "_revisar": true},
+  "app.description": "Bilboko kultur agenda: zer egin gaur, bihar eta asteburuan. KulturKlik-en (Eusko Jaurlaritza) eta Bilboko Udalaren datu irekiak. Web ez-ofiziala.",
   "app.skip": "Joan ekitaldien zerrendara",
 
   "lang.label": "Webaren hizkuntza",
@@ -70,8 +70,9 @@
   "slot.night": "Gauean",
   "slot.variable": "Egun osoan / ordutegi aldakorra",
   "slot.started": { "texto": "Hasita daudenak", "_revisar": true },
+  "slot.exhibitions": "Erakusketak",
 
-  "note.limited": { "texto": "Hemen dago gaur arte iragarritako guztia. Udalaren jarduera batzuk egun berean argitaratzen dira; beraz, baliteke gehiago egotea.", "_revisar": true },
+  "note.limited": "Hemen dago gaur arte iragarritako guztia. Udalaren jarduera batzuk egun berean argitaratzen dira; beraz, baliteke beste batzuk egotea.",
   "note.siempre": "Hilabete baino gehiago irauten duten erakusketak, bisitak eta jarduerak.",
 
   "empty.filters": "Ez dago ezer iragazki hauekin.",
@@ -93,6 +94,13 @@
   "detail.call": { "texto": "Deitu {tel} zenbakira", "_revisar": true },
   "detail.official": "Fitxa ofiziala",
   "detail.program": "Egitaraua (PDF)",
+  "detail.price": "Prezioa",
+  "detail.tickets": "Erosi sarrerak",
+  "detail.imageAlt": {"texto": "«{titulo}» ekitaldiaren irudia", "_revisar": true},
+  "estado.aplazado": "Atzeratuta",
+  "estado.cancelado": "Bertan behera",
+  "estado.aplazado.notice": {"texto": "Ekitaldia atzeratu egin da. Begiratu data berria antolatzailearen webgunean.", "_revisar": true},
+  "estado.cancelado.notice": {"texto": "Ekitaldia bertan behera geratu da.", "_revisar": true},
   "detail.noPlace": "Lekua ez da adierazi",
   "detail.loading": "Deskribapena eta estekak kargatzen…",
   "detail.loadError": { "texto": "Ezin izan dira deskribapena eta estekak kargatu. Egiaztatu konexioa.", "_revisar": true },
@@ -130,7 +138,7 @@
   "footer.license": "CC BY 3.0 ES",
   "footer.sourceKulturklik": "KulturKlik — Eusko Jaurlaritza",
   "footer.licenseKulturklik": "CC BY 4.0",
-  "footer.unofficial": {"texto": "Web ez-ofiziala, Bilboko Udalarekin eta Eusko Jaurlaritzarekin zerikusirik gabea.", "_revisar": true},
+  "footer.unofficial": "Web ez-ofiziala, Bilboko Udalarekin eta Eusko Jaurlaritzarekin zerikusirik gabea.",
 
   "date.today": "gaur",
   "date.days": ["igandea", "astelehena", "asteartea", "asteazkena", "osteguna", "ostirala", "larunbata"],
