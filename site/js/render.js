@@ -4,7 +4,7 @@ import { h, icon, clear } from './dom.js';
 import { t, plural, pick } from './i18n.js';
 import { formatLong, formatUntil, capitalize } from './dates.js';
 import { CATEGORIES, QUICK_ORDER, EVENT_LANGS, dayTimes } from './filters.js';
-import { stateToUrl, hasFilters } from './state.js';
+import { hasFilters } from './state.js';
 
 // ---------- Tarjeta ----------
 
@@ -74,13 +74,9 @@ function renderSection(section) {
     h('h2', { class: 'section__title' }, sectionTitle(section)), list);
 }
 
-function siempreLink(state) {
-  return h('a', { class: 'note__link', href: stateToUrl({ ...state, vista: 'siempre', evento: null }), 'data-view': 'siempre' }, t('note.goSiempre'));
-}
-
 function note(state) {
   if (state.vista === 'manana' || state.vista === 'finde') {
-    return h('aside', { class: 'note' }, icon('i-info', 'icon note__icon'), h('div', {}, h('p', {}, t('note.limited')), siempreLink(state)));
+    return h('p', { class: 'note note--plain' }, t('note.limited'));
   }
   if (state.vista === 'siempre') {
     return h('p', { class: 'note note--plain' }, t('note.siempre'));

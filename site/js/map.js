@@ -31,10 +31,14 @@ function loadLeaflet() {
   return leafletPromise;
 }
 
-// Atribución de OSM y, como el pie no se ve en el modo mapa del móvil, también de los datos.
+// Atribución de OSM y, como el pie no se ve en el modo mapa del móvil, también de las dos fuentes
+// de datos, abreviadas para que no tapen el mapa (los nombres completos están en el pie).
+const EXT = 'target="_blank" rel="noopener noreferrer"';
+const nowrap = (text) => text.replaceAll(' ', '\u00a0');
 function attribution() {
-  return `<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">${t('map.attribution')}</a>`
-    + ` · ${t('footer.data')} <a href="https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural" target="_blank" rel="noopener noreferrer">${t('footer.source')}</a> (${t('footer.license')})`;
+  return `<a href="https://www.openstreetmap.org/copyright" ${EXT}>${t('map.attribution')}</a>`
+    + ` · ${t('footer.data')} <a href="https://www.bilbao.eus/opendata/es/catalogo/dato-agenda-cultural" ${EXT}>${t('map.sourceBilbao')}</a> (${nowrap(t('footer.license'))}),`
+    + ` <a href="https://opendata.euskadi.eus/catalogo/-/kulturklik-agenda-cultural/" ${EXT}>${t('map.sourceKulturklik')}</a> (${nowrap(t('footer.licenseKulturklik'))})`;
 }
 
 function tileLayer(L) {

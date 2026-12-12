@@ -2,7 +2,7 @@
   "app.name": "Agenda Bilbao",
   "app.tagline": "Qué hacer hoy en el botxo",
   "app.title": "Agenda Bilbao — Qué hacer hoy en Bilbao",
-  "app.description": "Agenda cultural de Bilbao: qué hacer hoy, mañana y el fin de semana. Datos abiertos del Ayuntamiento. Web no oficial.",
+  "app.description": "Agenda cultural de Bilbao: qué hacer hoy, mañana y el fin de semana. Datos abiertos de KulturKlik (Gobierno Vasco) y del Ayuntamiento de Bilbao. Web no oficial.",
   "app.skip": "Saltar a la lista de eventos",
 
   "lang.label": "Idioma de la web",
@@ -71,9 +71,8 @@
   "slot.variable": "Todo el día / horario variable",
   "slot.started": "Ya empezados",
 
-  "note.limited": "El Ayuntamiento publica cada día la agenda del día. Aquí ves lo que ya sabemos que seguirá en marcha.",
+  "note.limited": "Aquí está todo lo anunciado hasta hoy. Algunas actividades del Ayuntamiento se publican el mismo día, así que puede haber alguna más.",
   "note.siempre": "Exposiciones, visitas y actividades que duran más de un mes.",
-  "note.goSiempre": "Ver lo que está siempre disponible",
 
   "empty.filters": "No hay nada con estos filtros.",
   "empty.filters.action": "Quitar los filtros",
@@ -112,6 +111,8 @@
   "map.showList": "Ver la lista",
   "map.includePermanent": "Incluir lo que está siempre disponible",
   "map.attribution": "© colaboradores de OpenStreetMap",
+  "map.sourceBilbao": "Ayto. de Bilbao",
+  "map.sourceKulturklik": "KulturKlik",
 
   "detail.calendar": "Añadir al calendario",
   "detail.share": "Compartir",
@@ -127,7 +128,9 @@
   "footer.data": "Datos:",
   "footer.source": "Ayuntamiento de Bilbao — Open Data",
   "footer.license": "CC BY 3.0 ES",
-  "footer.unofficial": "Web no oficial, sin relación con el Ayuntamiento de Bilbao.",
+  "footer.sourceKulturklik": "KulturKlik — Gobierno Vasco",
+  "footer.licenseKulturklik": "CC BY 4.0",
+  "footer.unofficial": "Web no oficial, sin relación con el Ayuntamiento de Bilbao ni con el Gobierno Vasco.",
 
   "date.today": "hoy",
   "date.days": ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"],

@@ -2,7 +2,7 @@
   "app.name": "Bilboko Agenda",
   "app.tagline": {"texto": "Zer egin gaur botxoan", "_revisar": true},
   "app.title": "Bilboko Agenda — Zer egin gaur Bilbon",
-  "app.description": "Bilboko kultur agenda: zer egin gaur, bihar eta asteburuan. Udalaren datu irekiak. Web ez-ofiziala.",
+  "app.description": {"texto": "Bilboko kultur agenda: zer egin gaur, bihar eta asteburuan. KulturKlik-en (Eusko Jaurlaritza) eta Bilboko Udalaren datu irekiak. Web ez-ofiziala.", "_revisar": true},
   "app.skip": "Joan ekitaldien zerrendara",
 
   "lang.label": "Webaren hizkuntza",
@@ -71,9 +71,8 @@
   "slot.variable": "Egun osoan / ordutegi aldakorra",
   "slot.started": { "texto": "Hasita daudenak", "_revisar": true },
 
-  "note.limited": { "texto": "Udalak egunero argitaratzen du eguneko agenda. Hemen, martxan jarraituko dutela badakigun ekitaldiak ikusiko dituzu.", "_revisar": true },
+  "note.limited": { "texto": "Hemen dago gaur arte iragarritako guztia. Udalaren jarduera batzuk egun berean argitaratzen dira; beraz, baliteke gehiago egotea.", "_revisar": true },
   "note.siempre": "Hilabete baino gehiago irauten duten erakusketak, bisitak eta jarduerak.",
-  "note.goSiempre": "Ikusi beti eskura dagoena",
 
   "empty.filters": "Ez dago ezer iragazki hauekin.",
   "empty.filters.action": "Kendu iragazkiak",
@@ -112,6 +111,8 @@
   "map.showList": "Ikusi zerrenda",
   "map.includePermanent": {"texto": "Sartu beti eskura dagoena ere", "_revisar": true},
   "map.attribution": {"texto": "© OpenStreetMap-eko laguntzaileak", "_revisar": true},
+  "map.sourceBilbao": "Bilboko Udala",
+  "map.sourceKulturklik": "KulturKlik",
 
   "detail.calendar": "Gehitu egutegira",
   "detail.share": "Partekatu",
@@ -127,7 +128,9 @@
   "footer.data": "Datuak:",
   "footer.source": "Bilboko Udala — Open Data",
   "footer.license": "CC BY 3.0 ES",
-  "footer.unofficial": "Web ez-ofiziala, Bilboko Udalarekin zerikusirik gabea.",
+  "footer.sourceKulturklik": "KulturKlik — Eusko Jaurlaritza",
+  "footer.licenseKulturklik": "CC BY 4.0",
+  "footer.unofficial": {"texto": "Web ez-ofiziala, Bilboko Udalarekin eta Eusko Jaurlaritzarekin zerikusirik gabea.", "_revisar": true},
 
   "date.today": "gaur",
   "date.days": ["igandea", "astelehena", "asteartea", "asteazkena", "osteguna", "ostirala", "larunbata"],
